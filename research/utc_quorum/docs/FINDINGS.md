@@ -51,7 +51,7 @@ The two trials ran sequentially and cannot establish a benefit from load.
 A synthetic simultaneous session exercised the comparison. Manipulating
 the adjustment changed only the local prediction. Attempting to align the
 real, unrelated recordings was rejected. No live four-channel session has
-been demonstrated. The next test needs concurrent producer lifetimes,
+been demonstrated. A live test needs concurrent producer lifetimes,
 witnessed start records, consistent QPC frequency and per-window coverage.
 A useful local residual cannot shrink the independent network interval.
 
@@ -60,3 +60,55 @@ describes how common network delay can escape an agreement test. The
 [specification](SPEC.md) preserves the revision history of the original
 standalone project. Its historical commit identifiers refer to that project.
 Only code, synthetic fixtures, methods and aggregate measurements are published.
+
+## Experiment B1 • Paired one-second prediction
+
+10 Hz is the slowest rate that met the follow-up rule. The [predeclared design](EXPERIMENT-B1.md) was recorded before collection. Both runs used 40 Hz acquisition for 480 s on AC. Retaining every tenth, fourth, second or first point tested cadence within the same trace. A native lower-rate collector may have different read and scheduling costs.
+
+| Recording | Desktop | One added CPU worker |
+|---|---:|---:|
+| Recorded points | 19,201 | 19,201 |
+| Matched one-second blocks | 480/480 | 480/480 |
+| Blocks with a sampled rate change | 213 | 117 |
+| Missed slots | 0 | 0 |
+| Epochs | 1 | 1 |
+| Full-run signed residual at 40 Hz (µs) | 0.810 | 0.586 |
+| Full-run peak absolute residual at 40 Hz (µs) | 1.745 | 0.875 |
+| Full-run peak with read placement at 40 Hz (µs) | 4.768 | 3.771 |
+
+The worker used 476.17 CPU seconds over 480.15 elapsed seconds. Its recorded lifetime covered the second run. The desktop also ran ordinary development and test processes. The arms were sequential. No causal comparison of workload effects is intended.
+
+### Paired replay
+
+Both arms had to retain at least 95% of scheduled seconds. Each faster rate had to reduce the 95th percentile of absolute one-second error and keep the peak at or below the 4 Hz peak in both arms. The table gives **microseconds**. Every row reuses the same endpoints. The final adjustment reading never predicts the preceding interval.
+
+| Retained rate | Desktop p95 | Desktop peak | Worker p95 | Worker peak |
+|---|---:|---:|---:|---:|
+| 4 Hz | 0.208 | 4.541 | 0.180 | 4.427 |
+| 10 Hz | 0.180 | 1.340 | 0.155 | 1.303 |
+| 20 Hz | 0.171 | 1.340 | 0.154 | 0.988 |
+| 40 Hz | 0.163 | 1.340 | 0.153 | 0.410 |
+
+All three faster rates met the rule. Retaining 10 Hz lowered the one-second p95 by 13.3% on the desktop and 13.9% with a worker. We will keep the 4 Hz default while testing native acquisition costs.
+
+### What the read brackets allow
+
+After inspecting the first arm, we added a separate exact calculation. Rounding each term of a constant rate can produce differences of a few femtoseconds between cadences. Exact arithmetic restored every unchanged-rate tie. This check has no effect on the original one-second scores or selection rule.
+
+At the exact midpoints, 10 Hz had smaller absolute error than 4 Hz in 147 seconds, larger error in 102 and equal error in 711. We then moved each shared read instant within its QPC bracket.
+
+| Comparison with 4 Hz | Strictly smaller for all placements | Strictly larger for all placements | Equal for all placements | Unresolved |
+|---|---:|---:|---:|---:|
+| 10 Hz | 1 | 0 | 711 | 248 |
+| 20 Hz | 1 | 0 | 709 | 250 |
+| 40 Hz | 1 | 0 | 672 | 287 |
+
+All three rates had just one unambiguous improvement, in the same second of the loaded run. Between 82 and 83 s, the signed residual intervals, rounded outward, were [−5.277, −3.576] µs at 4 Hz and [−1.838, −0.137] µs at 10 Hz. The 10 Hz error magnitude is smaller throughout those intervals. In unresolved seconds a tie or reversal remains possible. These counts describe sensitivity to read placement. They cannot establish a physical timing advantage at every instant.
+
+The next local test should alternate native 4 Hz and 10 Hz collection under matched workloads. Record CPU cost, read width, missed slots and the same one-second residuals before deciding whether to change the default.
+
+### Simultaneous observation status
+
+The synthetic rehearsal formed eight complete 60 s windows. Five were acquiring. Three supported two consecutive changes. Changing the adjustment left the network and station series byte-identical. The rehearsal withheld the affected changes in the presence of a station gap, delayed receipt, invalidation, simulated power change or missing witness. Synthetic station samples entered after screening. All five historical station recordings were replayed separately and refused as unrelated joins.
+
+The acquisition preflight returned a hold. No public query, hardware activation or physical power transition was part of B1. Independent UTC and AP accuracy remain unmeasured. See the [commands and error conventions](LOCAL-CLOCK.md#experiment-b1).

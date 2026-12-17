@@ -298,7 +298,7 @@
     {"path": "research/utc_quorum/clock_observer/station.py", "sha256": "b20cc4266d4f05d0773dfeb78e30be73d93e8a161d77323409ac6ad59155cebd"},
     {"path": "research/utc_quorum/compare.py", "sha256": "33e8d62a4e0115fa6f81a1fbbae5b8cf9d37f0245d6def90e6c7df3c071b3d4a"},
     {"path": "research/utc_quorum/docs/EXPERIMENT-B1.md", "sha256": "6e2cfe90898718e0bea3a3539461aba1b1c2982e0106fb2feb5d9d4e020a4022"},
-    {"path": "research/utc_quorum/docs/FINDINGS.md", "sha256": "fb2fd0d4eb46ef36183d6d78c3ef835faf2104213fe090b16e34f74bc9f1aac8"},
+    {"path": "research/utc_quorum/docs/FINDINGS.md", "sha256": "22a8bc98decd2deec748a0f73043c9fc4aeefc68daa34242353f27f26b59bf0e"},
     {"path": "research/utc_quorum/docs/LOCAL-CLOCK.md", "sha256": "83ab4ba74a29b8f3a227f39076d996164b0e0f5c0ea415bd8554dd79e8c1eafc"},
     {"path": "research/utc_quorum/docs/NEXT-EXPERIMENT.md", "sha256": "99cc44e54d70be03a736aa36702c681fb72d9e21209765315881b7435ab839ba"},
     {"path": "research/utc_quorum/docs/RUNBOOK.md", "sha256": "78681ebf750b9f6dca8d75cb9f1423608e3ac3aee265f93e8d04cf48e9e5805e"},
