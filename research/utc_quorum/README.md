@@ -14,6 +14,12 @@ cadences, joint evidence checks and follow-up rule. See the
 [B1 runbook](docs/LOCAL-CLOCK.md#experiment-b1) for the read-only preflight,
 paired replay and synthetic four-channel rehearsal.
 
+The [B2 plan](docs/EXPERIMENT-B2.md) compares separate native 4 Hz and
+10 Hz recordings under alternating workloads. The [native recording and
+replay procedure](docs/LOCAL-CLOCK.md#experiment-b2) describes a bounded,
+opt-in CPU workload. Neither the unit suite nor the synthetic rehearsal
+launches this field experiment.
+
 Use Windows and Python 3.11 or later. No additional packages, administrator
 rights, time server access or radio hardware are required for this suite.
 From the repository root run

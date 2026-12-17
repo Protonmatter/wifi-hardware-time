@@ -293,6 +293,68 @@ the overall rank statistics and input hashes. It relies on production
 replay for epoch validity and exclusions. Exit 0 means verified, 1 means
 a discrepancy, 2 indicates invalid inputs and 3 means no matched score.
 
+## Experiment B2
+
+The [frozen native cadence protocol](EXPERIMENT-B2.md) uses eight
+adjacent pairs of 60 s observations, with two starting orders in each
+workload. A desktop pair alternates with a loaded pair. In each loaded
+pair one child process hashes memory while the parent records both
+cadences. The worker checks AC, its parent and its own 135 s deadline.
+Neither process invokes the radio or network producers. Approval for
+a hardware session is a separate decision.
+
+### Capture only on an intended Windows host
+
+Use Windows, Python 3.11 or later, AC power and ordinary user permissions.
+Run from `research/utc_quorum`. Reserve 16 minutes plus setup and cleanup.
+Use a fresh directory in a private existing parent. The runner writes a
+source-bound plan before sampling. It requires `--execute` and never
+resumes a partial experiment. The planned workload occupies approximately
+one logical processor for eight minutes in total.
+
+```powershell
+python -B -m verification.native_trial --execute --output runs/b2-001
+```
+
+The trial folder holds `trial.json`, eight numbered pair directories and
+`complete.json`. Each pair contains its receipt, a `4hz` recording and a
+`10hz` recording. A receipt includes separate counter brackets around the
+capture calls and process CPU observations. A worker has its own counters,
+CPU time, batch count and stop reason. An interrupted, incomplete or
+altered trial cannot produce a full native comparison. Preserve the
+matching source and the exact B2 plan with the original recordings.
+
+### Replay without acquisition
+
+Use an existing private output parent and a fresh file.
+
+```powershell
+python -B -m clock_observer.native runs/b2-001 --output results/b2-001.json
+python -B -m verification.verify_native runs/b2-001 results/b2-001.json
+```
+
+The report retains per-second errors, slot exclusions, all eight pair
+differences, workload totals and the decision. A negative `p95_delta_fs`
+means the 10 Hz midpoint statistic is smaller. Divide fs by 1,000,000,000
+to obtain microseconds. `p95_range_fs` varies the positions inside the
+recorded read brackets. An unresolved order is possible even when both
+midpoint scores appear precise. The two native recordings do not share
+endpoints. Never apply the shared-read calculation from B1 to them.
+
+The independent check recomputes admitted block errors, exact fractional
+extremes, ranks and decisions from the private observations. Run it after
+the primary verifier, which handles receipt validation and exclusions.
+CPU durations cover the capture function, including disk output. A zero
+process CPU increment can occur on a coarse accounting clock. Report
+such zeros as recorded and do not infer a free measurement.
+
+For B2, exit 0 means a complete operation, including a usable result that
+fails the hypothesis. Exit 1 indicates an independent verification
+discrepancy. Exit 2 indicates a rejected input, setup or storage error.
+Exit 3 indicates an interrupted or held workload or insufficient coverage.
+Stop the foreground runner with Ctrl+C. The supervisor cleans up its own
+worker. Keep failed evidence separate. No system setting needs restoration.
+
 ## Exit codes and rollback
 
 0 means the requested diagnostic completed with usable data. 2 indicates
