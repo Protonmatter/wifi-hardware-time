@@ -445,6 +445,119 @@ mismatch, 2 is invalid input or an operational failure and 3 means a
 hold or insufficient coverage. Stop the foreground trial with Ctrl+C,
 preserve partial evidence and use a fresh path. There is no OS rollback.
 
+## Experiment B4
+
+The [B4.1 protocol](EXPERIMENT-B4.md) fixes a counterbalanced sequence
+of 72 separate 15 s recordings. Twelve blocks alternate between ordinary
+desktop activity and one worker. Within each block the wall reader runs
+at 4 Hz, with seven bracketed reads per group. Rate polling uses no
+extra reads in the baseline, or a pre-read guard plus queries targeting
+50, 20, 10 or 5 ms, or the adaptive policy. These targets describe the
+wait after a return. They do not guarantee a delivery period.
+
+### Field operation
+
+Use ordinary Windows user permissions and Python 3.11+ on the intended
+host. Run from `research/utc_quorum`. Check AC power and create private
+`runs` and `results` parents. Allow about 19 minutes plus overhead. The
+following command deliberately starts six bounded single-process loads,
+one per loaded block. It makes no network or device requests.
+
+```powershell
+python -B -m verification.cost_trial --execute --output runs/b4-001
+```
+
+Only a fresh output folder is accepted. `trial.json` records the design
+and source hashes. Each numbered block has six policy folders and a
+receipt. Each policy has a native `local` recording and a `timing.json`
+file with auxiliary queries and wait records. The final `complete.json`
+binds the ordered receipts. Sensitive times remain private. Keep the
+exact source versions with these unsigned records.
+
+The worker waits for no human input. It hashes a local buffer, checks AC,
+the parent and its 135 s deadline, and stops on the supervisor's signal.
+The collector records its own process cycles and CPU time around each
+capture, then measures the extra cost of serializing and writing the
+timing file. Startup, validation and worker costs are separate. A zero
+CPU-time increment can reflect coarse accounting. Counted software
+waits do not establish hardware wakeups or battery cost.
+
+### Replay a completed trial
+
+Use the same source revision and a fresh private output path.
+
+```powershell
+python -B -m clock_observer.cost runs/b4-001 --output results/b4-001.json
+python -B -m verification.verify_cost runs/b4-001 results/b4-001.json
+```
+
+The primary reader verifies the trial, worker coverage, native groups,
+per-arm counters, sidecar chronology and scheduling decisions. The
+independent verifier uses no production estimator or scheduler. It
+checks the chosen order, deadlines, cost arithmetic, transition
+intervals, all four shared read corners of each retained second and
+the final rule. Run the primary checks first.
+
+* `cells.idle` and `cells.loaded` contain each policy's scores and costs.
+  `sparse` and `selected` compare two estimates on the same wall reads
+  inside one recording. Independent recordings saw different adjustments.
+  Endpoint placements are varied together across the two estimates.
+* `arms` preserves order, per-second exclusions, absolute error scores
+  and interval diagnostics. `simple` changes have matching guards and
+  exactly one observed ratio change. `width_ns` spans the last old query
+  start through the first new return. A report change may lag the actual
+  clock adjustment. The baseline has no guard or extra-query interval.
+* `cycles_per_s` and `waits_per_s` divide summed counts by summed elapsed
+  QPC time. `cpu_ms_per_min` excludes the worker. `flush_cycles` includes
+  deferred sidecar processing. File byte counts cover observations and
+  timing data. `late_ns` measures delay to the first native read. Positive
+  wait overshoot is recorded in `overshoot_ns`. Divide fs by 1,000,000
+  for ns and ns by 1,000 for µs.
+* Inspect `decision.sufficient`, `decision.ms5_benefit`, `candidates` and
+  `selected`. A null selection with sufficient evidence means no policy
+  cleared the frozen joint rule. This is a valid diagnostic. No decision
+  changes a setting or enters the UTC calculation.
+
+### Earlier data and reference comparisons
+
+```powershell
+python -B -m verification.cost_replay "<private B3 trial>" --output results/b4-development.json
+```
+
+This command retains the first available B3 query that began on or
+after a simulated deadline, plus pre-read guards. It preserves the full
+stream for the 5 ms reference and the same native reads for all policies.
+Use only the common eligible seconds. This replay cannot measure actual
+collector cost and is excluded from the prospective decision.
+
+The optional reference reader requires original, concurrent, externally
+reviewed uncertainty intervals. Do not use B3 data or a local clock
+as a physical reference for B4. Only with the appropriate inputs, run
+
+```powershell
+python -B -m verification.cost_reference runs/b4-001 --reference "<private reviewed intervals.json>" --output results/b4-reference.json
+```
+
+The input JSON object has `schema` equal to `wht/cost-reference-v1`,
+`kind` equal to `external` or `synthetic`, `trial_sha256` for the exact
+trial completion bytes, `provenance_sha256` identifying the supporting
+evidence, `qpc_hz` and a nonempty `samples` array. Explicit declarations
+`same_boot`, `independent_path` and `calibration_included` must be true.
+They record inputs to the comparison. Software cannot establish their
+truth. Each sample specifies `recording` (native plan ID), zero-based
+`second`, `target_twice_ns` (the last wall group's exact QPC midpoint
+multiplied by two), and `lo_utc_ns` and `hi_utc_ns`, the inclusive UTC
+interval at that target in Unix nanoseconds, including the uncertainty
+of the reference and mapping. Only one interval per target is accepted.
+Signed outputs are predicted time minus reference in fs. The synthetic
+case remains labeled. No automatic accuracy qualification is possible.
+
+For B4, exit 0 means completed, 1 indicates an independent mismatch,
+2 indicates a rejected input or failed operation, and 3 means held,
+interrupted or insufficient evidence. To abort press Ctrl+C in the
+foreground runner. Preserve partial output. No services, startup tasks,
+clock settings or wireless policies need restoration.
+
 ## Exit codes and rollback
 
 0 means the requested diagnostic completed with usable data. 2 indicates

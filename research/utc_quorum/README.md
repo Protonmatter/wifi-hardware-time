@@ -26,6 +26,12 @@ estimates, reconstructs several rate changes jointly, and tests the fit
 against withheld clock values. See the [B3 procedure](docs/LOCAL-CLOCK.md#experiment-b3)
 for evidence requirements, replay and independent verification.
 
+The [B4 protocol](docs/EXPERIMENT-B4.md) compares the cost of the standard
+wall reader with five optional adjustment-query policies, including a
+causal adaptive schedule. The [cost procedure](docs/LOCAL-CLOCK.md#experiment-b4)
+separates opt-in Windows collection, private replay, independent checks
+and development-data simulations. No policy changes the default.
+
 Use Windows and Python 3.11 or later. No additional packages, administrator
 rights, time server access or radio hardware are required for this suite.
 From the repository root run
