@@ -38,6 +38,11 @@ compares that schedule with B4 adaptive and fixed 5 ms polling over full
 minutes. See the [B5 procedure](docs/LOCAL-CLOCK.md#experiment-b5) for
 private replay, the independent audit and an optional reference check.
 
+The [B6 placement experiment](docs/EXPERIMENT-B6.md) compares the
+narrowest read and a seven-read intersection at each end of a prediction.
+An eighth read stays outside both estimators. The [B6 runbook](docs/LOCAL-CLOCK.md#experiment-b6)
+also describes the segment consistency check and separate reference inputs.
+
 Use Windows and Python 3.11 or later. No additional packages, administrator
 rights, time server access or radio hardware are required for this suite.
 From the repository root run

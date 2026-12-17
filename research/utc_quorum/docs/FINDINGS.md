@@ -396,3 +396,92 @@ The independent verifier reconstructed 95,271 wait deadlines from 99,634 adjustm
 A synthetic comparison with a +2 ms common Windows bias and a ±50 ns reference produced an error interval of 1,999,750 to 2,000,250 ns during a second with zero local prediction residual. No concurrent calibrated external reference was available. UTC and AP accuracy remain unqualified. Both acquisition holds were preserved. The archived evidence still contains nine closed requests and eleven report groups, including two without an assignment. B5 made no live station request, public time query or forced power transition. See the [B5 procedure](LOCAL-CLOCK.md#experiment-b5).
 
 A useful next test would hold the rate stream fixed and compare the two wall placements against a same-boot independent reference with a documented QPC transfer uncertainty. Keep the coverage minimum and collect a new complete series. Replacing only the two failed controls would bias the comparison.
+
+## B6 • Clock placement with a held-out Windows read
+
+**Keep the single-read default. The seven-read starting estimate lowered held-out p95 by 1.20% on the desktop and 17.58% with a worker.** Both workloads met the evidence minimum. The desktop improvement fell short of the 5% threshold, and neither comparison resolved a physical accuracy advantage.
+
+B6 kept the adjustment history fixed within each comparison. An adaptive rate query schedule used earlier rate returns only. The estimator first used the midpoint of the narrowest of seven QPC brackets, then the center of their intersection. Neither could choose the separate eighth reading. At the end of a second, both predicted the same eighth timestamp without correcting from the intervening wall readings.
+
+The [B6.1 protocol](EXPERIMENT-B6.md) was hashed before collection. It
+requires at least 114 eligible seconds per two-minute recording and at
+least 30 changed and 30 stable seconds in each workload. A local signal
+requires at least 5% lower absolute held-out p95 in each workload, no
+higher median and a strict p95 reduction in at least two of three runs
+per workload. The separate comparison of p95 ranges asks a stronger
+question. No outcome changes a default or a UTC bound.
+
+All six recordings finished with 2,886 native groups and 23,088 bracketed wall reads. Of 720 scheduled seconds, 713 were eligible. Four failed the 5 ms query-width limit and three had late returns. All runs retained at least 118 seconds. There were 337 eligible seconds with observed native changes and 376 with steady native rates.
+
+Two earlier attempts stopped when Windows no longer reported AC. The operator confirmed continuous physical connection. The status reports do not identify the physical cause. Neither partial attempt contributed an observation. The complete series used a fresh directory and the same protocol.
+
+### Held-out local prediction
+
+Each arrow compares the narrowest starting read with the seven-read
+intersection. Both estimates predict at the midpoint of the same eighth
+target read. Error values are absolute residuals in ns. Positive reduction
+means a lower p95. Each row combines three recordings from one session.
+
+| Workload | Eligible | Held-out p95 | Reduction | Median | Peak | Wins by run |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Desktop | 357/360 | 355.82 → 351.53 | +1.20% | 84.32 → 62.72 | 2014.88 → 2014.88 | 2/3 |
+| Worker | 356/360 | 183.07 → 150.89 | +17.58% | 56.29 → 49.08 | 444.87 → 494.90 | 3/3 |
+
+The median fell in both workloads. With a worker all three recordings improved at p95, although the peak increased from 444.87 to 494.90 ns. Only two desktop recordings improved. The eighth-read bracket p95 was 1.3 µs in desktop run 1 and widened to 3.7 and 3.8 µs in runs 4 and 5. The worker runs were all 1.2 µs. These sequential periods cannot isolate a causal effect of load.
+
+The following p95 ranges allow the target timestamp to move within its
+QPC bracket with ±100 ns of wall allowance. A win or loss requires strict
+ordering over the entire shared interval. Coincident predictions are equal.
+Intervals containing a tie between distinct predictions are unresolved.
+
+| Workload | S8 p95 range | I8 p95 range | I8 wins | I8 losses | Equal | Unresolved |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Desktop | 0.00 to 1908.53 | 0.00 to 1989.86 | 0 | 0 | 15 | 342 |
+| Worker | 0.00 to 835.16 | 0.00 to 800.07 | 0 | 0 | 11 | 345 |
+
+The two predictions were identical on 26 seconds. On the other 687, the allowed eighth-read interval included the point where their relative ranking changes. Zero wins and zero losses were robust to every allowed placement. A smaller center residual alone cannot establish a smaller physical error.
+
+### Starting estimate versus scoring target
+
+S means the narrowest single read, I the center of the intersection of the first seven. The first letter is the starting method and the second is the scoring method. SS, IS, SI and II show absolute p95 in ns using the same rate returns. Positive gains indicate smaller p95. Each gain averages over both choices at the opposite endpoint.
+
+| Workload | SS | IS | SI | II | Start gain | Target gain | Interaction |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Desktop | 202.35 | 170.32 | 171.59 | 152.57 | 25.52 | 24.26 | 13.01 |
+| Worker | 196.14 | 149.18 | 152.16 | 111.04 | 44.04 | 41.06 | 5.84 |
+
+Changing only the start reduced p95 by 32.03 ns on the desktop and 46.96 ns under load with a single-read scoring target. Averaging the two orders of substitution assigns 25.52 and 44.04 ns of the reduction to the starting estimate, and 24.26 and 41.06 ns to the target. The decomposition describes the statistic. It cannot assign a physical cause.
+
+On the original B5 budget recordings, the scoring target accounted for 56.6% of the desktop p95 reduction and 53.1% of the loaded reduction under the same two-order decomposition. The original apparent improvement of about 40% combined both effects.
+
+| B5 policy | Eligible | SS | IS | SI | II | Start gain | Target gain | Interaction |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Desktop · budget | 180 | 186.79 | 161.35 | 151.52 | 112.30 | 32.33 | 42.16 | -13.78 |
+| Worker · budget | 177 | 194.60 | 158.14 | 153.14 | 114.63 | 37.49 | 42.48 | -2.06 |
+
+The B5 values use the earlier sealed seven-read inputs and their own
+admission rules. This retrospective comparison cannot contribute any
+held-out observations or qualify the B5 sampling policy.
+
+### Trajectory consistency
+
+There were 28,904 adjustment observations and 339 visible rate changes. The largest absolute rate change was 57.200 ppm rounded upward to 0.001 ppm. None exceeded the assumed 100 ppm. Seven rejected edges split the six recordings into 13 continuous segments. The retrospective check compared each group's constraints and the constraints propagated through each entire segment.
+
+| Test | Count | Largest minimum (ns) | Fail at 0 ns | 50 ns | 100 ns | 200 ns |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Desktop · Seven reads | 1443 | 0.000 | 0 | 0 | 0 | 0 |
+| Desktop · Eight reads | 1443 | 0.000 | 0 | 0 | 0 | 0 |
+| Desktop · Whole segment | 6 | 0.000 | 0 | 0 | 0 | 0 |
+| Worker · Seven reads | 1443 | 0.000 | 0 | 0 | 0 | 0 |
+| Worker · Eight reads | 1443 | 0.000 | 0 | 0 | 0 | 0 |
+| Worker · Whole segment | 7 | 0.000 | 0 | 0 | 0 | 0 |
+
+All 13 segments admitted a trajectory with zero additional read allowance. The original nonzero QPC brackets remain in that calculation. Zero is only a lower bound under the relaxed switch-time model. It cannot show that read error is zero, that ±100 ns is calibrated, or that 100 ppm bounds an unseen excursion.
+
+### Verification and limits
+
+An independent implementation reconstructed all 26,011 waits and agreed on 4,278 signed errors, their ranks, the 13 segment bounds and the decision. A repeated replay produced identical bytes. The primary and independent B6 reports both returned exit 0. Evidence was sufficient for a negative decision.
+
+A separate synthetic clock with a +2 ms common local offset, ±50 ns reference uncertainty and ±25 ns transfer uncertainty yielded I8 errors from 1,999,925 to 2,000,075 ns. S8 errors were 80 ns higher. No calibrated contemporaneous external reference was available. UTC and access point accuracy remain unqualified. Both original Qualcomm acquisition holds remain intact. No live station acquisition, external time request, clock adjustment, radio change or forced power transition was made.
+
+A future test should fix an independent scoring target with a documented QPC transfer error small enough to distinguish differences of tens of nanoseconds. Measure the effect of read position separately. Repeating the same shared-clock comparison alone cannot resolve absolute timing accuracy. See the [private replay procedure](LOCAL-CLOCK.md#experiment-b6).

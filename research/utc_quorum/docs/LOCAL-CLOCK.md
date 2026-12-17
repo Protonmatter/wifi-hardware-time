@@ -676,6 +676,125 @@ files and choose a fresh output path. To roll back, return to the prior
 observer and retain the exact B5 source for replay. No persistent machine
 setting requires restoration.
 
+## Experiment B6
+
+The [B6.1 design](EXPERIMENT-B6.md) fixes the placement estimators,
+thresholds, sample order and exclusions. Each group keeps eight triples.
+Raw v1 points replay against those eight. For the B6 analysis only, the
+reader reconstructs a second series with the first seven triples. The
+eighth is an additional Windows read. Both series share the same clock.
+
+### Reproduce B6 without collecting
+
+Use Python 3.11+ in `research/utc_quorum`, the exact matching source bytes
+and a fresh report under an existing private directory. Standard-library
+tests use generated measurements and mocked worker failures.
+
+```powershell
+python -B -W error -m unittest tests.test_placement tests.test_placement_series tests.test_placement_trial
+python -B -m clock_observer.placement_report runs/b6-001 --output results/b6-replay.json
+python -B -m verification.verify_placement runs/b6-001 results/b6-replay.json
+```
+
+Keep the original `trial.json`, ordered `run-NN` folders and `complete.json`
+together. Each run requires native files under `local`, extra calls and
+waits in `timing.json`, and the accounting and worker `receipt.json`.
+The primary check binds digests, validates lifecycle and replays all
+observations. The independent calculation then reads the raw records
+again and checks the same results with absolute intercepts and pairwise
+constraints. Neither validates authenticity against an untrusted author.
+Keep detailed evidence private. Only aggregate findings belong in Git.
+
+In `groups`, first check `minimum_eligible` and the transition and stable
+counts. `decision.sufficient` gates interpretation. A true
+`further_evaluation` permits a recommendation for another experiment only.
+`separated` reports a stricter comparison over the held-out brackets.
+Errors use integer femtoseconds. Local signed errors are observed minus
+predicted time. S is a single narrowest read, I is the center of seven
+constraints. The first character selects the start. The second selects
+the scoring target. S8 and I8 use the same held-out read. Effects named
+`twice_fs` must be divided by two before converting units.
+
+The `consistency` object reports lower bounds on a uniform symmetric
+allowance derived within individual groups and across continuous segments.
+It also counts incompatibilities with the declared allowances. A passing
+segment can still contain invisible changes, common bias or timing errors
+outside the modeled assumptions. The observed rate excursions do not
+calibrate a blind rate limit.
+
+### Run a separate series only when intended
+
+The following command starts Windows measurement and bounded CPU work.
+Use ordinary user rights, continuous reported AC, a new private path, and
+allow roughly 13 minutes. The six two-minute periods use one rate policy,
+with five seconds of preconditioning before each. Three periods add one
+hashing child each. The independent worker timeout is 135 s.
+
+```powershell
+python -B -m verification.placement_trial --execute --output runs/b6-001
+```
+
+If Windows reports offline or unknown power, the experiment stops.
+`GetSystemPowerStatus` provides a [reported AC state](https://learn.microsoft.com/en-us/windows/win32/api/winbase/ns-winbase-system_power_status).
+It does not identify the cause of a state change. Preserve the interrupted
+folder. A series without a final seal is ineligible even if some of its
+recordings were individually complete. Never concatenate or resume such
+attempts. A new series requires a new folder. Ctrl+C stops collection and
+triggers cleanup of the owned child.
+
+### Retrospective check of the original B5 effect
+
+This optional analysis was specified separately during B6 acquisition.
+It takes the earlier sealed B5 series and decomposes its observed two-end
+change on the same eligible seconds. Use the original B5 admission rules
+and the 100 ns allowance. Require exact agreement with B5 on the single
+and intersection residuals before reporting the mixed cases. Group by
+original workload and schedule. Keep the descriptive results out of the
+B6 decision. The B5 groups had seven reads and have no eighth witness.
+
+```powershell
+python -B -m verification.placement_archive runs/b5-001 --output results/b5-placement.json
+```
+
+### Optional independent comparison
+
+Use only original, time-aligned input with supporting evidence. For
+synthetic controls set `kind` to `synthetic` in both input documents.
+No live reference traffic or device interaction comes from this reader.
+
+```powershell
+python -B -m verification.placement_reference runs/b6-001 --reference intervals.json --provenance provenance.json --calibration calibration.bin --mapping mapping.bin --output results/b6-reference.json
+```
+
+- The interval JSON contains exactly `schema` = `wht/placement-reference-v1`,
+  `kind` (`external` or `synthetic`), `trial_sha256` of the trial completion
+  file, `provenance_sha256`, positive integer `qpc_hz` and a nonempty `samples`
+  list. Each entry contains `recording` (original native plan ID), `second`
+  (zero based), `target_twice_ns` (sum of the target eighth bracket's two
+  QPC coordinates), `lo_utc_ns`, `hi_utc_ns` and `transfer_ns`. Numeric
+  fields are integers. One entry per target. UTC endpoints use Unix ns and
+  include the reference clock's calibration uncertainty.
+- The provenance JSON contains exactly `schema` = `wht/placement-provenance-v1`,
+  matching `kind` and `trial_sha256`, true `same_boot`, `independent_path`
+  and `calibration_included`, `transfer_convention` = `separate` and the
+  SHA-256 fields `calibration_sha256` and `mapping_sha256`. Supply distinct,
+  nonempty calibration and mapping files. Bind the exact original bytes.
+- `transfer_ns` is a nonnegative symmetric uncertainty in time for the
+  transfer onto QPC. The reader widens the UTC interval once by this amount.
+  Reported external signed intervals are prediction minus UTC. Both error
+  comparisons vary a single shared target. A tie at either possible
+  endpoint leaves direction unresolved. Preserve the printed sign convention
+  when comparing external with local results.
+- Independent human review of the boot, calibrated source and path outside
+  the Wi-Fi hop is still necessary. Metadata alone cannot establish them.
+  No input can set `reference_validated` or `campaign_pass` to true.
+
+For B6, exit 0 means completed, 1 indicates an arithmetic mismatch, 2
+indicates an input or operational failure and 3 indicates an interruption,
+hold, insufficient coverage or no comparable reference sample. Inspect the
+decision separately. To roll back, retain the source and evidence for replay
+and return to the standard observer. There are no persistent host changes.
+
 ## Exit codes and rollback
 
 0 means the requested diagnostic completed with usable data. 2 indicates
