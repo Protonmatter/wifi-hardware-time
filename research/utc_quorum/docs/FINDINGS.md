@@ -186,3 +186,45 @@ The [offline transition check](../verification/transition.py) used later evidenc
 The independent verifier recomputed all 960 admitted one-second scores and checked the read-placement extrema with exact fractions. The [native runbook](LOCAL-CLOCK.md#experiment-b2) separates capture from file-only replay. No local output participates in selecting network voters, transporting conservative endpoints or deciding UTC acceptance.
 
 The two native rates did not observe the same updates. Eight pairs on one host cannot establish the effect of cadence under other clocks, workloads or power states. A physical comparison with an independent UTC reference is still outstanding.
+
+## Experiment B3 • Observing changes in the Windows adjustment
+
+**Earlier rate observations reduced the midpoint error in both workloads. Keep the standard 4 Hz wall reader. Leave the extra rate queries opt-in.** Both algorithms used the same wall readings in the same recordings. Neither supplies a measurement of UTC accuracy.
+
+The [B3.1 design](EXPERIMENT-B3.md) fixed the schedule and decision before collection. Eight one-minute recordings alternated between ordinary desktop activity and one CPU worker. Each workload used two direct starts and two starts after 20 seconds of preconditioning. There were 1,928 native groups, 13,496 bracketed wall readings, no missed native slots and one continuous epoch per run.
+
+### Estimates using information available by the target
+
+The 4 Hz estimate applied a new ratio when the sparse adjustment query returned. The other estimate also consumed the additional queries. Neither used a future fitted switch time. Of 480 one-second blocks, 471 passed all checks. Seven were excluded for query brackets over 5 ms and two for gaps over 20 ms. No adjustment API failures were found. Coverage was at least 58 of 60 in every recording.
+
+| Workload | Eligible | 4 Hz p95 | Extra-query p95 | 4 Hz peak | Extra-query peak | Lower p95 with extra queries |
+|---|---:|---:|---:|---:|---:|---:|
+| Desktop | 236/240 | 205.4 ns | 165.9 ns | 2.955 µs | 0.289 µs | 4/4 runs |
+| One worker | 235/240 | 199.0 ns | 183.0 ns | 0.380 µs | 0.308 µs | 3/4 runs |
+
+Absolute one-second midpoint p95 decreased by 19.2% and 8.0%, respectively. The predeclared rule required lower pooled p95, no larger peak, and a lower p95 in at least three runs per workload. Both workloads met it. In the 471 scored seconds the extra-query estimate had a smaller absolute midpoint error in 169, the same in 198 and a larger one in 104.
+
+A supplementary shared-read sensitivity check found 198 exact ties and 273 unresolved orderings. No individual advantage held for every modeled placement within the two endpoint brackets. This check evaluated the signs of the sum and difference of the two affine residuals at the four shared endpoint corners. It was added after scoring and had no part in the primary decision.
+
+The first half had a lower sparse p95 in one of two runs in each workload and warm-up combination. B2's first-recording pattern did not recur in this continuous 30 s versus 30 s comparison. With only two repeats per combination and a different boundary, there is no causal warm-up conclusion.
+
+### How much timing information is present?
+
+[GetSystemTimeAdjustmentPrecise](https://learn.microsoft.com/en-us/windows/win32/api/sysinfoapi/nf-sysinfoapi-getsystemtimeadjustmentprecise) reports frequencies and state without an effective-change time. The installed Windows Time operational channel was enabled. No time-set or rate-change events were found during this trial. [Microsoft documents throttling of rate-change events](https://learn.microsoft.com/en-us/windows-server/networking/windows-time-service/windows-time-for-traceability). Missing events cannot establish a constant rate.
+
+The separate stream recorded 91,098 extra queries. The median spacing between query returns was 5.274 ms. The v1 recording stream had 278 sampled ratio changes. Four of 48 ten-second spans had a single change, one had none and 43 had multiple changes. No hidden return to an unchanged sparse rate was detected in the adequately covered query intervals. Short-lived activity between queries remains unobservable.
+
+| Conditional reconstruction | Read placement alone | With ±100 ns per wall value |
+|---|---:|---:|
+| Jointly feasible spans | 48/48 | 48/48 |
+| Individually compatible withheld wall groups | 480/480 | 480/480 |
+| Projected switches overlapping the faster query interval | 278/278 | 278/278 |
+| Switches narrowed by wall observations | **3/278** | **3/278** |
+| Median feasible switch width | 249.981 ms | 249.981 ms |
+| Median interval between last old and first new query brackets | 5.312 ms | 5.312 ms |
+
+The overlap count is weak evidence by itself. For 275 changes the fitted interval remained the entire allowed sparse observation gap. The three narrower projections had widths of 200.874, 47.731 and 91.183 ms at zero added tolerance. The additional query brackets locate changes in the **reported value** much more closely. They cannot identify the exact effective time in the Windows clock. Both streams share a source.
+
+The independent checker recomputed all 471 admitted seconds and solved 192 difference-constraint graphs, checking 556 full-fit switch ranges over both tolerances. Repeated replay produced identical bytes. The new solver also reproduced the two B2 switch projections exactly. See the [B3 procedure](LOCAL-CLOCK.md#experiment-b3).
+
+All recordings included the faster queries. Their incremental CPU and wake-up costs relative to an uninstrumented observer remain unmeasured. A separate overhead comparison and validation against tighter read placement would be needed before enabling them by default. The live station session remains held. The quorum, conservative endpoints and prior observer default are unchanged.
