@@ -20,6 +20,12 @@ replay procedure](docs/LOCAL-CLOCK.md#experiment-b2) describes a bounded,
 opt-in CPU workload. Neither the unit suite nor the synthetic rehearsal
 launches this field experiment.
 
+The [B3 protocol](docs/EXPERIMENT-B3.md) adds a separate stream of Windows
+rate queries during the 4 Hz observer's waits. It compares availability-time
+estimates, reconstructs several rate changes jointly, and tests the fit
+against withheld clock values. See the [B3 procedure](docs/LOCAL-CLOCK.md#experiment-b3)
+for evidence requirements, replay and independent verification.
+
 Use Windows and Python 3.11 or later. No additional packages, administrator
 rights, time server access or radio hardware are required for this suite.
 From the repository root run

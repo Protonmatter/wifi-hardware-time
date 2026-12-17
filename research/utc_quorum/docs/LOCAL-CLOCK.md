@@ -378,6 +378,73 @@ for exclusions and scores. It does not revise either B2 decision.
 Exit 0 means the check ran, including a model that does not fit. Exit 2
 means invalid input and exit 3 means no admitted seconds.
 
+## Experiment B3
+
+The [frozen B3.1 plan](EXPERIMENT-B3.md) specifies the order and the
+decision. Run from `research/utc_quorum` with standard-library Python
+3.11 or later. Only the first command below observes the host and starts
+deliberate CPU work. It needs an intended Windows host on AC, normal user
+rights, a new destination, and about ten minutes. No network or device
+requests are made. Keep the observer sources and plan with private data.
+
+```powershell
+python -B -m verification.transition_trial --execute --output runs/b3-001
+python -B -m clock_observer.transitions runs/b3-001 --output results/b3-001.json
+python -B -m verification.verify_transitions runs/b3-001 results/b3-001.json
+```
+
+Create private parent directories first. Eight sessions alternate between
+ordinary desktop use and one supervised worker. A 20 s preconditioning
+wait precedes four sessions. The B2 worker checks AC and its parent and
+has its own 135 s deadline. Each 60 s recording holds 241 scheduled wall
+groups and an extra query log. The observer targets roughly 5 ms between
+additional queries. Wall groups take priority. There is no catch-up burst.
+The trial and per-recording receipts bind the source, timing, workload,
+native outputs and the sidecar. Evidence is unsigned. Protect the private
+folder from modification.
+
+### Read the comparison
+
+* `runs[].blocks` holds one entry per scheduled second, including any
+  exclusion reason. The v1 midpoint reference is retained. The two new
+  estimates integrate from the same initial wall anchor, initialized
+  once its first rate returns. Later updates take effect in the calculation
+  at query return only. Future readings can invalidate an observation
+  for scoring but cannot improve its earlier estimate. This is a replay
+  of information available through the target time.
+* `workloads` contains the paired p95 and peak errors. Divide integer fs
+  by one million for ns. `sufficient` requires coverage and `met` requires
+  the predeclared improvements in both workloads. `halves` compares the
+  two 30 s intervals in a continuous recording. Do not equate this with
+  starting two processes or changing cadence.
+* `runs[].spans` fits each ten-second history separately. Equal sparse
+  ratios share one intercept. A switch must connect lines continuously
+  in the allowed gap. Prefix and suffix intervals propagate constraints
+  from neighboring segments. A projected interval is the set of possible
+  times for that edge, conditional on the other assumptions. Separate
+  marginal extremes need not occur simultaneously. `lag_ns` counts time
+  before the new sparse return, rounded outward.
+* `witness` compares the projection with the extra query stream only
+  after fitting. Additional rate reversals, guards that disagree,
+  query gaps and invalid values remain visible. An overlap is compatibility
+  between two observations of the same Windows mechanism. Neither stream
+  gives an independently observed effective time.
+* `held_out` tests a second fit omitting the wall values at every
+  half-second group. Their QPC brackets and rates remain available.
+  Each group is checked separately against the common training solution.
+  Counts for missing spans and infeasible fits stay separate. The 100 ns
+  tolerance is a sensitivity check. Neither fit feeds the causal estimates.
+
+The independent verifier uses difference constraints in absolute time
+and an all-pairs shortest-path algorithm. It recomputes causal values by
+summing changes over the remaining horizon, checks switch projections
+and query brackets, held-out wall checks and the workload decision.
+Native evidence admission belongs to the primary reader. Exit 0 means
+completed, including a negative finding. Exit 1 is a verification
+mismatch, 2 is invalid input or an operational failure and 3 means a
+hold or insufficient coverage. Stop the foreground trial with Ctrl+C,
+preserve partial evidence and use a fresh path. There is no OS rollback.
+
 ## Exit codes and rollback
 
 0 means the requested diagnostic completed with usable data. 2 indicates
