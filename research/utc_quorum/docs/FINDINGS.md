@@ -294,3 +294,105 @@ The B3 replay retained 236 desktop and 234 loaded seconds common to all policies
 In an exploratory comparison of 272 simple transitions on common B3 seconds, adaptive retained the same first changed-rate query as the full stream in 247 cases. The p95 additional detection delay was 28.8 ms on the desktop and 16.1 ms under load. These are differences in when an observed value became available. B3 informed the adaptive rule and cannot serve as an independent field test.
 
 The independent verifier re-derived policy deadlines, cost totals and coverage, checked 4,304 shared endpoint corners and reproduced the decision. A repeated full report was byte-identical. The optional external comparison preserved a synthetic common bias near 2 ms across all six policies and rejected a shared path. No qualified external UTC input was available. No live station sampling, public time query, settings change or change to the [UTC quorum](SPEC.md) was part of B4. See the [B4 procedure](LOCAL-CLOCK.md#experiment-b4).
+
+## B5 • A local uncertainty budget
+
+**Keep the 4 Hz wall reader. B5 met its local time and cost targets, but the evidence was insufficient to change policy.** Two loaded fixed 5 ms recordings fell below the coverage minimum. In the budget arm under load, overall local error p95 rose by 2.49 ns, which independently failed the frozen rule.
+
+All 18 one-minute recordings finished on AC. The nine load workers completed normally. All 4,338 native groups and 30,366 bracketed reads were retained in 18 continuous epochs. Of 1,080 scheduled seconds, 1,060 were eligible and 551 showed a native rate change. Six seconds had a query wider than 5 ms and 14 had a late return. The two failing fixed 5 ms controls retained 53 and 56 seconds in runs 11 and 18. The minimum was 57 per recording. Every policy and workload had at least 57 eligible changed seconds against a minimum of 20.
+
+The [frozen B5.1 design](EXPERIMENT-B5.md) kept the wall reader at 4 Hz.
+B5 requests a new rate when its remaining local allowance would run out,
+reserving 1 ms for dispatch. It keeps the B4 phase predictor and a 5 ms
+minimum interval. Each adjustment return preserves accumulated uncertainty.
+An accepted wall group can reset it. These assumptions are conditional on
+a 100 ppm rate allowance, no hidden reversal or step and 100 ns per read.
+
+### Paired local errors
+
+The p95 and peak values below are absolute residuals in microseconds.
+Each arrow starts with the four native rate intervals and ends with all
+eligible adjustment returns for the **same** wall endpoints. A changed
+second has at least two distinct rates among its five native post reads.
+The last return can classify a second but cannot predict its preceding
+time. Compare each pair within its own recording. Different policies ran
+in separate one-minute periods.
+
+| Workload and policy | Eligible | Changed | Overall p95 | Changed p95 | Stable p95 | Policy peak |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Desktop · B4 adaptive | 180/180 | 74 | 0.164 → 0.164 | 0.169 → 0.169 | 0.164 → 0.164 | 0.269 |
+| Desktop · B5 budget | 180/180 | 108 | 0.208 → 0.187 | 0.239 → 0.196 | 0.150 → 0.150 | 0.271 |
+| Desktop · Fixed 5 ms | 175/180 | 57 | 0.166 → 0.167 | 0.200 → 0.185 | 0.166 → 0.166 | 0.272 |
+| Worker · B4 adaptive | 180/180 | 101 | 0.200 → 0.164 | 0.200 → 0.164 | 0.205 → 0.205 | 1.848 |
+| Worker · B5 budget | 177/180 | 107 | 0.192 → 0.195 | 0.213 → 0.203 | 0.151 → 0.151 | 0.272 |
+| Worker · Fixed 5 ms | 168/180 | 104 | 0.188 → 0.188 | 0.194 → 0.189 | 0.160 → 0.160 | 0.242 |
+
+In B5 transition seconds the midpoint residual shrank in 60 of 108 desktop pairs and 62 of 107 loaded pairs. Allowing the shared read times to vary inside their QPC brackets left the direction unresolved for all 215 pairs. The data support a scheduling comparison under the declared assumptions. They cannot establish a physical accuracy improvement.
+
+### Time and process cost
+
+The time budget restarts on each valid wall anchor. The one-second score
+does not. Late and unavailable time both count against coverage. Visible
+rate breaches invalidate the affected interval. The maximum excess uses
+only intervals with a computable allowance. Clipped counts refer to
+proposals below the 5 ms floor in the common shadow calculation.
+
+| Workload and policy | Unsupported | Late (ms) | Unavailable (ms) | Invalid anchors | Rate breaches | Max excess (µs) | Clipped |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Desktop · B4 adaptive | 10.3888% | 18699.72 | 0.00 | 0 | 0 | 1.732 | 14 |
+| Desktop · B5 budget | 0.0143% | 25.79 | 0.00 | 0 | 0 | 1.160 | 19 |
+| Desktop · Fixed 5 ms | 0.0343% | 0.00 | 61.65 | 0 | 0 | 0.000 | 105 |
+| Worker · B4 adaptive | 9.9758% | 17956.36 | 0.00 | 0 | 0 | 1.638 | 17 |
+| Worker · B5 budget | 0.1052% | 11.18 | 178.26 | 0 | 0 | 0.483 | 46 |
+| Worker · Fixed 5 ms | 0.2817% | 5.42 | 501.57 | 0 | 0 | 0.460 | 234 |
+
+| Workload and policy | M cycles/s | vs fixed | Waits/s | vs fixed | CPU ms/min | Gap p95 (ms) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Desktop · B4 adaptive | 11.22 | 42.7% | 34.1 | 18.0% | 171.8 | 50.534 |
+| Desktop · B5 budget | 13.24 | 50.3% | 40.0 | 21.1% | 119.8 | 44.539 |
+| Desktop · Fixed 5 ms | 26.31 | 100.0% | 189.5 | 100.0% | 234.3 | 5.570 |
+| Worker · B4 adaptive | 11.17 | 40.1% | 37.0 | 19.7% | 156.2 | 50.517 |
+| Worker · B5 budget | 14.45 | 51.8% | 41.1 | 21.9% | 140.6 | 44.150 |
+| Worker · Fixed 5 ms | 27.87 | 100.0% | 187.4 | 100.0% | 1083.0 | 5.609 |
+
+The rates include the collector process only. Worker, preconditioning,
+offline analysis and deferred sidecar saving are outside that measurement.
+Software wait returns cannot measure energy or hardware wakeups.
+
+The desktop remained in use, including software validation during collection. This was one host in one session. One adaptive run recorded zero process CPU time despite positive cycle counts. The loaded fixed control had wide CPU-time variation. Use the prespecified cycle and wait ratios for cost. The difference between policies cannot be attributed to polling alone.
+
+The result depends on the declared allowances. With the same timestamps and a 1 µs budget at 100 ppm, B5 would have lacked support for 82.46% of desktop time and 83.50% under load. At 5 µs and 50 ppm, those fractions were 0% and 0.099%. These are retrospective calculations with unchanged observations. They cannot establish a new cost or oscillator specification.
+
+| B5 workload | Time supported | Paired errors | Recording cost | Runs lowering p95 |
+| --- | ---: | ---: | ---: | ---: |
+| Desktop | Pass | Pass | Pass | 2/3 |
+| Worker | Pass | Fail | Pass | 2/3 |
+
+Each workload needed at least 99% supported time, at most half the unsupported fraction of B4 adaptive, no visible breach over 100 ppm, and at most 60% of the fixed control’s cycle and wait rates with no extra missed slots. Both workloads passed those tests. The policy also had to lower transition p95, avoid raising overall p95 and lower overall p95 in at least two recordings per workload. The loaded overall p95 went from 192.114 to 194.599 ns. That difference fails the numerical rule even though its physical direction remains unresolved.
+
+### Read placement and consistency
+
+In B5 with ±100 ns per read, intersecting the seven constraints reduced the p95 width of the residual interval from 3.100 to 2.900 µs on the desktop and from 2.800 to 2.700 µs under load. The absolute center residual p95 fell from 186.8 to 112.3 ns and from 194.6 to 114.6 ns respectively. This changes how both endpoints are placed. It does not establish which center is closer to an external clock.
+
+An exploratory check specified during acquisition allowed each observed rate change to have started anywhere from the earlier query start to the later return. The projected interval overlapped the next wall interval for all 4,314 testable adjacent pairs, including 559 with visible changes. Six pairs had an invalid query. Overlap does not establish when a change took effect or exclude hidden excursions.
+
+| Workload and policy | With changes | Stable | Declined | Worst gap (µs) |
+| --- | ---: | ---: | ---: | ---: |
+| Desktop · B4 adaptive | 0/74 | 0/646 | 0 | 0.00000 |
+| Desktop · B5 budget | 0/108 | 0/612 | 0 | 0.00000 |
+| Desktop · Fixed 5 ms | 0/57 | 0/662 | 1 | 0.00000 |
+| Worker · B4 adaptive | 0/101 | 0/619 | 0 | 0.00000 |
+| Worker · B5 budget | 0/108 | 0/611 | 1 | 0.00000 |
+| Worker · Fixed 5 ms | 0/111 | 0/605 | 4 | 0.00000 |
+
+The numerators count disjoint intervals, and the denominators count
+tested pairs. Here a change is visible in **any** query within the pair.
+The check is supplementary. It cannot change the frozen verdict.
+
+### Reproduction and limits
+
+The independent verifier reconstructed 95,271 wait deadlines from 99,634 adjustment observations, checked 4,240 shared endpoint corners across 1,060 eligible seconds and matched the six exposure scenarios and decision. A second replay produced identical report bytes. Both the primary report and the independent check returned exit 3 for insufficient evidence.
+
+A synthetic comparison with a +2 ms common Windows bias and a ±50 ns reference produced an error interval of 1,999,750 to 2,000,250 ns during a second with zero local prediction residual. No concurrent calibrated external reference was available. UTC and AP accuracy remain unqualified. Both acquisition holds were preserved. The archived evidence still contains nine closed requests and eleven report groups, including two without an assignment. B5 made no live station request, public time query or forced power transition. See the [B5 procedure](LOCAL-CLOCK.md#experiment-b5).
+
+A useful next test would hold the rate stream fixed and compare the two wall placements against a same-boot independent reference with a documented QPC transfer uncertainty. Keep the coverage minimum and collect a new complete series. Replacing only the two failed controls would bias the comparison.
