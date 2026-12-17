@@ -212,7 +212,7 @@ class Joint(unittest.TestCase):
                 load_ntp(p, 60)
 
 
-def simulated_session(base: Path, adjusted: int = 10_000_000):
+def simulated_session(base: Path, adjusted: int = 10_000_000, *, rounds: int = 8):
     """Real local capture, NTP admission and UTC evaluator, synthetic producer inputs."""
     import json
     from dataclasses import asdict
@@ -225,9 +225,10 @@ def simulated_session(base: Path, adjusted: int = 10_000_000):
     mf = base / "demo.manifest.json"
     start = base / "sampler-session-start.json"
     cond = base / "demo.conditions.jsonl"
+    end_s = 3 + rounds * 10
     network_rows = [
         replace(exchange(host, r, (3 + 10 * r) * NS + i * 100_000_000, 10_000_000), wq1_ns=500, wq4_ns=500)
-        for r in range(8)
+        for r in range(rounds)
         for i, host in enumerate(HOSTS[:3])
     ]
 
@@ -247,30 +248,31 @@ def simulated_session(base: Path, adjusted: int = 10_000_000):
             if slot == 8:
                 manifest = manifest_for(network_rows, run_id="demo", started_utc="2027-01-15T08:00:02Z")
                 mf.write_bytes(json.dumps(manifest).encode())
-            if slot == 328:
+            if slot == (end_s - 1) * 4:
                 raw.write_bytes(b"".join(json.dumps(asdict(r)).encode() + b"\n" for r in network_rows))
                 cond.write_bytes(b"".join(json.dumps(s).encode() + b"\n" for s in snaps_for(network_rows)))
                 done = completion_record(
                     run_id="demo",
-                    rounds_completed=8,
+                    rounds_completed=rounds,
                     rows=len(network_rows),
                     run_path=raw,
                     conditions_path=cond,
                     manifest_path=mf,
-                    round_clock=dict(first_ns=3 * NS, last_ns=73 * NS, end_ns=83 * NS),
+                    round_clock=dict(first_ns=3 * NS, last_ns=(end_s - 10) * NS, end_ns=end_s * NS),
                 )
                 (base / "demo.complete.json").write_bytes(json.dumps(done).encode())
             obs = row(slot, adjusted=adjusted)
             self.t = obs.available
             return obs
 
-    capture(base / "local", Demo(), seconds=85, reads=1, watch={"ntp": base, "tsf": base})
+    capture(base / "local", Demo(), seconds=end_s + 2, reads=1, watch={"ntp": base, "tsf": base})
     station = Station(
         10**7,
         2 * 10**7,
-        84 * 10**7,
+        (end_s + 1) * 10**7,
         sha(start.read_bytes()),
-        tuple(Tsf(i, i * 10**6, i * 10**7, i * 10**7 + 1000, i * 10**7 + 3000) for i in range(3, 84)),
+        tuple(Tsf(i, i * 10**6, i * 10**7, i * 10**7 + 1000, i * 10**7 + 3000)
+              for i in range(3, end_s + 1)),
         {},
         {},
     )

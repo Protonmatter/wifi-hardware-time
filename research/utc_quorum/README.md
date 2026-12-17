@@ -9,6 +9,11 @@ clock movement. They cannot establish the accuracy of UTC or of an access point.
 
 ## Start offline
 
+The [B1 implementation plan](docs/EXPERIMENT-B1.md) fixes the workloads,
+cadences, joint evidence checks and follow-up rule. See the
+[B1 runbook](docs/LOCAL-CLOCK.md#experiment-b1) for the read-only preflight,
+paired replay and synthetic four-channel rehearsal.
+
 Use Windows and Python 3.11 or later. No additional packages, administrator
 rights, time server access or radio hardware are required for this suite.
 From the repository root run
@@ -19,9 +24,11 @@ python -m compileall -q .
 python -B -W error -m unittest discover -s tests -t . -q
 ```
 
-Root test discovery also runs this suite as an isolated Windows subprocess.
+Root test discovery also runs this suite and the pinned synthetic rehearsal
+in isolated Windows subprocesses.
 The nested tests use their own package imports. A full Git history containing
-`cd97c0d700888ce8cf925648c11ed54ba338537a` is required for real station replay.
+`cd97c0d700888ce8cf925648c11ed54ba338537a` is required for station replay
+and the pinned rehearsal.
 The station reader verifies the digest of 16 upstream source files before import.
 
 ## Measurement boundaries

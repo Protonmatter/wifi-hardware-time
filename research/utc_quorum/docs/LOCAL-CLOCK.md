@@ -186,6 +186,113 @@ the same grid within a continuous epoch. A shared, changing path bias
 remains indistinguishable from a change in the network-derived clock.
 Conditional station TSF is not an independent UTC or AP reference.
 
+## Experiment B1
+
+The [frozen design](EXPERIMENT-B1.md) fixes the observation protocol and
+decision rule. Run the commands from `research/utc_quorum`. A full-history
+checkout is needed for the two commands that inspect the pinned source.
+Ordinary user permissions suffice.
+
+### Check acquisition holds
+
+```powershell
+python -B -m clock_observer.preflight --state-root "<owner of acquisition artifacts>" --wht ../..
+```
+
+Point `--state-root` at the actual acquisition repository containing
+`artifacts/`. The command reads marker status, checks administrator access,
+samples Windows once and verifies the offline source pin. It emits no
+marker payload, device IDs or absolute observation times. A passive marker
+can outlive its owner. Its presence does not establish a running process.
+An empty or separate checkout cannot establish release. A successful
+inspection exits 3 because authorization remains outside this tool. API
+setup or Git verification failure exits 2. Never remove markers to rerun.
+
+### Rehearse four series without hardware
+
+```powershell
+python -B -W error -m verification.rehearse --wht ../..
+```
+
+The fixture uses a synthetic local source, fabricated NTP exchanges and
+synthetic screened station samples. The local writer, NTP evidence loader,
+quorum and pinned station settlement are real. The rehearsal begins after
+station screening. It cannot test firmware, ETW, device identity or
+delivery from real hardware. Expect eight joint windows, three after
+initial acquisition and two usable changes. Exit 1 indicates a failed
+control. Exit 2 indicates an input or setup error.
+
+The `join` output now also carries `changes`, schema `wht/qpc-changes-v1`.
+There is one entry per window. The first has no predecessor. Each later
+entry compares only its predecessor and lists refusal reasons instead of
+numbers when unsupported. Require regular grid spacing, both windows
+joint, one continuous local epoch and contiguous station sequences with
+no inter-sample gap over three seconds across the supporting brackets.
+Both initial acquisition and reacquisition withhold the change. The
+older `post_acquisition_joint` count excludes only initial acquisition.
+
+Windows values are changes in fs. Each station and network change interval
+is in ns. Subtract the earlier high from the later low, then the earlier
+low from the later high. Preserve the network point change separately.
+Read the original rows for availability and the two endpoint brackets.
+No interpolation or hidden rate-update guarantee is implied. Use
+`changes.usable` to count comparable pairs even if `join` exits 0.
+
+### Score the two local recordings
+
+Record the two arms under the [B1 protocol](EXPERIMENT-B1.md) and use
+fresh private result paths. The first command can also take a single run
+without `--loaded`. Omit `--arm` for the single-run verification.
+
+The field worker was one ordinary-priority Python process. It repeatedly
+hashed a 64 KiB zero buffer with SHA-256 in batches of 512, checking AC,
+the stop signal and a 490 s deadline between batches. The parent waited
+for a worker-ready signal and stopped it in the capture cleanup path.
+Record worker CPU time, elapsed time and exit reason outside the clock
+trace. No radio or network load is involved.
+
+```powershell
+python -B -m clock_observer.cadence runs/b1-desktop --loaded runs/b1-loaded --output results/b1-pair.json
+python -I -B verification/verify_cadence.py runs/b1-desktop results/b1-pair.json --arm desktop
+python -I -B verification/verify_cadence.py runs/b1-loaded results/b1-pair.json --arm loaded
+```
+
+Only native 25 ms, seven-read v1 recordings with the default policy can
+enter this comparison. Report each one-second block even if excluded.
+For each retained cadence, read `groups.all`, `groups.changed` and
+`groups.unchanged`. A change means at least two different frequency ratios
+occur in the 41 native observations including the final endpoint. The
+comparison uses identical endpoints for all four rates. The last rate
+cannot predict its own preceding interval. `rounded_vs_4hz` counts
+comparisons of the stored fixed-point residuals. Even when the rate stays
+constant, rounding a different number of terms can separate those scores
+by a few femtoseconds. Keep these counts for auditing the primary method.
+
+Two **supplementary** comparisons were added after inspecting the desktop
+arm. They do not enter the predeclared selection rule. `midpoint_vs_4hz`
+compares the exact rational residual magnitudes. `bracket_vs_4hz` uses the
+same possible read instant in both predictions. For 4 Hz residual A and
+candidate B, evaluate the two affine forms A−B and A+B on every shared
+native read bracket using the combined coefficients. Their product has
+the sign of A²−B². Fixed equal signs imply the candidate has a smaller
+absolute residual for every placement. Fixed opposite signs imply a
+larger residual. An identically zero factor proves equality. The remaining
+cases are unresolved. This accounts only for read placement under the
+sampled model, with no confidence level or absolute accuracy guarantee.
+
+A paired report requires sequential desktop and loaded observations on
+one QPC scale. The rule checks duration, AC and coverage. It cannot
+authenticate the workload, so verify the worker lifetime and exit status
+separately. The output never changes the default. Exit 0 can mean that
+no faster cadence met the rule. Exit 3 indicates insufficient evidence.
+An existing output or a refused recording yields exit 2.
+
+The independent verifier uses exact fractions to compute the extremes of
+the linear residual in the read brackets. It checks every matched score,
+the overall rank statistics and input hashes. It relies on production
+replay for epoch validity and exclusions. Exit 0 means verified, 1 means
+a discrepancy, 2 indicates invalid inputs and 3 means no matched score.
+
 ## Exit codes and rollback
 
 0 means the requested diagnostic completed with usable data. 2 indicates

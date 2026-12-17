@@ -17,7 +17,7 @@ from typing import Callable
 
 from .capture import Record, encode, read, sha, write_once
 from .model import NS, SCALE
-from .station import Station, load_station, settle_at, upstream
+from .station import STALE_S, Station, load_station, settle_at, upstream
 
 VERSION = "wht/qpc-comparison-v1"
 
@@ -174,6 +174,7 @@ def _network(w, unknown: bool) -> dict:
     return dict(
         formed=w.formed,
         acquiring=w.acquiring,
+        reacquiring=w.reacquiring,
         invalidated=w.invalidated or None,
         link_unknown=unknown,
         operators=len(w.members),
@@ -183,6 +184,83 @@ def _network(w, unknown: bool) -> dict:
         span_s=w.span_s,
         rate=w.rate,
     )
+
+
+def _station_continuous(station: Station, first: int, last: int) -> bool:
+    """Even a gap strictly between two settled brackets invalidates the change."""
+    samples = station.samples
+    i = bisect_left(samples, first, key=lambda s: s.sequence)
+    n = last - first + 1
+    if n <= 0 or i + n > len(samples):
+        return False
+    for j in range(i, i + n):
+        s = samples[j]
+        if s.sequence != first + (j - i):
+            return False
+        if j > i and s.lower_qpc - samples[j - 1].upper_qpc > STALE_S * station.hz:
+            return False
+    return True
+
+
+def _complete_bound(network: dict) -> bool:
+    return (
+        all(type(network[k]) is int for k in ("estimate_ns", "bound_lo_ns", "bound_hi_ns"))
+        and network["bound_lo_ns"] <= network["bound_hi_ns"]
+    )
+
+
+def _changes(records: list[dict], width: int, station: Station) -> dict:
+    """Difference only adjacent, fully supported windows. No verdict or feedback path."""
+    rows: list[dict] = []
+    for i, b in enumerate(records):
+        reasons: list[str] = []
+        item = dict(to_index=b["index"], from_index=None, reasons=reasons)
+        rows.append(item)
+        if not i:
+            reasons.append("first")
+            continue
+        a = records[i - 1]
+        item["from_index"] = a["index"]
+        elapsed = b["qpc_ns"] - a["qpc_ns"]
+        if b["index"] != a["index"] + 1 or elapsed != width * NS:
+            reasons.append("nonadjacent")
+        for end, record in (("from", a), ("to", b)):
+            network = record["network"]
+            reasons.extend(f"{end}_{cause}" for cause in record["unavailable"])
+            for flag in ("acquiring", "reacquiring"):
+                if network[flag]:
+                    reasons.append(f"{end}_{flag}")
+            if not _complete_bound(network):
+                reasons.append(f"{end}_incomplete_bound")
+        if reasons:
+            continue
+        x, y = a["local"], b["local"]
+        u, v = a["station"], b["station"]
+        if x["epoch"] != y["epoch"]:
+            reasons.append("local_epoch_break")
+        if not _station_continuous(station, u["earlier"], v["later"]):
+            reasons.append("station_gap")
+        if reasons:
+            continue
+        # Offsets can be at Unix-epoch scale. Subtract as integers. For each
+        # interval the smaller change pairs the later low with the earlier high.
+        p, q = a["network"], b["network"]
+        item.update(
+            elapsed_ns=elapsed,
+            local=dict(
+                observed_fs=y["observed_interpolated_fs"] - x["observed_interpolated_fs"],
+                predicted_fs=y["predicted_fs"] - x["predicted_fs"],
+                residual_fs=y["residual_fs"] - x["residual_fs"],
+                endpoint_slots=[x["brackets_at_slots"], y["brackets_at_slots"]],
+            ),
+            station=dict(low_ns=v["low_ns"] - u["high_ns"], high_ns=v["high_ns"] - u["low_ns"]),
+            network=dict(
+                estimate_ns=q["estimate_ns"] - p["estimate_ns"],
+                low_ns=q["bound_lo_ns"] - p["bound_hi_ns"],
+                high_ns=q["bound_hi_ns"] - p["bound_lo_ns"],
+            ),
+        )
+    return dict(schema="wht/qpc-changes-v1", rows=rows, usable=sum(not r["reasons"] for r in rows))
 
 
 def combine(rec: Record, net: Network, station: Station, settle: Callable) -> dict:
@@ -235,6 +313,7 @@ def combine(rec: Record, net: Network, station: Station, settle: Callable) -> di
         ),
         station_screen=station.audit,
         windows=records,
+        changes=_changes(records, net.width, station),
         joint_windows=sum(r["joint"] for r in records),
         post_acquisition_joint=sum(r["joint"] and not r["network"]["acquiring"] for r in records),
         interpretation="Local movement relative to its epoch. Station and network are separate offsets "
@@ -283,7 +362,8 @@ def main() -> int:
                 return 0
             payload = combine(read(args.local), load_ntp(args.ntp, args.window), track, api.settle)
             write_once(args.output, encode(payload))
-            print(f"joint windows: {payload['joint_windows']}/{len(payload['windows'])}, diagnostic only")
+            print(f"joint windows: {payload['joint_windows']}/{len(payload['windows'])}, "
+                  f"usable changes: {payload['changes']['usable']}, diagnostic only")
             return 0 if payload["joint_windows"] else 3
     except SessionMismatch as exc:
         print(f"comparison refused: {exc}", file=sys.stderr)
