@@ -10,7 +10,7 @@ Find the calls, file names, terms and short strings recorded in this research. T
 
 ## Search
 
-Indexed **492 source files** and **16547 distinct terms**.
+Indexed **502 source files** and **16808 distinct terms**.
 
 The [JSON index](research-index.json) includes Python definitions/calls, C/Java/PowerShell call-shaped tokens, authored short strings and Markdown code terms. Vendor binaries, local artifacts, historical reproduction sources and generated indexes are excluded. Unresolved call-shaped tokens are explicitly labeled.
 
@@ -317,9 +317,12 @@ Hashes use UTF-8 text with LF newlines so the navigation index is portable acros
 | [research/tsf/sampler_win32.py](../../research/tsf/sampler_win32.py) | `e1c36a52535d` |
 | [research/tsf/sampler_worker.py](../../research/tsf/sampler_worker.py) | `e676919043f5` |
 | [research/tsf/tsf_sampler.py](../../research/tsf/tsf_sampler.py) | `60ced325aa38` |
-| [research/utc_quorum/README.md](../../research/utc_quorum/README.md) | `c5b9d58c270e` |
+| [research/utc_quorum/README.md](../../research/utc_quorum/README.md) | `86475eef5a6b` |
 | [research/utc_quorum/analyze.py](../../research/utc_quorum/analyze.py) | `606edf798919` |
 | [research/utc_quorum/clock_observer/__init__.py](../../research/utc_quorum/clock_observer/__init__.py) | `40c6333d3f33` |
+| [research/utc_quorum/clock_observer/budget.py](../../research/utc_quorum/clock_observer/budget.py) | `d15e2bd4fd1b` |
+| [research/utc_quorum/clock_observer/budget_evidence.py](../../research/utc_quorum/clock_observer/budget_evidence.py) | `30952c280aa1` |
+| [research/utc_quorum/clock_observer/budget_report.py](../../research/utc_quorum/clock_observer/budget_report.py) | `bc1af9c76c3a` |
 | [research/utc_quorum/clock_observer/cadence.py](../../research/utc_quorum/clock_observer/cadence.py) | `0602b9fbf8e1` |
 | [research/utc_quorum/clock_observer/capture.py](../../research/utc_quorum/clock_observer/capture.py) | `5768661dd371` |
 | [research/utc_quorum/clock_observer/cost.py](../../research/utc_quorum/clock_observer/cost.py) | `a4084176faa4` |
@@ -338,8 +341,9 @@ Hashes use UTF-8 text with LF newlines so the navigation index is portable acros
 | [research/utc_quorum/docs/EXPERIMENT-B2.md](../../research/utc_quorum/docs/EXPERIMENT-B2.md) | `459b6e99247e` |
 | [research/utc_quorum/docs/EXPERIMENT-B3.md](../../research/utc_quorum/docs/EXPERIMENT-B3.md) | `464317b7d34f` |
 | [research/utc_quorum/docs/EXPERIMENT-B4.md](../../research/utc_quorum/docs/EXPERIMENT-B4.md) | `b343e9c22f9d` |
+| [research/utc_quorum/docs/EXPERIMENT-B5.md](../../research/utc_quorum/docs/EXPERIMENT-B5.md) | `bf8409f0d166` |
 | [research/utc_quorum/docs/FINDINGS.md](../../research/utc_quorum/docs/FINDINGS.md) | `3c514b43d775` |
-| [research/utc_quorum/docs/LOCAL-CLOCK.md](../../research/utc_quorum/docs/LOCAL-CLOCK.md) | `4a820aea0921` |
+| [research/utc_quorum/docs/LOCAL-CLOCK.md](../../research/utc_quorum/docs/LOCAL-CLOCK.md) | `e78a95ba7ddd` |
 | [research/utc_quorum/docs/NEXT-EXPERIMENT.md](../../research/utc_quorum/docs/NEXT-EXPERIMENT.md) | `99cc44e54d70` |
 | [research/utc_quorum/docs/RUNBOOK.md](../../research/utc_quorum/docs/RUNBOOK.md) | `78681ebf750b` |
 | [research/utc_quorum/docs/SPEC.md](../../research/utc_quorum/docs/SPEC.md) | `db2072a31142` |
@@ -348,6 +352,8 @@ Hashes use UTF-8 text with LF newlines so the navigation index is portable acros
 | [research/utc_quorum/tests/test_acceptance.py](../../research/utc_quorum/tests/test_acceptance.py) | `0cda07891941` |
 | [research/utc_quorum/tests/test_admission.py](../../research/utc_quorum/tests/test_admission.py) | `475b84fcbb07` |
 | [research/utc_quorum/tests/test_analyze.py](../../research/utc_quorum/tests/test_analyze.py) | `91f8420b808a` |
+| [research/utc_quorum/tests/test_budget.py](../../research/utc_quorum/tests/test_budget.py) | `f7da4abf4315` |
+| [research/utc_quorum/tests/test_budget_report.py](../../research/utc_quorum/tests/test_budget_report.py) | `4a8ede340b94` |
 | [research/utc_quorum/tests/test_cadence.py](../../research/utc_quorum/tests/test_cadence.py) | `b9589f78c700` |
 | [research/utc_quorum/tests/test_campaign.py](../../research/utc_quorum/tests/test_campaign.py) | `925a5a484116` |
 | [research/utc_quorum/tests/test_clock_changes.py](../../research/utc_quorum/tests/test_clock_changes.py) | `35bf005f6dcf` |
@@ -390,6 +396,9 @@ Hashes use UTF-8 text with LF newlines so the navigation index is portable acros
 | [research/utc_quorum/utc_quorum/report.py](../../research/utc_quorum/utc_quorum/report.py) | `ebe7ab2f2a6d` |
 | [research/utc_quorum/utc_quorum/sources.py](../../research/utc_quorum/utc_quorum/sources.py) | `8aa752ba1621` |
 | [research/utc_quorum/utc_quorum/windows.py](../../research/utc_quorum/utc_quorum/windows.py) | `2c155a646b2b` |
+| [research/utc_quorum/verification/budget_consistency.py](../../research/utc_quorum/verification/budget_consistency.py) | `20f28115e7e5` |
+| [research/utc_quorum/verification/budget_reference.py](../../research/utc_quorum/verification/budget_reference.py) | `a8430b2011ad` |
+| [research/utc_quorum/verification/budget_trial.py](../../research/utc_quorum/verification/budget_trial.py) | `e5aa84b134f4` |
 | [research/utc_quorum/verification/cost_reference.py](../../research/utc_quorum/verification/cost_reference.py) | `e0a941694e4c` |
 | [research/utc_quorum/verification/cost_replay.py](../../research/utc_quorum/verification/cost_replay.py) | `dc91271a10e2` |
 | [research/utc_quorum/verification/cost_trial.py](../../research/utc_quorum/verification/cost_trial.py) | `aba2c08a16e3` |
@@ -404,6 +413,7 @@ Hashes use UTF-8 text with LF newlines so the navigation index is portable acros
 | [research/utc_quorum/verification/rehearse.py](../../research/utc_quorum/verification/rehearse.py) | `524c69970f4d` |
 | [research/utc_quorum/verification/transition.py](../../research/utc_quorum/verification/transition.py) | `741eccb3faa6` |
 | [research/utc_quorum/verification/transition_trial.py](../../research/utc_quorum/verification/transition_trial.py) | `b5b38c7cdcea` |
+| [research/utc_quorum/verification/verify_budget.py](../../research/utc_quorum/verification/verify_budget.py) | `b057bb44ec39` |
 | [research/utc_quorum/verification/verify_cadence.py](../../research/utc_quorum/verification/verify_cadence.py) | `c94d76c4dbef` |
 | [research/utc_quorum/verification/verify_cost.py](../../research/utc_quorum/verification/verify_cost.py) | `5879b84e1c81` |
 | [research/utc_quorum/verification/verify_native.py](../../research/utc_quorum/verification/verify_native.py) | `204780141441` |

@@ -32,6 +32,12 @@ causal adaptive schedule. The [cost procedure](docs/LOCAL-CLOCK.md#experiment-b4
 separates opt-in Windows collection, private replay, independent checks
 and development-data simulations. No policy changes the default.
 
+The [B5 protocol](docs/EXPERIMENT-B5.md) asks when another adjustment
+query is needed to stay within a conditional 5 µs local allowance. It
+compares that schedule with B4 adaptive and fixed 5 ms polling over full
+minutes. See the [B5 procedure](docs/LOCAL-CLOCK.md#experiment-b5) for
+private replay, the independent audit and an optional reference check.
+
 Use Windows and Python 3.11 or later. No additional packages, administrator
 rights, time server access or radio hardware are required for this suite.
 From the repository root run

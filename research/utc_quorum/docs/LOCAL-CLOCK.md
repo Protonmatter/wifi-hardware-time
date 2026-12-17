@@ -558,6 +558,124 @@ interrupted or insufficient evidence. To abort press Ctrl+C in the
 foreground runner. Preserve partial output. No services, startup tasks,
 clock settings or wireless policies need restoration.
 
+## Experiment B5
+
+The [frozen plan](EXPERIMENT-B5.md) evaluates a conditional local
+uncertainty budget. The [findings](FINDINGS.md) distinguish eligibility,
+local prediction error, supported time and recorder cost. All code runs
+from `research/utc_quorum` with Python 3.11+ and the standard library.
+The default observer, station sampler and UTC votes remain separate.
+
+### Test and reproduce privately
+
+Use a matching source checkout with the original line endings. Both the
+collector and the analyzer hash file bytes. Create an empty destination
+under an existing private results directory. For an existing sealed
+recording use
+
+```powershell
+python -B -W error -m unittest tests.test_budget tests.test_budget_report
+python -B -m clock_observer.budget_report runs/b5-001 --output results/b5-replay.json
+python -B -m verification.verify_budget runs/b5-001 results/b5-replay.json
+```
+
+The tests use synthetic data. The report reader binds the plan, source
+hashes, 18 ordered receipts and AC and worker evidence. It recomputes v1
+points and the schedule before scoring. Use the independent arithmetic
+check **after** that validation. It reconstructs the same deadlines,
+uncertainty charges, paired endpoint extremes and decisions using the raw
+observations. A hash detects changes relative to a trusted digest. It
+does not establish authenticity. Keep inputs and detailed reports private.
+
+`decision.sufficient` describes recording and transition coverage plus
+availability of the fixed control's cost measurements. `follow_up` also
+requires all three gates in **both** workloads. A successful replay can
+give a negative decision. `groups` contains costs, matched errors, read
+placement summaries and six `shadow` cases. A shadow case reuses actual
+timestamps. It cannot predict how much a different schedule would cost.
+`runs` contains the original exclusions and one-second results. All
+residuals are in femtoseconds. One µs equals one billion fs.
+
+### Collect only a planned new series
+
+On the intended Windows host, use ordinary user rights and continuous AC
+power. Allow about 20 minutes with a normal desktop workload and no other
+planned load changes. Each loaded minute uses one supervised hashing
+worker, including five seconds of preconditioning before measurement.
+The following is the only B5 command that starts observation or a worker.
+Supply a fresh private folder below an existing directory.
+
+```powershell
+python -B -m verification.budget_trial --execute --output runs/b5-001
+```
+
+`trial.json` binds the scheduling code, order and plan. Each `run-NN`
+contains the ordinary `local` evidence, `timing.json` with extra rate
+queries and waits, and a cost and lifecycle `receipt.json`. The final
+`complete.json` seals all 18 receipts. Never splice recordings from
+different sessions. Ctrl+C stops the foreground runner and triggers
+worker cleanup. Preserve incomplete output. Use a fresh folder for any
+later series. No elevation, trace, radio, service or clock change is needed.
+
+### Supplementary check of the local model
+
+This exploratory check was specified during collection, after the frozen
+design. It cannot change eligibility, the six scenarios or the decision.
+From the same sealed input run
+
+```powershell
+python -B -m verification.budget_consistency runs/b5-001 --output results/b5-consistency.json
+```
+
+For each adjacent 250 ms pair in one epoch, use both agreeing guards,
+all intervening valid rate observations and the two seven-read intervals
+with the original 100 ns allowance. Keep all scheduled pairs in the
+denominator and report rejected pairs separately. A switch from f to g,
+known by a new return a, can have happened as early as the previous
+query start b. Relative to applying g at a, it can move the prediction
+by any amount between zero and (g − f)(a − b), with the endpoints sorted.
+Add these signed intervals to the projected starting interval and test
+for overlap with the next wall interval. Compare exact rational endpoints
+before rounding. Count a visible change over 100 ppm separately.
+
+Disjoint intervals contradict the joint assumptions for that pair. The
+data cannot identify which assumption failed. Overlap is necessary and
+insufficient to validate the clock. A common offset cancels and some
+hidden rate excursions remain undetectable. No result is a bound on UTC.
+
+### Interpretation and optional reference
+
+The budget clock restarts on a valid wall group. A rate reading retains
+the cost of earlier changes. Support under 5 µs assumes 100 ns of wall
+allowance per read, a 100 ppm limit while blind and observable changes
+without hidden excursions. Inspect `unsupported_ns`, `unavailable_ns`,
+`past_deadline_ns` and `breaches` even if every midpoint score is small.
+A one-second prediction has a separate origin and uses no intermediate
+wall corrections. Neither calculation establishes UTC.
+
+With original reference intervals and a reviewed provenance file, use
+
+```powershell
+python -B -m verification.budget_reference runs/b5-001 --reference "<private intervals.json>" --provenance "<calibration and mapping file>" --output results/b5-reference.json
+```
+
+Use the B4 interval fields above with schema `wht/budget-reference-v1`.
+Bind `trial_sha256` to the B5 completion bytes and `provenance_sha256` to
+the supplied nonempty file. The bridge compares the projected starting
+intersection against the supplied UTC interval at the target midpoint,
+without using the target wall value as a correction. Errors are signed
+prediction minus reference, including anchor placement and the supplied
+interval. This comparison does not add a separate rate-model guarantee.
+Confirm calibration, provenance, boot mapping and an independent path
+outside the Wi-Fi hop separately. Synthetic input stays labeled.
+
+Exit 0 means the diagnostic completed, 1 means the independent audit
+found a mismatch, 2 means an invalid input or failed operation and 3
+means a hold, interruption or insufficient evidence. Retain the original
+files and choose a fresh output path. To roll back, return to the prior
+observer and retain the exact B5 source for replay. No persistent machine
+setting requires restoration.
+
 ## Exit codes and rollback
 
 0 means the requested diagnostic completed with usable data. 2 indicates
