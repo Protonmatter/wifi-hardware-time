@@ -228,3 +228,69 @@ The overlap count is weak evidence by itself. For 275 changes the fitted interva
 The independent checker recomputed all 471 admitted seconds and solved 192 difference-constraint graphs, checking 556 full-fit switch ranges over both tolerances. Repeated replay produced identical bytes. The new solver also reproduced the two B2 switch projections exactly. See the [B3 procedure](LOCAL-CLOCK.md#experiment-b3).
 
 All recordings included the faster queries. Their incremental CPU and wake-up costs relative to an uninstrumented observer remain unmeasured. A separate overhead comparison and validation against tighter read placement would be needed before enabling them by default. The live station session remains held. The quorum, conservative endpoints and prior observer default are unchanged.
+
+## Experiment B4 • Adjustment sampling cost
+
+**Keep the standard 4 Hz wall reader. Adaptive sampling reduced overhead, but the trial did not qualify a new policy.** The [B4.1 protocol](EXPERIMENT-B4.md) was fixed before the first field capture. A single Windows ARM64 host on AC recorded 72 separate 15 s arms. Each policy appeared in every position once per workload. Every ordered policy pair occurred once within each workload. The six loaded blocks each had one bounded CPU worker. All wall readings stayed at 4 Hz.
+
+The baseline made no extra adjustment queries. The four fixed policies added a guard before each wall group and polled between groups. Adaptive started at 50 ms. A reported rate change triggered 5 ms queries around each of the next four one-second anniversaries, from 80 ms before to 40 ms after each. Each subsequent change restarted the schedule. Those opportunities were based on the earlier B3 trace. No future time measurement was used to choose a query.
+
+### Prospective measurements
+
+The trial retained 1,076 of 1,080 seconds. There were 4,392 native groups, 30,744 precise time reads, 70,793 extra adjustment queries and no missed native slots. The p95 is the nearest-rank 95th percentile of absolute one-second prediction error. In each row the sparse estimate uses the native post-read adjustment only. The policy estimate also uses that row's extra queries as they return. Each pair shares its endpoints. Different rows span different Windows adjustments.
+
+| Workload | Policy | Eligible | Sparse p95 (ns) | Policy p95 (ns) | Sparse peak (µs) | Policy peak (µs) | Lower p95 runs |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Desktop | 4 Hz only | 90/90 | 250.5 | 250.5 | 4.519 | 4.519 | — |
+| Desktop | 50 ms | 90/90 | 212.3 | 192.6 | 0.352 | 0.232 | 2/6 |
+| Desktop | 20 ms | 89/90 | 210.6 | 191.7 | 0.254 | 0.254 | 3/6 |
+| Desktop | 10 ms | 90/90 | 248.7 | 219.7 | 0.313 | 0.376 | 3/6 |
+| Desktop | 5 ms | 90/90 | 204.6 | 204.6 | 0.308 | 0.294 | 2/6 |
+| Desktop | Adaptive | 90/90 | 212.7 | 211.9 | 0.414 | 0.292 | 2/6 |
+| Worker | 4 Hz only | 90/90 | 199.8 | 199.8 | 0.621 | 0.621 | — |
+| Worker | 50 ms | 90/90 | 178.1 | 196.2 | 0.224 | 0.214 | 2/6 |
+| Worker | 20 ms | 90/90 | 200.4 | 205.9 | 0.233 | 0.244 | 0/6 |
+| Worker | 10 ms | 90/90 | 195.6 | 186.9 | 0.229 | 0.238 | 3/6 |
+| Worker | 5 ms | 90/90 | 170.1 | 163.6 | 0.207 | 0.207 | 2/6 |
+| Worker | Adaptive | 87/90 | 182.6 | 153.7 | 1.810 | 0.216 | 1/6 |
+
+### Acquisition cost
+
+Costs divide summed counts by measured QPC duration. The counting interval includes native output and in-memory query logging. Deferred serialization, replay and worker execution are separate. The baseline still measures its own waits. A software sleep return is a proxy for scheduling activity. It cannot establish a hardware wakeup or energy cost.
+
+| Workload | Policy | Million cycles/s | Waits/s | CPU ms/min | Cycles vs 5 ms | Waits vs 5 ms | Report window median (ms) |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Desktop | 4 Hz only | 9.39 | 4.0 | 124.9 | 26.7% | 2.1% | — |
+| Desktop | 50 ms | 13.55 | 20.0 | 187.3 | 38.6% | 10.5% | 50.225 |
+| Desktop | 20 ms | 17.93 | 51.9 | 312.2 | 51.1% | 27.2% | 20.374 |
+| Desktop | 10 ms | 24.83 | 99.8 | 260.2 | 70.7% | 52.3% | 10.250 |
+| Desktop | 5 ms | 35.11 | 190.8 | 791.0 | 100.0% | 100.0% | 5.259 |
+| Desktop | Adaptive | 14.03 | 27.8 | 114.5 | 40.0% | 14.5% | 5.327 |
+| Worker | 4 Hz only | 5.31 | 4.0 | 31.2 | 23.8% | 2.1% | — |
+| Worker | 50 ms | 8.22 | 20.0 | 437.2 | 36.8% | 10.6% | 50.300 |
+| Worker | 20 ms | 10.78 | 52.0 | 104.1 | 48.3% | 27.6% | 20.321 |
+| Worker | 10 ms | 15.53 | 99.9 | 312.3 | 69.5% | 53.0% | 10.233 |
+| Worker | 5 ms | 22.34 | 188.4 | 406.0 | 100.0% | 100.0% | 5.346 |
+| Worker | Adaptive | 9.32 | 34.8 | 104.1 | 41.7% | 18.5% | 5.404 |
+
+The report window covers the last old query start through the first new query return for one observed transition with consistent guards. It does not identify the effective Windows update time. Ambiguous changes, gaps and hidden excursions stay separate. Cycle counts are aggregate [collector process cycles](https://learn.microsoft.com/en-us/windows/win32/api/realtimeapiset/nf-realtimeapiset-queryprocesscycletime). The CPU-time meter can be coarse.
+
+### Decision
+
+Each recording needed at least 13 of 15 eligible seconds, and each workload/policy combination needed at least 86 of 90. A policy needed a lower paired p95 in four of six arms, lower pooled p95 and no larger pooled peak in each workload. A lower-cost candidate also needed at most half of the 5 ms cycle and wait rates and no more missed slots than the baseline in each workload. Counts and comparisons used unrounded values.
+
+**Evidence was insufficient for selection.** Three slow adjustment queries in the loaded adaptive recording of block 6 had brackets of 6.697, 17.030 and 7.596 ms. They exceeded the 5 ms limit and left 12/15 eligible seconds. The other excluded second came from the desktop 20 ms recording in block 9, with a 6.937 ms bracket. All four queries returned without an API error. These are observed call brackets, which can include scheduling stalls. We kept the original recordings and thresholds. Both replay programs returned the expected exit 3.
+
+The active policies also fell short on consistency. No policy achieved four lower-p95 runs out of six in either workload. At 13–15 eligible seconds the nearest-rank p95 is the maximum, making the per-recording rule sensitive to single outliers. The pooled statistic uses all eligible seconds in that workload and policy.
+
+**Adaptive reduced cost relative to fixed 5 ms sampling.** It used 40.0% of the cycles and 14.5% of the software waits on the desktop. Under load those figures were 41.7% and 18.5%. Fixed 50 ms also met both cost limits in both workloads. Fixed 20 ms met them only under load. These classifications survived varying the process-counter read times across their measurement brackets.
+
+For adaptive, midpoint p95 decreased 0.4% on the desktop and 15.8% under load relative to the paired sparse calculation. Only one of the 177 eligible adaptive seconds had a smaller error at every shared read placement. There were 96 exact ties and 80 unresolved orderings. Across the 29 desktop and 53 loaded simple changes, the adaptive median report windows were 5.327 ms and 5.404 ms. Their p95 widths were 50.759 ms and 50.302 ms. Fixed 5 ms polling gave p95 widths of 5.739 ms and 5.765 ms on different recordings. The current comparison cannot establish a repeatable physical timing improvement.
+
+### Replay and limits
+
+The B3 replay retained 236 desktop and 234 loaded seconds common to all policies. Thinning real observations can test the schedule on common endpoints, but it cannot measure native CPU cost. It did not enter the field decision.
+
+In an exploratory comparison of 272 simple transitions on common B3 seconds, adaptive retained the same first changed-rate query as the full stream in 247 cases. The p95 additional detection delay was 28.8 ms on the desktop and 16.1 ms under load. These are differences in when an observed value became available. B3 informed the adaptive rule and cannot serve as an independent field test.
+
+The independent verifier re-derived policy deadlines, cost totals and coverage, checked 4,304 shared endpoint corners and reproduced the decision. A repeated full report was byte-identical. The optional external comparison preserved a synthetic common bias near 2 ms across all six policies and rejected a shared path. No qualified external UTC input was available. No live station sampling, public time query, settings change or change to the [UTC quorum](SPEC.md) was part of B4. See the [B4 procedure](LOCAL-CLOCK.md#experiment-b4).
