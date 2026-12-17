@@ -236,7 +236,8 @@ class WriterToAnalyzer(unittest.TestCase):
             with patch.object(probe, "HERE", first), patch.object(probe, "__file__", str(current / "probe.py")), \
                     patch.object(probe, "_capture_run") as mocked:
                 self.assertEqual(probe.main(["clock.example.test"]), 0)
-                self.assertEqual(mocked.call_args.args[1], current / "runs")
+                # Windows runners may expose TEMP via an 8.3 alias of the resolved path.
+                self.assertTrue(mocked.call_args.args[1].samefile(current / "runs"))
                 self.assertFalse((first / "runs").exists())
 
     def test_manifest_edited_during_capture_never_gets_a_completion_record(self):

@@ -10,7 +10,7 @@ Find the calls, file names, terms and short strings recorded in this research. T
 
 ## Search
 
-Indexed **458 source files** and **15474 distinct terms**.
+Indexed **459 source files** and **15482 distinct terms**.
 
 The [JSON index](research-index.json) includes Python definitions/calls, C/Java/PowerShell call-shaped tokens, authored short strings and Markdown code terms. Vendor binaries, local artifacts, historical reproduction sources and generated indexes are excluded. Unresolved call-shaped tokens are explicitly labeled.
 
@@ -325,6 +325,7 @@ Hashes use UTF-8 text with LF newlines so the navigation index is portable acros
 | [research/utc_quorum/clock_observer/model.py](../../research/utc_quorum/clock_observer/model.py) | `f8b06dbfff75` |
 | [research/utc_quorum/clock_observer/station.py](../../research/utc_quorum/clock_observer/station.py) | `b20cc4266d4f` |
 | [research/utc_quorum/compare.py](../../research/utc_quorum/compare.py) | `33e8d62a4e01` |
+| [research/utc_quorum/docs/EXPERIMENT-B1.md](../../research/utc_quorum/docs/EXPERIMENT-B1.md) | `6e2cfe908987` |
 | [research/utc_quorum/docs/FINDINGS.md](../../research/utc_quorum/docs/FINDINGS.md) | `fb2fd0d4eb46` |
 | [research/utc_quorum/docs/LOCAL-CLOCK.md](../../research/utc_quorum/docs/LOCAL-CLOCK.md) | `e8e81ad2809c` |
 | [research/utc_quorum/docs/NEXT-EXPERIMENT.md](../../research/utc_quorum/docs/NEXT-EXPERIMENT.md) | `99cc44e54d70` |
@@ -335,7 +336,7 @@ Hashes use UTF-8 text with LF newlines so the navigation index is portable acros
 | [research/utc_quorum/tests/test_acceptance.py](../../research/utc_quorum/tests/test_acceptance.py) | `0cda07891941` |
 | [research/utc_quorum/tests/test_admission.py](../../research/utc_quorum/tests/test_admission.py) | `475b84fcbb07` |
 | [research/utc_quorum/tests/test_analyze.py](../../research/utc_quorum/tests/test_analyze.py) | `91f8420b808a` |
-| [research/utc_quorum/tests/test_campaign.py](../../research/utc_quorum/tests/test_campaign.py) | `aa5ba79f8609` |
+| [research/utc_quorum/tests/test_campaign.py](../../research/utc_quorum/tests/test_campaign.py) | `925a5a484116` |
 | [research/utc_quorum/tests/test_clock_observer.py](../../research/utc_quorum/tests/test_clock_observer.py) | `83b011d69953` |
 | [research/utc_quorum/tests/test_clockmodel.py](../../research/utc_quorum/tests/test_clockmodel.py) | `2a18123cd625` |
 | [research/utc_quorum/tests/test_compare.py](../../research/utc_quorum/tests/test_compare.py) | `2277cae8949d` |
