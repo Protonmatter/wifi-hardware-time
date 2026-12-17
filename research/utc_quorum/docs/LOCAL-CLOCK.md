@@ -795,6 +795,137 @@ hold, insufficient coverage or no comparable reference sample. Inspect the
 decision separately. To roll back, retain the source and evidence for replay
 and return to the standard observer. There are no persistent host changes.
 
+## Experiment B7
+
+The [frozen design](EXPERIMENT-B7.md) separates first-read latency,
+spacing sensitivity, paired prediction error, natural power behavior and
+external reference resolution. The [measurements](FINDINGS.md) use a
+different scoring design from B6. Compare estimators within the same B7
+prediction. Raw outputs contain precise local measurements and belong in
+private storage. Run from `research/utc_quorum` using Python 3.11+ and a
+matching checkout with the original source bytes and line endings.
+
+### Offline checks first
+
+Use an existing sealed directory and fresh result files. None of these
+commands starts a Windows status observer, radio or workload.
+
+```powershell
+python -B -W error -m unittest tests.test_order tests.test_order_trial tests.test_order_series tests.test_power_watch
+python -B -m clock_observer.order_report runs/b7-001 --output results/b7-replay.json
+python -B -m verification.verify_order runs/b7-001 results/b7-replay.json
+python -B -m verification.power_watch --replay runs/b7-001/power --output results/b7-status.json
+```
+
+1. The main reader validates the prewritten design, raw rows, waits, ordered
+   receipts, child lifecycle and linked status stream. The original v1
+   eight-read points are verified and discarded for B7 analysis. The
+   scoring position is removed before rebuilding the seven-read epochs.
+2. The independent checker recomputes predictions in absolute intercept
+   coordinates and checks the schedule, power, ranks and decision. Use it
+   after canonical evidence validation. Hashes cannot establish authorship.
+3. Inspect `decision.sufficient` first. The three conclusions are separate.
+   `first_penalty` describes consecutive burst calls. `spacing_penalty`
+   compares later bracket widths after the intervention. `placement_follow_up`
+   requires the intersection to meet all four workload and spacing gates.
+   None changes the default. Timing values use ns and local signed errors
+   use observed minus predicted fs. A µs contains one billion fs.
+4. `latency` includes recorded target groups even when their forecast was
+   declined. CPU quartiles are formed from the preceding group in the same
+   run. Equal CPU values are split by run and prediction order. Report
+   overlapping ranges. Activity on other cores can affect those values.
+
+### Native timing trial
+
+Use ordinary user permissions on the intended Windows host. Verify that
+Windows reports AC and allow about 13 minutes of uninterrupted time. Use
+an existing private parent directory, with no active acquisition of a
+separate timing source unless that activity is independently authorized.
+
+```powershell
+python -B -m verification.order_trial --execute --output runs/b7-001
+```
+
+The explicit command starts one bounded passive sampler, six 120 s wall
+recordings and one additional supervised hashing worker in each of three
+loaded periods. The power process has its own deadline. No clock or
+power-control API is called to change state. The collector sleeps between
+spaced reads and retains actual gaps. Sleep requests can overrun.
+
+Keep `trial.json`, `complete.json`, the `power` directory and all six
+`run-NN` folders together. Each run contains the original `local` data,
+`timing.json` and `receipt.json`. A status hold, worker failure or Ctrl+C
+can leave partial results. Preserve them. Only a complete series is
+admissible. Do not replace an individual recording. A separately sealed
+passive stream can still be inspected after a strict hold.
+
+### Standalone passive status
+
+For a separate observation without an added hashing workload or a wall
+clock trial, choose a fresh destination and a duration of 1–900 seconds.
+This mode does not require AC and does not set or emulate the power source.
+
+```powershell
+python -B -m verification.power_watch --execute --seconds 120 --output runs/status-001
+python -B -m verification.power_watch --replay runs/status-001 --output results/status-001.json
+```
+
+The 4 Hz observer records each call's own QPC bracket, raw status fields
+and error values in `status.jsonl`. The separate plan and final digest
+bind that file. An invalid sample, gap, disagreement or change in the
+tracked flags splits coverage. Only a prior return and a following new
+query in the same valid epoch can cover a prediction.
+
+The [AC line and battery flags](https://learn.microsoft.com/en-us/windows/win32/api/winbase/ns-winbase-system_power_status)
+describe reported status. The second read uses only
+[SystemBatteryState](https://learn.microsoft.com/en-us/windows/win32/api/powerbase/nf-powerbase-callntpowerinformation).
+The [battery rate](https://learn.microsoft.com/en-us/windows/win32/api/winnt/ns-winnt-system_battery_state)
+is signed mW. The observer retains the word and excludes `0x80000000`
+from numeric summaries. Rates may be unavailable, zero or inconsistent
+with flags. Do not infer mechanical connection, active charging mode,
+energy use or cause from these observations.
+
+### External interval preparation
+
+Supply an independently calibrated UTC path outside the shared Wi-Fi hop.
+For example, a lab reference can generate a hardware-timed event that a
+separate timestamping system also observes in the same boot's QPC domain.
+Bound the cable and event delays, reference error, association, clock
+transfer, holdover and quantization. Preserve raw matching events, hardware
+identity, lost-event counts, fit residuals on withheld events, a worst-case
+transfer allowance and calibration validity. Exclude ambiguous event
+identities, steps, gaps and unsupported extrapolation. A software receipt
+timestamp by itself cannot bound arrival latency. See Microsoft's
+[QPC guidance](https://learn.microsoft.com/en-us/windows/win32/sysinfo/acquiring-high-resolution-time-stamps).
+
+```powershell
+python -B -m verification.order_reference runs/b7-001 --reference intervals.json --provenance provenance.json --calibration calibration.bin --mapping mapping.bin --output results/b7-reference.json
+```
+
+- Use the B6 reference and provenance fields above with schemas
+  `wht/order-reference-v1` and `wht/order-provenance-v1`. In a sample
+  replace `second` with zero-based `prediction` (0–95). At slot
+  `5 * prediction + 4`, use the declared 1-based position. The two
+  endpoints of that bracket sum to `target_twice_ns`. Bind both documents
+  to the B7 trial completion digest. Declare `synthetic` for simulations.
+- Use inclusive UTC bounds containing calibration error, with the separate
+  nonnegative `transfer_ns` applied once. For each evaluated prediction
+  the signed result is prediction minus reference. `max_transfer_ns` is
+  the maximum integer extra allowance retaining a strict winner for that
+  supplied interval. Null means no such winner, even at zero extra width.
+- The main report's `resolution` is a different question. It centers an
+  imagined reference on one prediction and asks how many pairs would be
+  separable for each total half-width. The 5 ns calibration scenario is
+  hypothetical. A reference farther from the bisector could tolerate a
+  wider interval. The reported comparison cannot certify provenance.
+
+For B7, 0 means a completed diagnostic, 1 an independent mismatch, 2
+invalid evidence or an operational failure, and 3 a hold, interruption or
+insufficient evidence. Stop only the foreground run with Ctrl+C. A new
+attempt needs a new folder. Roll back by returning to the prior observer
+and retaining the matching B7 revision for private replay. No service,
+firmware, scheduler or power setting requires restoration.
+
 ## Exit codes and rollback
 
 0 means the requested diagnostic completed with usable data. 2 indicates

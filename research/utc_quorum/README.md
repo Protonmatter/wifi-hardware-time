@@ -43,6 +43,12 @@ narrowest read and a seven-read intersection at each end of a prediction.
 An eighth read stays outside both estimators. The [B6 runbook](docs/LOCAL-CLOCK.md#experiment-b6)
 also describes the segment consistency check and separate reference inputs.
 
+The [B7 read-order experiment](docs/EXPERIMENT-B7.md) preassigns the
+scoring read and spacing in separate target groups. It includes a bounded
+passive Windows power reader and an external-reference resolution test.
+See the [B7 runbook](docs/LOCAL-CLOCK.md#experiment-b7) for the two
+collection modes, offline checks and calibration requirements.
+
 Use Windows and Python 3.11 or later. No additional packages, administrator
 rights, time server access or radio hardware are required for this suite.
 From the repository root run

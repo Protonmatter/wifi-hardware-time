@@ -485,3 +485,100 @@ An independent implementation reconstructed all 26,011 waits and agreed on 4,278
 A separate synthetic clock with a +2 ms common local offset, ±50 ns reference uncertainty and ±25 ns transfer uncertainty yielded I8 errors from 1,999,925 to 2,000,075 ns. S8 errors were 80 ns higher. No calibrated contemporaneous external reference was available. UTC and access point accuracy remain unqualified. Both original Qualcomm acquisition holds remain intact. No live station acquisition, external time request, clock adjustment, radio change or forced power transition was made.
 
 A future test should fix an independent scoring target with a documented QPC transfer error small enough to distinguish differences of tens of nanoseconds. Measure the effect of read position separately. Repeating the same shared-clock comparison alone cannot resolve absolute timing accuracy. See the [private replay procedure](LOCAL-CLOCK.md#experiment-b6).
+
+## B7 • Read order, spacing and passive power
+
+**Keep consecutive clock reads and the narrowest starting read. The first bracket was wider than the later median in all 288 burst groups.** Requesting a 1 ms pause between target reads more than doubled the typical later bracket in both workloads. The seven-read starting estimate fell short of the 5% p95 requirement in all four comparisons.
+
+The [frozen B7.1 protocol](EXPERIMENT-B7.md) assigned one scoring position
+and gap setting per target in advance. Each 16-prediction block used all
+16 settings exactly once. Each starting group and scoring group was used
+for just one non-overlapping prediction. Within each pair the two
+starting estimates shared the same rate returns and scoring observation.
+
+The six completed recordings retained 2,886 wall groups and 23,088 bracketed reads. All 576 assigned targets contributed latency data. Of 570 eligible predictions, 286 were on the desktop and 284 with a worker. Two observations failed query-width checks, two had disagreeing guard and post rates, and two exceeded return deadlines. The minimum per run was 94/96 and the minimum per position, workload and spacing was 16/18. Coverage passed.
+
+### What the read brackets showed
+
+The table shows median first width, median of per-group later medians,
+median paired excess and the count of strict first-read excesses. Later
+means positions 2–8 in one group. These columns cover all retained targets.
+The final columns show realized gap, group span and first-read start delay.
+
+| Workload and spacing | First ns | Later ns | Excess ns | First wider | Gap ns | Span p95 ms | Start late p95 µs |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Desktop · Burst | 3200 | 1100 | 2100 | 144 (100.0%) | 1000 | 0.051 | 763.00 |
+| Desktop · 1 ms | 3100 | 2500 | 1300 | 114 (79.2%) | 1520900 | 11.047 | 792.50 |
+| Worker · Burst | 2900 | 1000 | 1900 | 144 (100.0%) | 800 | 0.019 | 767.20 |
+| Worker · 1 ms | 2800 | 2400 | 600 | 105 (72.9%) | 1522900 | 11.294 | 717.50 |
+
+In back-to-back groups the first bracket had a median width of 3.2 µs on the desktop and 2.9 µs with a worker. The corresponding medians for the later seven reads were 1.1 and 1.0 µs. The median within-group excess was 2.1 and 1.9 µs. All 144 groups in each workload showed a strict excess, clearing the 75% gate. A bracket includes the surrounding counter reads and possible interruptions.
+
+| Workload | Burst ns | Spaced ns | Ratio | Minimum per position |
+| --- | ---: | ---: | ---: | ---: |
+| Desktop | 1100 | 2500 | 2.27× | 17 |
+| Worker | 1000 | 2400 | 2.40× | 16 |
+
+With 1 ms requested between calls the actual median gap was about 1.52 ms. Later bracket widths increased by factors of 2.27 and 2.40. Every one of the six recordings showed an increase. The 50% threshold passed in both workloads. The p95 duration of a spaced group exceeded 11 ms, compared with 51 µs or less for a burst. This is a property of the tested read and wait procedure.
+
+The CPU columns compare the lower and upper quarters of the preceding
+host utilization readings within each workload and spacing. Timing values
+are p95 bracket widths. These observations are associations.
+
+| Workload and spacing | Low CPU | High CPU | First p95 (µs) | Later p95 (µs) | Missing |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Desktop · Burst | 1.0–3.6% | 12.2–63.5% | 8.60 → 8.70 | 4.60 → 3.10 | 0 |
+| Desktop · 1 ms | 0.5–4.1% | 12.4–33.3% | 8.10 → 5.70 | 6.10 → 5.80 | 0 |
+| Worker · Burst | 8.9–10.8% | 18.7–52.5% | 5.60 → 6.50 | 1.10 → 1.20 | 0 |
+| Worker · 1 ms | 8.3–10.9% | 18.2–66.0% | 4.40 → 6.90 | 4.00 → 8.90 | 0 |
+
+Activity was observed in the group immediately before each scoring group. Higher prior utilization was associated with both narrower and wider brackets in different cells. For example, first-read p95 in the spaced desktop groups fell from 8.1 to 5.7 µs across the low and high quarters, while in the spaced worker groups it rose from 4.4 to 6.9 µs. These data do not isolate a CPU wake, cache, scheduler or firmware mechanism.
+
+### Do seven starting reads improve prediction?
+
+Each arrow compares the narrowest single starting read with the center
+of the seven-read intersection at the same assigned target. Both errors
+use the same observed frequency updates. Reductions use unrounded p95.
+
+| Workload and spacing | Eligible | p95 (ns) | Reduction | Median (ns) | Peak (ns) | Runs lower |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Desktop · Burst | 144/144 | 619.6 → 612.1 | +1.203% | 83.0 → 63.7 | 1799.5 → 1799.4 | 1/3 |
+| Desktop · 1 ms | 142/144 | 3810.7 → 3810.5 | +0.004% | 441.3 → 452.9 | 68224.7 → 68224.9 | 1/3 |
+| Worker · Burst | 143/144 | 600.1 → 586.1 | +2.334% | 74.1 → 59.6 | 887.7 → 837.6 | 3/3 |
+| Worker · 1 ms | 141/144 | 3657.2 → 3607.2 | +1.368% | 457.3 → 460.8 | 25530.1 → 25479.9 | 1/3 |
+
+The largest p95 reduction was 2.334% in worker bursts. Only that cell improved in three of three recordings. Both spaced cells had a higher median with the intersection. Neither workload met the placement rule. The largest midpoint residual was about 68.225 µs, in a spaced desktop target with a 145 µs read bracket. Its possible residual interval included zero.
+
+One worker burst favored the intersection throughout the allowed target interval. There were 22 identical predictions, 547 unresolved orderings and zero strict losses. The single strict win concerns a shared Windows read under the declared placement assumptions. It does not demonstrate UTC accuracy.
+
+### Power observations
+
+The passive process retained 3,006 samples in one valid epoch. Both calls indicated external power throughout. Windows reported 80% charge in every sample with neither charging nor discharging flagged. The rate field ranged from 0 to 16 mW and was nonzero in 346 samples. No source disagreement, stale boundary or reported power transition occurred. The change-handling tests are synthetic.
+
+No OS status flag establishes physical connector state or charging mode. Both calls use the same Windows reporting path. Changes shorter than a sampling interval can be missed. The passive observations can preserve natural transitions. The strict timing series still stops on a non-AC or unknown report.
+
+### Resolution needed for an external comparison
+
+The absolute separation between starting predictions had a median of 49.88 ns and p95 of 99.74 ns. For an outside time interval centered exactly on either prediction, strict separation requires a total half-width smaller than half their distance. A tie at an endpoint is unresolved.
+
+Columns labeled ± count eligible predictions for which that symmetric
+total half-width in ns would preserve a strict winner **if centered on
+one prediction**. No external accuracy follows from this calculation.
+
+| Workload and spacing | Median ns | p95 ns | ±0 | ±5 | ±10 | ±25 | ±50 | ±100 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Desktop · Burst | 49.85 | 99.90 | 137 | 81 | 81 | 56 | 6 | 0 |
+| Desktop · 1 ms | 49.80 | 50.36 | 134 | 83 | 83 | 45 | 5 | 0 |
+| Worker · Burst | 49.93 | 99.97 | 139 | 91 | 91 | 52 | 7 | 0 |
+| Worker · 1 ms | 49.92 | 50.16 | 138 | 89 | 89 | 51 | 4 | 0 |
+| All | 49.88 | 99.74 | 548 | 344 | 344 | 204 | 22 | 0 |
+
+A total ±10 ns would separate 344 of 570 pairs under that premise. At ±25 ns the count falls to 204, at ±50 ns to 22, and at ±100 ns to zero. After a hypothetical 5 ns calibration allowance, 344 pairs had room for a nonnegative whole-nanosecond transfer allowance. Among those pairs the median maximum was 20 ns. This depends on where the interval is centered and does not specify a universal UTC requirement.
+
+A separate synthetic reference test used 5 ns of calibration uncertainty and 15 ns of transfer uncertainty. For predictions 80 ns apart, centered on one prediction, the largest additional integer transfer allowance was 34 ns. At 35 ns a tie became possible. The comparison also recovered a common +2 ms offset. No calibrated concurrent outside reference was available. Physical UTC and AP accuracy remain unqualified.
+
+### Checks and interpretation
+
+A separate raw-record audit matched all 576 assignments, 1,140 signed errors, 28,317 rate calls, 25,425 waits, 3,006 status samples and the decisions. The repeated report was byte-identical. The analysis and audit returned exit 0. Coverage was sufficient to evaluate all three questions. The first-read and spacing criteria passed. The placement criterion failed.
+
+To isolate the first-call effect, randomize whether a sacrificial read immediately precedes the scored burst while holding the target and timing schedule fixed. Use a separately calibrated event path for any absolute accuracy claim. See the [private replay procedure](LOCAL-CLOCK.md#experiment-b7).
