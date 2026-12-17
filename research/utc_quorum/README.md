@@ -1,0 +1,51 @@
+# Windows clock observer and UTC quorum over Wi-Fi
+
+How much of a measured time offset comes from Windows changing its own rate?
+This directory contains two independent measurement paths and a retrospective
+reader for the Qualcomm station clock. The Windows measurements explain local
+clock movement. They cannot establish the accuracy of UTC or of an access point.
+
+[Field findings](docs/FINDINGS.md) · [Windows observer](docs/LOCAL-CLOCK.md) · [Quorum specification](docs/SPEC.md) · [Operating procedures](docs/RUNBOOK.md) · [Campaign design](docs/NEXT-EXPERIMENT.md) · [Exact oracle](verification/oracle/README.md)
+
+## Start offline
+
+Use Windows and Python 3.11 or later. No additional packages, administrator
+rights, time server access or radio hardware are required for this suite.
+From the repository root run
+
+```powershell
+Set-Location research/utc_quorum
+python -m compileall -q .
+python -B -W error -m unittest discover -s tests -t . -q
+```
+
+Root test discovery also runs this suite as an isolated Windows subprocess.
+The nested tests use their own package imports. A full Git history containing
+`cd97c0d700888ce8cf925648c11ed54ba338537a` is required for real station replay.
+The station reader verifies the digest of 16 upstream source files before import.
+
+## Measurement boundaries
+
+* `clock_observer.capture` records local QPC brackets, precise Windows time,
+  adjustment availability, power and CPU observations. `clock_observer.model`
+  predicts cumulative Windows movement from the preceding adjustment. The
+  [local runbook](docs/LOCAL-CLOCK.md) explains expiry and discontinuities.
+* `probe.py` is a **live network client** unless invoked for replay. Review
+  service permissions and pacing before any request. The historical fast
+  roster is on hold. `analyze.py` and `compare.py` operate on files. The
+  `utc_quorum` package selects independent representatives and transports
+  each causal endpoint from its own time. The observer never casts a vote.
+* `clock_observer.joint` compares four series at the same QPC coordinate.
+  Its station input comes from the [persistent sampler](../tsf/README.md).
+  Comparison starts no sampler. Each producer retains its own uncertainty,
+  time of availability and operating controls.
+* An ordinary replay exit 0 can be exploratory. A campaign requires
+  `--campaign`, a predeclared matching profile and manifest digest, exit 0
+  and `campaign_pass=true`. The current system-clock profile does not
+  qualify a QPC campaign.
+
+Use new private directories for each run. Keep raw files, clocks, radio and
+network identifiers, profiles with endpoint details and results outside Git.
+Retain the matching source bytes with every private recording. For rollback
+stop the foreground observer and keep incomplete folders separate. Removing
+the research module, its test entry and index link requires no OS rollback.

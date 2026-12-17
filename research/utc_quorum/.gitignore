@@ -1,0 +1,10 @@
+runs/
+results/
+calibration/
+__pycache__/
+.mypy_cache/
+.ruff_cache/
+*.jsonl
+*.etl
+*.zip
+*.json

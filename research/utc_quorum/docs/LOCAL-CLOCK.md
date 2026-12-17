@@ -1,0 +1,201 @@
+# Windows adjustment and station TSF observer
+
+**Schema `wht/local-adjustment-v1` · comparison `wht/qpc-comparison-v1` · exploratory only.**
+
+The observer records how Windows wall time moves relative to the Windows
+performance counter (QPC). A separate offline reader can align observations
+with the existing Qualcomm persistent sampler and the independent NTP
+quorum. A run can be useful with the network disconnected.
+
+Run from the `research/utc_quorum` root on Windows with Python 3.11 or later. The
+observer needs no elevation or third-party modules. It never starts the
+other producers, sends a time request, changes power policy, adjusts the OS
+clock, controls ETW, or issues a device command. Existing analysis and
+capture entry points do not import this package.
+
+## Local use
+
+Use a new output directory for each run. For example, a six-minute
+observation of the existing desktop workload is:
+
+```powershell
+python -B -m clock_observer.capture capture runs/local-001 --seconds 360 --label ambient
+python -B -m clock_observer.capture replay runs/local-001
+```
+
+The label describes the intended condition. It does not generate load.
+Options include `--label ambient|idle|loaded|transition`, `--seconds`
+(1–86,400), `--period-ms` (default 250, at least 25 and strictly below
+the one-second freshness limit), and `--reads` (1–32, default seven).
+The maximum is 150,001 scheduled points. Choose the duration and spacing
+accordingly. Interrupted runs lack a usable completion record. Preserve
+them separately. Replay issues no clock or device queries for sample data.
+
+Each run has three files. Keep these private because the counter readings,
+precise wall times and session metadata can correlate activity.
+
+| File | Contents |
+|---|---|
+| `plan.json` | Schema, random recording ID, creation time, QPC frequency, policy, schedule, condition, watched producer kinds and source digests |
+| `observations.jsonl` | Every slot actually observed. Each row has the source readings, derived local result and any newly witnessed start markers |
+| `complete.json` | QPC start and end, source and observation bindings, marker evidence, scheduled and missed slots, coverage, reset reasons and residual summary |
+
+Replay checks the source hashes, file hashes, timestamps, slots, prediction
+fields and summary. Keep the matching source bytes with archived evidence.
+No signing or authentication of a fabricated set is implied. A successful
+process exit means the diagnostic ran. It cannot qualify a campaign.
+
+## How to read the local clock
+
+The collector preserves every QPC-before, precise system time, QPC-after
+triple in `observation.reads` as integer nanoseconds. QPC coordinates use
+the same absolute tick-to-nanosecond conversion as the NTP probe. It picks
+the narrowest triple, keeping the first tie. `q2` is **twice** its midpoint,
+so half-nanoseconds survive. `begin` and `available` bracket the adjustment
+query, in QPC nanoseconds. They refer to reading the adjustment, not the
+unknown instant when a change took effect.
+
+[GetSystemTimeAdjustmentPrecise](https://learn.microsoft.com/en-us/windows/win32/api/sysinfoapi/nf-sysinfoapi-getsystemtimeadjustmentprecise)
+returns the adjusted update frequency A, nominal frequency I and disabled
+flag. The empirical relationship tested on this Surface is:
+
+```text
+f_i           = I_i / A_i
+observed[k]   = (wall[k] - wall[0]) - (q[k] - q[0])
+predicted[k]  = sum((f_i - 1) * (q[i+1] - q[i])) for i < k
+residual[k]   = observed[k] - predicted[k]
+```
+
+The model consumes only the previous available adjustment for an interval.
+It never fits to the wall observations it predicts. It starts each epoch
+from zero. Call `Model.predict(q_ns)` on the current state to extrapolate
+only as far as its expiry. Before availability, after expiry and for an
+invalid reading it returns `None`. Local outputs ending in `_fs` are signed
+integer femtoseconds for arithmetic precision. Divide by 1,000,000,000 for µs.
+They do not describe physical resolution.
+
+For bracket half-width h at each sample, the exact linear sensitivity of
+the residual at k is bounded by:
+
+```text
+f_0 h_0 + sum(abs(f_i - f_(i-1)) h_i) for 0 < i < k, plus f_(k-1) h_k
+```
+
+Interior readings occur in adjacent intervals, so their shared coefficient
+is a difference. The implementation uses exact ratios per term, carries
+outward-rounded lower and upper accumulators and rounds width contributions
+up. `low_fs` and `high_fs` enclose the residual at that reading under the
+chosen brackets and sampled ratios. They do not bound hidden update times,
+wall-clock quantization, UTC error or step timing. The median and maximum
+residual summary excludes anchors and invalid samples and keeps their counts.
+
+## Epochs and failure handling
+
+| Observation | Action |
+|---|---|
+| API error, disabled adjustment, zero frequency, unknown power state, read bracket over 250 µs or adjustment at least 1 s late | Mark invalid, discard prior state, require a fresh anchor |
+| Missed scheduled slot, gap exceeding 1 s or overlapping availability | Start a new epoch without predicting across the gap |
+| Wall time went backward, or the one-interval change departs from the prediction by over 5 ms beyond the bracket allowance | Preserve the signed discontinuity in `break_ns` and re-anchor |
+| AC/battery change or over 100 ms disagreement between QPC elapsed time and awake elapsed time | Re-anchor. This is a continuity warning, not proof of a particular transition |
+| Counter reversal between samples | Model resets. Inconsistent schedules or a reversed timeline cannot be combined |
+| Invalid evidence, manifest changed, ambiguous producer or existing output | Refuse. Inspect the inputs without replacing them |
+
+These are diagnostic policy choices. They are not calibration results.
+[Unbiased interrupt time](https://learn.microsoft.com/en-us/windows/win32/api/realtimeapiset/nf-realtimeapiset-queryunbiasedinterrupttimeprecise)
+excludes sleep. [GetSystemTimes](https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-getsystemtimes)
+supplies coarse system utilization between observations. CPU values are
+per mille and can be null. The observer does not force transitions.
+
+## Combined experiment
+
+The companion uses the existing producers' evidence contracts. It watches
+for new files during the local run. It cannot confer permission to operate
+the sampler or to query a time service. Maintain the existing quarantine,
+time-server permissions, lifecycle controls and approval requirements.
+Historical captures cannot be made concurrent by matching timestamps.
+
+1. Choose one local wall observer and one run per other producer on the
+   same Windows host and boot. Use existing dedicated watch directories.
+   The NTP directory is where the probe writes its run files. For TSF,
+   choose a condition, its parent or its grandparent. Only one new
+   `sampler-session-start.json` may appear. The observer ignores pre-existing
+   markers and refuses ambiguous new ones.
+2. Start the local observer first. Allow setup and shutdown time on both
+   sides. The following command starts only the clock observer.
+
+```powershell
+python -B -m clock_observer.capture capture runs/local-joint-001 --seconds 4200 --watch-ntp runs --watch-tsf "<dedicated existing TSF parent>"
+```
+
+3. Only under separate applicable authorization, run the approved
+   persistent sampler and network probe using their normal procedures.
+   Finish both inside the local session. Avoid moving files between hosts
+   or copying an old start marker into the watch directories. The observer
+   records only each new marker's SHA-256 and detection time. The producer
+   intervals must overlap, their frequencies must agree, and the same
+   start bytes must still be present at replay.
+4. After the producers close, inspect independently or compare offline.
+   Use a trusted local Git checkout containing `wifi-hardware-time` commit
+   `cd97c0d700888ce8cf925648c11ed54ba338537a`. The reader obtains 16
+   allowlisted source files from this local Git object with lazy fetch
+   disabled, verifies their combined digest before import, and drops the
+   temporary copy after evaluation. It does not run a live sampler.
+
+```powershell
+python -B -m clock_observer.joint station --wht "<local wifi-hardware-time>" --tsf "<completed condition>"
+python -B -m clock_observer.joint network --ntp "runs/<id>.jsonl" --window 60
+python -B -m clock_observer.joint join --local runs/local-joint-001 --wht "<local wifi-hardware-time>" --tsf "<completed condition>" --ntp "runs/<id>.jsonl" --window 60 --output "results/<id>.joint.json"
+```
+
+Use a fresh file for the output under an existing directory. Select the
+window width before collection. The reader refuses a frequency mismatch,
+an unwitnessed or unrelated session, incomplete or lossy sampler evidence,
+unresolved TSF continuity, missing delivery receipts or a malformed bundle.
+Hashes and live detection guard against accidental cross-run matches.
+They do not attest to hardware or protect against intentional forgery.
+
+### What the comparison means
+
+The comparison preserves one row per complete network window, including
+declined, acquiring, stale or partly covered windows. Use `joint` and
+`unavailable` per row. `post_acquisition_joint` excludes acquisition.
+Every row refers to the network window midpoint on QPC.
+
+1. `local.observed_interpolated_fs` gives the change in wall-minus-QPC
+   since the epoch anchor, interpolated between adjacent measurements.
+   `observed_available_ns` names the later observation. This is retrospective.
+2. `local.predicted_fs` integrates the preceding adjustment. The row retains
+   the prior availability time, selected slots and both endpoint residual
+   ranges. No guarantee about unobserved steps inside the interval is made.
+3. `station.low_ns` and `high_ns` are outward-rounded station TSF minus
+   QPC. The pinned v3 settlement uses a 200 ppm rate prior, 25 µs jump
+   allowance and ten-second intersection span. It requires a sample on
+   each side, a contiguous bracket, and at most three seconds for bracketing
+   and delivery. The cutoff includes the delay receipt, controller receipt
+   and at least one tick after the report. `available_ns` is the settlement
+   cutoff, not the radio sampling instant. An off-grid midpoint is withheld.
+4. `network.estimate_ns` and the two absolute endpoint offsets are UTC minus
+   QPC from the production evaluator. Its call receives network evidence
+   alone. Local or TSF failures can invalidate a comparison row but cannot
+   select voters, shift the estimate, widen or shrink its endpoints, or
+   change the campaign verdict. Analysis uses the complete recording and
+   makes no live publication-time claim.
+
+Do not compare absolute origins of unrelated clocks. Compare changes on
+the same grid within a continuous epoch. A shared, changing path bias
+remains indistinguishable from a change in the network-derived clock.
+Conditional station TSF is not an independent UTC or AP reference.
+
+## Exit codes and rollback
+
+0 means the requested diagnostic completed with usable data. 2 indicates
+a refused input, API setup failure or storage error. 3 means no tracked
+interval, missing watched producer, empty grid or no usable joint window.
+No exit represents qualification. Interrupted evidence stays unqualified.
+No system rollback is needed. Stop this foreground observer with Ctrl+C
+without disturbing either producer. An unfinished folder must not be
+reused. The observer has no service, startup task or persistent setting.
+
+Run `python -B -W error -m unittest tests.test_clock_observer tests.test_joint_clock`
+for offline tests. Use the existing full repository and external suites
+for regression coverage. Run the live observer only on the intended host.
