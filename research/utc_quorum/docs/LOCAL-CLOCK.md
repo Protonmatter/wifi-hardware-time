@@ -355,6 +355,29 @@ Exit 3 indicates an interrupted or held workload or insufficient coverage.
 Stop the foreground runner with Ctrl+C. The supervisor cleans up its own
 worker. Keep failed evidence separate. No system setting needs restoration.
 
+### Explore the exceptional second
+
+After the native report passes both checks, use the same two private
+inputs for an optional offline calculation.
+
+```powershell
+python -B -m verification.transition runs/b2-001 results/b2-001.json
+```
+
+The script examines admitted seconds whose residual interval excludes
+zero. For a single observed rate change it tests two constant slopes
+with a continuous clock against every wall read in the second. It
+checks the switch against group membership and constructs feasible
+placements at both extrema. It repeats the calculation with an added
+±100 ns per wall value as a sensitivity check. The reported lead is
+relative to availability of the new value. The range depends on this
+model. It cannot identify a Windows event or the actual adjustment time.
+
+This supplementary calculation trusts the previously verified report
+for exclusions and scores. It does not revise either B2 decision.
+Exit 0 means the check ran, including a model that does not fit. Exit 2
+means invalid input and exit 3 means no admitted seconds.
+
 ## Exit codes and rollback
 
 0 means the requested diagnostic completed with usable data. 2 indicates

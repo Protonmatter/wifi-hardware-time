@@ -143,7 +143,7 @@ The p95 fell at 10 Hz in **2 of four desktop pairs** and **2 of four worker pair
 | 7 | Desktop | 4 → 10 | 219.5 | 195.2 | -24.2 |
 | 8 | Worker | 10 → 4 | 204.2 | 146.6 | -57.6 |
 
-Changes are 10 Hz minus 4 Hz, calculated before rounding. Negative values favor 10 Hz. With desktop activity, the pooled p95 fell by 7.1 ns but the peak increased by 0.371 µs. With a worker, the pooled p95 increased by 0.4 ns and the peak rose by 1.417 µs. The read-placement ranges overlap substantially. They describe sensitivity to where a reading falls inside its bracket. They do not quantify hidden adjustment transitions, confidence levels or absolute UTC error.
+Changes are 10 Hz minus 4 Hz, calculated before rounding. Negative values favor 10 Hz. With desktop activity, the pooled p95 fell by 7.1 ns but the peak increased by 0.372 µs. With a worker, the pooled p95 increased by 0.4 ns and the peak rose by 1.417 µs. The read-placement ranges overlap substantially. They describe sensitivity to where a reading falls inside its bracket. They do not quantify hidden adjustment transitions, confidence levels or absolute UTC error.
 
 **Exploratory order check.** The first recording had the lower p95 in all four loaded pairs, regardless of which rate went first. On the desktop the first recording was lower twice. The workload pairs have too few repetitions to identify an order effect. A future comparison should separate warm-up and elapsed-load effects from cadence, while retaining counterbalanced order.
 
@@ -170,6 +170,16 @@ After the first two pairs exposed coarse CPU readings, we specified an additiona
 | 8 | Worker | 4,083,277 | 11,399,020 | 2.79× |
 
 The median ratio across 4 eligible pairs was 2.24×. These counts measure aggregate process cycles per elapsed QPC second. Processor scheduling, frequency and activity at the edges of the interval can affect them. Do not treat them as elapsed CPU time, power or battery use.
+
+### The one second where read placement did not explain the error
+
+The signed residual interval contained zero in 959 of 960 seconds. The exception was pair 6, seconds 44–45 of the loaded 10 Hz recording. Its signed residual was −1.737 µs. The interval was [−2.687, −0.786] µs, rounded outward. The adjustment moved from −35.7 to −86.7 ppm between two observations about 100 ms apart.
+
+**Exploratory explanation.** Assume the clock continued without a jump and changed rate exactly once. All 77 bracketed wall readings fit that model when the rate changes 18.1–47.5 ms before the new adjustment first became available. Allowing an additional ±100 ns of uncertainty per wall reading widens this to 14.2–51.4 ms. Both displayed ranges are rounded outward. The extra tolerance is a sensitivity check. The API does not report the effective change time.
+
+For a measured wall value W, ratio f and possible QPC position [a,b], a line W = f q + c permits an intercept c in [W − f b, W − f a]. Intersect those ranges separately for the observations before and after the rate change. A continuous clock requires the two lines to meet. The inferred switch coordinate is (c_after − c_before) / (f_before − f_after). The calculation used relative times, exact fractions and all seven reads in each of 11 groups. It also verified feasible placements at both ends of the switch interval.
+
+The [offline transition check](../verification/transition.py) used later evidence to explain a past residual. It cannot be used to improve the original prediction retroactively. Other histories remain possible, and the identity of the component that changed the rate is unknown.
 
 ### Limits and reproduction
 
