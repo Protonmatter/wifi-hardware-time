@@ -1307,6 +1307,62 @@ No code sets system time, reconfigures W32Time or starts station acquisition.
 Revert B11 with its generated indexes for code rollback. The previous
 handbook snapshot can restore the notes. No service or setting needs rollback.
 
+## Experiment B12
+
+Read the [technical plan](EXPERIMENT-B12.md), [findings](FINDINGS-B12.md) and
+[private reference procedure](WITNESS-B12.md). Work from `research/utc_quorum`
+as a standard user with matching Python sources. Use unused private destinations
+below existing parents. Keep trial streams, station data and network evidence
+outside Git. The local trial uses a 10 MHz QPC Windows host on reported AC,
+a producer thread, passive power monitor and two bounded CPU load periods.
+Allow about nine minutes. No compiler, elevation or access to a time server
+is needed for B12. Normal machine use and scheduling can change the tails.
+
+```powershell
+# Only this command starts a live trial. It uses synthetic time anchors.
+python -B -m verification.application_trial --execute --output runs/b12-001
+if ($LASTEXITCODE -ne 0) { throw "Retain partial evidence and investigate" }
+```
+
+Watch for four completion lines and verify `complete.json`. Ctrl+C stops
+the series. Retain incomplete evidence separately. Never splice periods or
+reuse a directory. An in-flight OS call may delay interruption. No service,
+clock, radio, power policy or station setting changes.
+
+```powershell
+# Offline. $pilot points at the completed QPC JSONL and its original sidecars.
+python -B -m verification.application_report runs/b12-001 --output results/b12-service.json
+python -B -m verification.application_study --network $pilot --output results/b12-study.json
+python -B -m verification.witness_review --rehearse --output results/b12-witness.json
+python -B -W error -m unittest tests.test_application tests.test_application_trial tests.test_application_report tests.test_application_study tests.test_witness
+```
+
+- `application_report` verifies source hashes, receipts, power coverage, the
+  publication timeline, caller times and synthetic truth. Inspect `sufficient`,
+  `cost_candidate`, `cells` and `phases` separately. Durations are ns.
+- `application_study` uses a complete bracketed QPC pilot, its manifest,
+  completion record and conditions. The prior cohort is the latest usable
+  input. The simulations are separate. Each block occurs in two policy
+  arms. Use `comparisons` for paired policies and one arm for application
+  availability. Never serve the historical diagnostic projections.
+- `witness_review` exercises independent interval arithmetic. Use
+  `--rehearse --example-dir` to export a synthetic bundle or `--bundle`
+  to verify an existing private directory. See [the worked example](WITNESS-B12.md#rehearsal).
+- The library contract requires a trusted single writer. Maintain one
+  `Clock` and `Board` per domain. On any producer failure, identity loss,
+  unknown continuity or exception, call `Board.revoke()` and reacquire in
+  a new epoch. A stopped producer cannot extend the last deadline. Use
+  `lookup` followed by `validate` and check expiry again at validation
+  return, as in `verification.application_trial.read`. A candidate object
+  alone is never permission to serve a timestamp.
+
+Exit 0 means the diagnostic completed, even when a cost criterion failed.
+Exit 1 indicates arithmetic disagreement, 2 bad inputs or an operational
+failure and 3 a live hold, interruption, incomplete coverage or insufficient
+witness pairs or budget. No exit qualifies UTC. For rollback revert the B12
+change with both research indexes and retain evidence with its pinned source
+version. No OS restoration is needed.
+
 ## Exit codes and rollback
 
 0 means the requested diagnostic completed with usable data. 2 indicates

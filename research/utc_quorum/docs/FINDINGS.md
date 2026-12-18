@@ -724,3 +724,10 @@ The [B11 results](FINDINGS-B11.md) cover actual caller timing, unknown rate
 transition times, deadline-aware station events and direct endpoint votes.
 The [clock ownership assessment](CLOCK-OWNERSHIP.md) separates Windows
 discipline from independent timing evidence. See the [runbook](LOCAL-CLOCK.md#experiment-b11).
+
+## B12 • Independent application time and held-out comparison
+
+The [B12 results](FINDINGS-B12.md) separate field service cost, historical
+application availability, simulated controller rankings and the limits of a
+[wired reference rehearsal](WITNESS-B12.md). See the [preregistered plan](EXPERIMENT-B12.md)
+and [runbook](LOCAL-CLOCK.md#experiment-b12).

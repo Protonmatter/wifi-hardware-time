@@ -71,6 +71,12 @@ decisions and event-time network bounds. See the [caller amendment](docs/EXPERIM
 [measurements](docs/FINDINGS-B11.md), [W32Time review](docs/CLOCK-OWNERSHIP.md)
 and [runbook](docs/LOCAL-CLOCK.md#experiment-b11).
 
+The [B12 application clock](docs/EXPERIMENT-B12.md) estimates time from
+counter and server observations alone. Its [results](docs/FINDINGS-B12.md)
+separate real caller cost, the recorded Wi-Fi pilot and simulated controller
+comparisons. See [the runbook](docs/LOCAL-CLOCK.md#experiment-b12) and
+[independent reference example](docs/WITNESS-B12.md) for replay and limits.
+
 Use Windows and Python 3.11 or later. No additional packages, administrator
 rights, time server access or radio hardware are required for offline
 Python checks. B8 through B11 live collection and the optional native ABI tests
