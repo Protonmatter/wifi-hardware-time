@@ -710,3 +710,10 @@ The [B9 report](FINDINGS-B9.md) times the three implementations through a
 common caller, checks tie semantics and batch age, and separates the
 five station replays from the QPC pilot and the historical system hour.
 See the [frozen design](EXPERIMENT-B9.md) and [runbook](LOCAL-CLOCK.md#experiment-b9).
+
+## B10 • Integrated Windows provider, station inversion and network delivery
+
+Read the [B10 results](FINDINGS-B10.md) for the complete provider latency,
+conditional inverse intervals and offline network timing limits. The
+[protocol](EXPERIMENT-B10.md) and [procedure](LOCAL-CLOCK.md#experiment-b10)
+separate local experiments, held-out observations and virtual schedules.

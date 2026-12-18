@@ -1150,6 +1150,85 @@ The supervised children have their own stop conditions. Do not stitch
 periods or overwrite a run. Reverting the B9 code, docs and two generated
 indexes restores B8. No persistent OS configuration needs restoring.
 
+## Experiment B10
+
+Start with the [frozen design](EXPERIMENT-B10.md) and
+[findings](FINDINGS-B10.md). The provider is an opt-in research path on
+Windows at 10 MHz. It leaves the normal observer, external probes and
+station collection untouched. Run from `research/utc_quorum` with
+Python 3.11+ and a matching full checkout. Use fresh output names under
+existing private parents. A Git archive of this module can also replay
+the local recording. The station study needs the pinned full Git history.
+
+### Verify retained evidence
+
+```powershell
+python -B -m clock_observer.provider_report "<sealed B10 folder>" --output results/b10.json
+python -B -m verification.verify_provider "<sealed B10 folder>" --report results/b10.json
+python -B -m verification.inverse_study --wht $checkout --station $s1 $s2 $s3 $s4 $s5 --output results/b10-inverse.json
+python -B -m verification.network_study --network $pilot --output results/b10-network.json
+```
+
+- The local reader binds the plan, code, compiled image, power recording
+  and four periods. It verifies every selected point using the raw seven
+  reads. The DLL in the recording is opaque data on replay. A failed seal
+  requires the original matching files. Never repair receipts by hand.
+- The independent pass uses the admitted frames, recomputes prior wall
+  predictions, endpoint differences, timing, AC coverage and decisions,
+  and checks the saved report bytes. The two programs share the archive
+  reader and v1 state machine. Use `return_ns` for the integrated result.
+  `forecast_ns` ends inside the call. Treat forecasts from an expired
+  prior or a superseded epoch as unusable. The optional count of computed
+  forecasts alone says nothing about usable delivery.
+- The separate `exploratory` section breaks the interval between forecast
+  computation and the adjustment query into time before, inside and after
+  the seven reads. It also records status gaps and rate changes coinciding
+  with sensitivity misses. None of these fields affects eligibility or the decision.
+- Pass five different retained station folders to the inverse study.
+  `$checkout` must contain the upstream pin, with no lazy fetch required.
+  The input reader screens the complete record. Within that accepted
+  record the inverse fit excludes each event's own QPC bracket. The
+  forward-envelope check runs on every available interval. The five
+  synthetic phases have no measured event time. Keep them separate.
+- Point `$pilot` at a completed QPC JSONL run with its original manifest,
+  conditions and completion files. The simulation uses the real client
+  loop with in-memory outputs and virtual time, sleep, order and reply
+  functions. It does not perform DNS, open a socket or run a gateway
+  probe. The Windows exchange module reads counter frequency on import.
+  These are feasibility scenarios, without permission to poll a service.
+- `median2` stores twice the median of the named unit. Divide nanosecond
+  values by 2,000 for median µs and femtosecond values by 2,000,000
+  for median ns. p95 uses nearest rank. Empty cells retain null statistics.
+
+### Optional Windows collection
+
+Use stable reported AC, standard user privileges and a matching installed
+MSVC developer shell. `WIFI_TIME_NATIVE_CC` may identify the matching
+`cl.exe`. The built-in compiler path uses only the adjacent trusted
+sources. Keep the recorder in the foreground for about 13.5 minutes.
+
+```powershell
+python -B -m verification.provider_trial --execute --output runs/b10-001
+```
+
+The recorder writes a private build and protocol, a separate 4 Hz status
+trace, and four period folders with frame files and receipts. One owned
+hashing worker runs in each loaded period. Worker deadlines are 225 s,
+the power witness is capped at 900 s and each period is 200 s. The
+parent checks the witness between periods and the worker at period end.
+A failed child can therefore go undetected for nearly a period. Missing
+or insufficient coverage cannot qualify the run. AC is checked in each
+sample. Do not infer a physical disconnection from an OS status change.
+
+Wait for the top-level completion record. Ctrl+C interrupts collection.
+Keep partial attempts separate and use a new destination. Exit 0 marks a
+completed diagnostic, even when the comparison fails. Exit 1 indicates
+an audit disagreement, 2 an input, build or operational error and 3 an
+interruption, hold or insufficient pair count. No exit qualifies UTC.
+There is no new service or setting to undo. Revert the B10 commit with
+its generated indexes for code rollback. Retain the matching checkout
+for historical replay.
+
 ## Exit codes and rollback
 
 0 means the requested diagnostic completed with usable data. 2 indicates

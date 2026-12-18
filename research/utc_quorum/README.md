@@ -60,9 +60,14 @@ and application use. Read the [consumer and Wi-Fi results](docs/FINDINGS-B9.md)
 and the [B9 procedure](docs/LOCAL-CLOCK.md#experiment-b9) for separate
 latency, throughput, station and network evidence.
 
+The [B10 experiment](docs/EXPERIMENT-B10.md) times the complete Windows
+model update, inverts station event timestamps on retained data, and
+compares retrospective and delivery-time network budgets. See the
+[results](docs/FINDINGS-B10.md) and [procedure](docs/LOCAL-CLOCK.md#experiment-b10).
+
 Use Windows and Python 3.11 or later. No additional packages, administrator
 rights, time server access or radio hardware are required for offline
-Python checks. B8 and B9 live collection and the optional native ABI tests
+Python checks. B8 through B10 live collection and the optional native ABI tests
 also use a matching installed MSVC developer toolchain.
 From the repository root run
 
