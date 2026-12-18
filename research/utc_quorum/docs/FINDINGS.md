@@ -794,3 +794,10 @@ The [results](FINDINGS-B14.5.md) identify a hypothetical 5 Hz design that
 loses support when the archived skipped slots are restored. No candidate
 passes. See the [design](EXPERIMENT-B14.5.md), [procedure](CADENCE-B14.5.md)
 and [interpolation control](INTERPOLATION-B14.5.md).
+
+## B14.6B • Station delivery and missing observations
+
+The [findings](FINDINGS-B14.6B.md) separate controller and observer costs.
+Even instant delivery falls short with recorded gaps. See the
+[design](EXPERIMENT-B14.6B.md), [procedure](DELIVERY-B14.6B.md) and
+[upper bound](DELIVERY-CEILING-B14.6B.md).

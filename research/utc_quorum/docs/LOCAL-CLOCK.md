@@ -1549,6 +1549,14 @@ and [interpolation control](INTERPOLATION-B14.5.md) distinguish hypothetical
 timelines from measurements. The [findings](FINDINGS-B14.5.md) explain
 historical exit 3. No acquisition frequency or clock policy changed.
 
+## Experiment B14.6B
+
+The [delivery procedure](DELIVERY-B14.6B.md) replays controller and
+observer timing offline. Expect historical exit 3. The
+[plan](EXPERIMENT-B14.6B.md), [findings](FINDINGS-B14.6B.md) and
+[coverage ceiling](DELIVERY-CEILING-B14.6B.md) distinguish observed
+service from hypothetical earlier delivery and additional observations.
+
 ## Exit codes and rollback
 
 0 means the requested diagnostic completed with usable data. 2 indicates

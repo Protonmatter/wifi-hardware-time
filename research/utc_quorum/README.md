@@ -123,6 +123,11 @@ sampling or a different rate allowance could support a 100 µs station clock.
 See the [findings](docs/FINDINGS-B14.5.md), [offline procedure](docs/CADENCE-B14.5.md)
 and [interpolation control](docs/INTERPOLATION-B14.5.md).
 
+The [B14.6B delivery study](docs/EXPERIMENT-B14.6B.md) locates the long
+delays and tests what faster delivery could recover. See the
+[findings](docs/FINDINGS-B14.6B.md), [offline procedure](docs/DELIVERY-B14.6B.md)
+and [coverage ceiling](docs/DELIVERY-CEILING-B14.6B.md).
+
 Use Windows and Python 3.11 or later. No additional packages, administrator
 rights, time server access or radio hardware are required for offline
 Python checks. B8 through B11 live collection and the optional native ABI tests
