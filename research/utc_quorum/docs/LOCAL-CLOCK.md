@@ -1549,6 +1549,13 @@ and [interpolation control](INTERPOLATION-B14.5.md) distinguish hypothetical
 timelines from measurements. The [findings](FINDINGS-B14.5.md) explain
 historical exit 3. No acquisition frequency or clock policy changed.
 
+## Experiment B14.6A
+
+The [capture identity guide](IDENTITY-B14.6A.md) covers the existing
+station files, source requirements and expected historical hold. Read
+the [plan](EXPERIMENT-B14.6A.md), [findings](FINDINGS-B14.6A.md) and
+[supplement](IDENTITY-CONTROLS-B14.6A.md) before using any counter pair.
+
 ## Experiment B14.6B
 
 The [delivery procedure](DELIVERY-B14.6B.md) replays controller and

@@ -123,6 +123,11 @@ sampling or a different rate allowance could support a 100 µs station clock.
 See the [findings](docs/FINDINGS-B14.5.md), [offline procedure](docs/CADENCE-B14.5.md)
 and [interpolation control](docs/INTERPOLATION-B14.5.md).
 
+The [B14.6A capture identity study](docs/EXPERIMENT-B14.6A.md) separates
+report association, hardware freshness and TSF-to-SoC skew. Read the
+[findings](docs/FINDINGS-B14.6A.md), [evidence checklist](docs/IDENTITY-B14.6A.md)
+and [additional controls](docs/IDENTITY-CONTROLS-B14.6A.md).
+
 The [B14.6B delivery study](docs/EXPERIMENT-B14.6B.md) locates the long
 delays and tests what faster delivery could recover. See the
 [findings](docs/FINDINGS-B14.6B.md), [offline procedure](docs/DELIVERY-B14.6B.md)

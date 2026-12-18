@@ -795,6 +795,12 @@ loses support when the archived skipped slots are restored. No candidate
 passes. See the [design](EXPERIMENT-B14.5.md), [procedure](CADENCE-B14.5.md)
 and [interpolation control](INTERPOLATION-B14.5.md).
 
+## B14.6A • Hardware capture identity
+
+The [findings](FINDINGS-B14.6A.md) separate a matched diagnostic group
+from a fresh, identified hardware sample. See the [design](EXPERIMENT-B14.6A.md),
+[source and replay guide](IDENTITY-B14.6A.md) and [fixed-SoC control](IDENTITY-CONTROLS-B14.6A.md).
+
 ## B14.6B • Station delivery and missing observations
 
 The [findings](FINDINGS-B14.6B.md) separate controller and observer costs.
