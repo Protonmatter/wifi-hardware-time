@@ -87,6 +87,11 @@ power and load boundaries, and the range of rates compatible with one
 starting time. See [results](docs/FINDINGS-B13.2.md) and the
 [offline procedure](docs/LOCAL-CLOCK.md#experiment-b132).
 
+The [B13.3 study](docs/EXPERIMENT-B13.3.md) adds a wired PPS reference
+reader, a local-only three-period trial and a separate synthetic rehearsal.
+Read the [results](docs/FINDINGS-B13.3.md) and [private intake procedure](docs/REFERENCE-B13.3.md)
+before interpreting a rate score or configuring a lab.
+
 Use Windows and Python 3.11 or later. No additional packages, administrator
 rights, time server access or radio hardware are required for offline
 Python checks. B8 through B11 live collection and the optional native ABI tests

@@ -1494,6 +1494,16 @@ insufficient required lane. None qualifies UTC or changes a production
 allowance. Revert only the B13.2 change and its generated research indexes
 to roll back. The analysis leaves no service, driver or clock setting to restore.
 
+## Experiment B13.3
+
+Use the [independent reference runbook](REFERENCE-B13.3.md) for read-only
+host discovery, the gated three-period local test, synthetic rehearsal,
+private calibration, evidence freeze and held-out evaluation. See the
+[plan](EXPERIMENT-B13.3.md) and [results](FINDINGS-B13.3.md) together.
+The local trial uses a generated application epoch and temporary CPU load.
+The offline study never queries an adapter. Neither changes a clock owner
+or the live holdover policy.
+
 ## Exit codes and rollback
 
 0 means the requested diagnostic completed with usable data. 2 indicates

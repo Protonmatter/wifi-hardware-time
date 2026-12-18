@@ -746,3 +746,10 @@ adjustment replay, quantify relative station rates and construct two
 packet-compatible clocks at the same starting time. Keep the nominal rate
 envelope unchanged. See the [plan](EXPERIMENT-B13.2.md) and
 [reproduction procedure](LOCAL-CLOCK.md#experiment-b132).
+
+## B13.3 • Independent reference and held-out holdover
+
+The [findings](FINDINGS-B13.3.md) separate local Windows measurements from
+generated predictions and synthetic hardware mapping. The [technical plan](EXPERIMENT-B13.3.md)
+and [runbook](REFERENCE-B13.3.md) explain how to bind private captures
+and why the physical verdict remains unavailable.
