@@ -767,3 +767,10 @@ The [findings](FINDINGS-B14.2.md) compare predictions made at a fixed
 cut with the effect of updates arriving during the interval. Keep the
 current guard. See the [plan](EXPERIMENT-B14.2.md) and
 [procedure](RESIDUAL-B14.2.md) for coverage, expiry and the station gap.
+
+## B14.3 • Qualcomm SoC and station clock mapping
+
+The [findings](FINDINGS-B14.3.md) compare the optimistic whole-hour
+fit against prior calibration with continuity resets. The [plan](EXPERIMENT-B14.3.md)
+and [procedure](SOC-B14.3.md) explain why a precise counter translation
+does not identify the corresponding Windows sampling instant.

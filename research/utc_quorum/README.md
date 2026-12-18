@@ -103,6 +103,11 @@ The [results](docs/FINDINGS-B14.2.md) retain the current clock policy.
 See the [offline procedure](docs/RESIDUAL-B14.2.md) for the incomplete
 station cohort, exit meanings and exact comparison rules.
 
+The [B14.3 SoC study](docs/EXPERIMENT-B14.3.md) checks whether the
+Qualcomm SoC timer can narrow the station clock intervals. Read the
+[findings](docs/FINDINGS-B14.3.md) and [offline procedure](docs/SOC-B14.3.md)
+for the difference between whole-hour fitting and prior calibration.
+
 Use Windows and Python 3.11 or later. No additional packages, administrator
 rights, time server access or radio hardware are required for offline
 Python checks. B8 through B11 live collection and the optional native ABI tests

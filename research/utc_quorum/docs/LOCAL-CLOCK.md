@@ -1519,6 +1519,13 @@ The historical command writes an aggregate and exits 3 when the required
 station evidence is insufficient. No forecast from this study can release
 a timestamp or change the rate allowance.
 
+## Experiment B14.3
+
+Use the [SoC replay procedure](SOC-B14.3.md) for the public controls or
+the exact five historical station sessions. The [plan](EXPERIMENT-B14.3.md)
+and [results](FINDINGS-B14.3.md) keep station time separate from Windows
+adjustments. The historical decision is held with exit 3.
+
 ## Exit codes and rollback
 
 0 means the requested diagnostic completed with usable data. 2 indicates
