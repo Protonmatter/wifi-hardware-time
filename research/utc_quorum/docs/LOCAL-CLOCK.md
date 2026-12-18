@@ -1564,6 +1564,13 @@ observer timing offline. Expect historical exit 3. The
 [coverage ceiling](DELIVERY-CEILING-B14.6B.md) distinguish observed
 service from hypothetical earlier delivery and additional observations.
 
+## Experiment B14.7
+
+The [native handoff procedure](HANDOFF-B14.7.md) covers synthetic controls,
+historical refusal and software-only measurements. Use the [primary design](EXPERIMENT-B14.7.md),
+[quiet-period protocol](QUIET-B14.7.md) and [results](FINDINGS-B14.7.md)
+to interpret the output. Historical exit 3 preserves the hold.
+
 ## Exit codes and rollback
 
 0 means the requested diagnostic completed with usable data. 2 indicates

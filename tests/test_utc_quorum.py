@@ -7,6 +7,15 @@ import unittest
 
 
 class QuorumTests(unittest.TestCase):
+    @unittest.skipUnless(sys.platform.startswith("linux"), "included in the Windows timing suite")
+    def test_portable_station_handoff(self):
+        root = Path(__file__).resolve().parents[1] / "research" / "utc_quorum"
+        subprocess.run(
+            [sys.executable, "-B", "-W", "error", "-m", "unittest",
+             "tests.test_station_handoff", "tests.test_handoff_native", "-q"],
+            cwd=root, check=True, timeout=120,
+        )
+
     @unittest.skipUnless(sys.platform == "win32", "Windows clock bindings")
     def test_pinned_synthetic_rehearsal(self):
         repository = Path(__file__).resolve().parents[1]

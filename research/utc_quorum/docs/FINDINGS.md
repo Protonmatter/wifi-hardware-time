@@ -807,3 +807,10 @@ The [findings](FINDINGS-B14.6B.md) separate controller and observer costs.
 Even instant delivery falls short with recorded gaps. See the
 [design](EXPERIMENT-B14.6B.md), [procedure](DELIVERY-B14.6B.md) and
 [upper bound](DELIVERY-CEILING-B14.6B.md).
+
+## B14.7 • Native station handoff
+
+The [results](FINDINGS-B14.7.md) distinguish active dispatch, wake-up after
+inactivity and physical evidence. All historical groups remained ineligible.
+See the [plan](EXPERIMENT-B14.7.md), [runbook](HANDOFF-B14.7.md) and
+[quiet-period protocol](QUIET-B14.7.md).

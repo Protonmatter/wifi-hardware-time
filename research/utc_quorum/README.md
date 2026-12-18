@@ -133,6 +133,11 @@ delays and tests what faster delivery could recover. See the
 [findings](docs/FINDINGS-B14.6B.md), [offline procedure](docs/DELIVERY-B14.6B.md)
 and [coverage ceiling](docs/DELIVERY-CEILING-B14.6B.md).
 
+The [B14.7 native handoff](docs/EXPERIMENT-B14.7.md) joins copied station
+events offline and tests identity, delivery and revocation. See the
+[findings](docs/FINDINGS-B14.7.md), [build and replay guide](docs/HANDOFF-B14.7.md)
+and [quiet-period test](docs/QUIET-B14.7.md).
+
 Use Windows and Python 3.11 or later. No additional packages, administrator
 rights, time server access or radio hardware are required for offline
 Python checks. B8 through B11 live collection and the optional native ABI tests
