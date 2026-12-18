@@ -1443,6 +1443,57 @@ coverage. Use fresh destinations. For rollback keep the Python reader,
 exit the interpreter to release the native image and archive the source and
 trial together. No permanent system changes require reversal.
 
+## Experiment B13.2
+
+Read the [plan](EXPERIMENT-B13.2.md) and [findings](FINDINGS-B13.2.md).
+The offline study uses a fixed cohort. Use matching source files, Python
+3.11+ and the full repository history. No compiler, administrator privileges,
+active device, external time server or service control is needed. Never use
+untrusted evidence folders. Keep all inputs and absolute timing coordinates
+private. Supply the original completed artifacts.
+
+- `$b1` is the B1 parent with `idle` and `loaded`. Each holds the 480 s
+  observation file, plan and completion. Do not substitute a shorter run.
+- `$trial` and `$watch` are the linked B8 trial and passive watch. The
+  existing loader verifies the original native image as data only.
+- `$pilot` is the 40-exchange QPC JSONL with original sibling files.
+- `$checkout` points to the full Git checkout. `$s1` through `$s5` point
+  to the five distinct station directories with the original request,
+  sampler, observer, workload where present, and result evidence. Order is
+  immaterial. The loader verifies pinned code before offline import.
+- `$report` is a new JSON path under an existing private parent. From
+  `research/utc_quorum` run
+
+```powershell
+python -B -W error -m unittest tests.test_holdover tests.test_stability tests.test_stability_study -v
+python -B -W error -m verification.stability_study --b1 $b1 --trial $trial --watch $watch --network $pilot --wht $checkout --station $s1 $s2 $s3 $s4 $s5 --output $report
+```
+
+`clock_observer.stability` forms relative rate windows, integrates recorded
+Windows adjustments from availability and evaluates station rate and phase
+forecasts. `clock_observer.holdover` computes hypothetical deadlines and
+solves the common-intercept problem. `verification.stability_study` checks
+input identity, segments the series and writes a single aggregate report.
+
+Inspect `b1` and `b8` by `horizon_ms`, `stations` by request `lag`, then
+`pilot.models` and `sensitivity.rows`. The output uses ns, integer parts per
+trillion (ppt) and, where indicated, parts per billion (ppb). Divide ppt by
+1,000,000 for ppm. Divide `median2` by two before converting units. Signed
+rates measure the named clock relative to nominal QPC. The observed or
+predicted movement is elapsed time minus QPC elapsed. Errors use observed
+minus predicted. `abs_p95` is nearest rank over magnitudes. `upper_ns` adds
+the documented measurement allowances to the absolute residual.
+`width_ppt` is a full width. Missing support produces null statistics.
+Use `planned`, `missing_or_no_prior` and `crossed_or_invalid` to audit
+exclusions. A null deadline in the hypothetical zero-growth row is unbounded
+only under that assumption. It cannot be used to serve an application read.
+
+Exit 0 means the study completed. Exit 1 indicates mathematical disagreement,
+2 invalid inputs, operational failure or a reused destination, and 3 an
+insufficient required lane. None qualifies UTC or changes a production
+allowance. Revert only the B13.2 change and its generated research indexes
+to roll back. The analysis leaves no service, driver or clock setting to restore.
+
 ## Exit codes and rollback
 
 0 means the requested diagnostic completed with usable data. 2 indicates

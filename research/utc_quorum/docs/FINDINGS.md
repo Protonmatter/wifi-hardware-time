@@ -738,3 +738,11 @@ The [B13.1 comparison](FINDINGS-B13.1.md) measures two readers sharing a
 single event and immutable publication, including caller-side validation.
 See the [plan](EXPERIMENT-B13.1.md), [range correction](EXPERIMENT-B13.1-RANGE.md)
 and [runbook](LOCAL-CLOCK.md#experiment-b131).
+
+## B13.2 • QPC stability and holdover
+
+The [B13.2 results](FINDINGS-B13.2.md) compare Windows forecasts with
+adjustment replay, quantify relative station rates and construct two
+packet-compatible clocks at the same starting time. Keep the nominal rate
+envelope unchanged. See the [plan](EXPERIMENT-B13.2.md) and
+[reproduction procedure](LOCAL-CLOCK.md#experiment-b132).

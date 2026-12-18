@@ -82,6 +82,11 @@ and validation on the existing Python board. Read the [range amendment](docs/EXP
 [timing results](docs/FINDINGS-B13.1.md) and [build and replay instructions](docs/LOCAL-CLOCK.md#experiment-b131).
 The optional build uses matching Windows CPython headers and MSVC.
 
+The [B13.2 study](docs/EXPERIMENT-B13.2.md) measures relative clock stability,
+power and load boundaries, and the range of rates compatible with one
+starting time. See [results](docs/FINDINGS-B13.2.md) and the
+[offline procedure](docs/LOCAL-CLOCK.md#experiment-b132).
+
 Use Windows and Python 3.11 or later. No additional packages, administrator
 rights, time server access or radio hardware are required for offline
 Python checks. B8 through B11 live collection and the optional native ABI tests
