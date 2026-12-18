@@ -582,3 +582,124 @@ A separate synthetic reference test used 5 ns of calibration uncertainty and 15 
 A separate raw-record audit matched all 576 assignments, 1,140 signed errors, 28,317 rate calls, 25,425 waits, 3,006 status samples and the decisions. The repeated report was byte-identical. The analysis and audit returned exit 0. Coverage was sufficient to evaluate all three questions. The first-read and spacing criteria passed. The placement criterion failed.
 
 To isolate the first-call effect, randomize whether a sacrificial read immediately precedes the scored burst while holding the target and timing schedule fixed. Use a separately calibrated event path for any absolute accuracy claim. See the [private replay procedure](LOCAL-CLOCK.md#experiment-b7).
+
+## B8 • Preliminary reads and the native clock path
+
+**One preliminary wall read narrowed the next QPC bracket, but it did not pass the full adoption test. Keep the current default.** It beat the counter-only control in all 72 matched pairs. Loaded Python dispatch grew by 13.1%, and desktop Python first-target p95 rose from 1,069.6 to 2,208.9 ns.
+
+The [frozen protocol](EXPERIMENT-B8.md) contrasts one or two discarded
+wall reads with no preliminary call and a three-counter control. The
+1 ms and 5 ms waits were requested after each kind of preliminary work.
+A single C batch and Python performed the same set of operations.
+The starting estimate and the first scored position stayed fixed.
+
+All six periods completed with 2,886 groups and no missed slots. All 576 target batches contributed latency. Of 568 eligible forecasts, the smallest run retained 93 of 96 and the smallest condition retained 17 of 18. Three cases failed guard agreement, two were late, one had an invalid query and two crossed power-state boundaries. All coverage gates passed.
+
+### First bracket and full caller time
+
+All times in this table are medians in ns. The arrows show no preliminary
+call followed by one discarded wall read. The best column selects the
+narrowest of seven brackets. Full dispatch includes preliminary work,
+the measured reads, return and conversion. Wins compare the first width
+inside matched recording blocks.
+
+| Workload and path | None | One | Reduction | Wins / 18 | Best of 7 | Full dispatch |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Desktop · Python | 3300 | 1100 | 66.7% | 17 | 1000 → 900 | 24800 → 23600 |
+| Desktop · ARM64 C | 600 | 0 | 100.0% | 18 | 0 → 0 | 25300 → 26300 |
+| Worker · Python | 2400 | 1100 | 54.2% | 18 | 900 → 900 | 19900 → 22500 |
+| Worker · ARM64 C | 600 | 0 | 100.0% | 18 | 0 → 0 | 22200 → 24100 |
+
+A single wall read narrowed the next bracket in 71 of 72 matched comparisons with the untreated baseline. Python median width fell by 66.7% on the desktop and 54.2% with a worker. In native code the median went from 600 ns to zero ticks in both workloads. Exactly 18 of the 36 native one-read cases had equal bracketing counter values. The counter ticks every 100 ns. Zero indicates a resolution limit. It cannot establish instantaneous execution.
+
+| Workload and path | QPC only | One wall | Reduction | Wins vs QPC / 18 | Two wall | Two vs one wins / 18 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Desktop · Python | 3000 | 1100 | 63.3% | 18 | 1000 | 9 |
+| Desktop · ARM64 C | 600 | 0 | 100.0% | 18 | 0 | 6 |
+| Worker · Python | 2500 | 1100 | 56.0% | 18 | 1000 | 7 |
+| Worker · ARM64 C | 500 | 0 | 100.0% | 18 | 100 | 4 |
+
+The wall read beat three counter reads in 18 of 18 blocks in every workload and path. Both first-width criteria passed. A second wall read won only 26 of 72 first-width comparisons against one. This isolates a difference between the executed call sequences without identifying an underlying OS or processor mechanism.
+
+### What changed with delay and execution path?
+
+The actual gap starts at the end of the last preliminary bracket and
+ends at the start of the first measured read. The last three columns
+compare the wall and counter-only controls after the same requested wait.
+
+| Workload and path | Request ms | Wall gap ms | QPC gap ms | Wall first ns | QPC first ns | Wall wins / 18 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Desktop · Python | 1 | 5.192 | 6.994 | 6300 | 7800 | 11 |
+| Desktop · Python | 5 | 13.698 | 10.611 | 7200 | 8900 | 11 |
+| Desktop · ARM64 C | 1 | 7.874 | 11.768 | 600 | 800 | 13 |
+| Desktop · ARM64 C | 5 | 11.888 | 12.739 | 800 | 800 | 10 |
+| Worker · Python | 1 | 8.014 | 8.335 | 6200 | 6200 | 10 |
+| Worker · Python | 5 | 8.517 | 12.052 | 3900 | 6300 | 12 |
+| Worker · ARM64 C | 1 | 10.188 | 6.979 | 500 | 500 | 8 |
+| Worker · ARM64 C | 5 | 13.232 | 11.476 | 400 | 700 | 12 |
+
+After a requested 1 ms pause, median actual gaps ranged from 5.192 to 11.768 ms. The 5 ms requests gave medians from 8.517 to 13.698 ms. The immediate 72/72 advantage over the counter control fell to 42/72 after 1 ms requests and 45/72 after 5 ms requests. These overlapping achieved delays cannot identify a decay time.
+
+The baseline rows below compare Python with native C in that order.
+Widths and costs are medians in ns. The last columns count strict C
+wins within the matched blocks.
+
+| Workload | First width | Best of 7 | Dispatch | C first wins / 18 | C cost wins / 18 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Desktop | 3300 → 600 | 1000 → 0 | 24800 → 25300 | 18 | 7 |
+| Worker | 2400 → 600 | 900 → 0 | 19900 → 22200 | 18 | 2 |
+
+Without preliminary work, C gave a narrower first bracket in all 36 matched pairs. It finished the whole dispatch sooner in only 9 of 36. The native seven-read spans had medians of 1.2 µs on the desktop and 1.0 µs under load, but the Python-visible results took 25.3 and 22.2 µs. The difference includes dispatch, conversion, scheduling and data movement. It cannot isolate a pure interpreter cost.
+
+### Decision and prediction
+
+| Workload and path | Evidence | First | Wall-specific | Best | Cost | p95 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Desktop · Python | Pass | Pass | Pass | Pass | Pass | Fail |
+| Desktop · ARM64 C | Pass | Pass | Pass | Pass | Pass | Pass |
+| Worker · Python | Pass | Pass | Pass | Pass | Fail | Pass |
+| Worker · ARM64 C | Pass | Pass | Pass | Pass | Pass | Pass |
+
+The first-read test requires at least a 25% reduction in the median and 13 strict wins in 18 block pairs against no preliminary work. Wall specificity separately requires 10% and 12 wins versus three counter calls. A candidate needs the first-read test, a best width no larger, no more than 10% extra median full dispatch and strictly lower first-target p95 in all four workload and implementation combinations. The specificity test informs interpretation separately.
+
+Each arrow below shows the absolute one-second target residual without
+preliminary work and with one discarded wall read. At this cell size
+nearest-rank p95 equals the maximum.
+
+| Workload and path | Median ns | p95 ns | Peak ns |
+| --- | ---: | ---: | ---: |
+| Desktop · Python | 498.6 → 66.3 | 1069.6 → 2208.9 | 1069.6 → 2208.9 |
+| Desktop · ARM64 C | 188.7 → 67.6 | 411.7 → 213.7 | 411.7 → 213.7 |
+| Worker · Python | 322.4 → 86.4 | 692.3 → 205.8 | 692.3 → 205.8 |
+| Worker · ARM64 C | 140.9 → 47.7 | 399.9 → 137.6 | 399.9 → 137.6 |
+
+Native C passed the individual criteria in both workloads. Median Python dispatch under load grew from 19.9 to 22.5 µs, exceeding the 10% limit. On the desktop the Python median residual improved, but p95 increased. Its 2.209 µs peak occurred in a 6.2 µs bracket. The residual interval included zero. The numerical failure does not establish a physical accuracy loss.
+
+### Twenty-minute passive clock and power observation
+
+The independent 20-minute observer paired 4,801 clock groups with 4,801 status samples. Both Windows sources reported external power throughout, with 80% charge and no stale observations or disagreements. The discharging indicator turned on twice and off twice. Those four boundaries produced five power epochs and 4,796 usable adjacent clock steps.
+
+| Passive metric | Count | Median | p95 | Peak |
+| --- | ---: | ---: | ---: | ---: |
+| First width (ns) | 4801 | 3700.00 | 7900.00 | 286400.00 |
+| Best width (ns) | 4801 | 900.00 | 2200.00 | 5200.00 |
+| Post delay (µs) | 4801 | 14.50 | 31.80 | 185.70 |
+| Schedule delay (µs) | 4801 | 404.70 | 747.40 | 5194.40 |
+| Host CPU (%) | 4799 | 9.40 | 26.10 | 81.80 |
+| Absolute rate change (ppb) | 4796 | 0.00 | 100.00 | 36899.00 |
+| Absolute step residual (ns) | 4796 | 64.89 | 177.94 | 8398.10 |
+
+Windows reported −24 mW throughout both discharge-flag periods, totaling 82 samples. The two periods spanned about 2.25 and 18.25 seconds between the observed state returns. The first affected two predictions in the last worker period. The second occurred after the controlled trial. All four before/after comparisons were usable. The one-step residual median increased at one discharge onset and decreased at the other. Two episodes cannot establish causation or diagnose charging mode.
+
+### Two separate uncertainty budgets
+
+The system design allocates 50 µs to a distinct Windows application handoff, 300 µs to station TSF-to-QPC, 400 µs to network UTC-to-QPC, 100 µs to external verification and 150 µs to margin. These are proposed ceilings. The arithmetic adds absolute residual bias and half-width for each applicable stage. No contemporaneous calibrated joint input was available. The measured overall bound stays unknown.
+
+The estimator separation had a median of 49.82 ns and p95 of 99.97 ns. For a reference centered on one prediction, a total symmetric half-width of 10 ns would distinguish 326 of 568 forecasts. At 25 ns that count was 196, at 50 ns it was 25, and at 100 ns it was zero. This scenario cannot establish the accuracy of UTC.
+
+The independent verifier agreed on 576 assignments, 568 forecasts, 24,270 rate observations, 21,377 wait deadlines, all 4,801 passive samples, all four power transitions and the decision. A second replay produced identical bytes. Both programs returned exit 0 because the evidence was sufficient to evaluate the hypotheses. First-read and wall-specific effects passed. The combined adoption rule failed.
+
+This was one Windows ARM64 host and one session. No station sampling, time-server request, trace, power transition or clock change was initiated. Both original Qualcomm holds remain intact. The UTC vote and default observer were unchanged. Measure a native consumer that keeps the entire transaction in C and returns one selected timestamp plus its bracket. Retain all raw reads in a separate audit path and test the same controlled event against an independent reference.
+
+See the [B8 procedure](LOCAL-CLOCK.md#experiment-b8) for commands and
+evidence requirements.

@@ -926,6 +926,153 @@ attempt needs a new folder. Roll back by returning to the prior observer
 and retaining the matching B7 revision for private replay. No service,
 firmware, scheduler or power setting requires restoration.
 
+## Experiment B8
+
+Read the [frozen B8.1 design](EXPERIMENT-B8.md) and [aggregate findings](FINDINGS.md).
+Use a matching, trusted checkout in `research/utc_quorum`, Python 3.11+
+and fresh private destinations. Keep the original source bytes and the two
+sealed folders. Field results cannot change the Windows clock or UTC vote.
+
+### Verify the original data
+
+These commands replay existing files. Replay only hashes the recorded
+native binary. It never loads or executes a DLL from the evidence.
+
+```powershell
+python -B -m clock_observer.prelude_report runs/b8-001 --watch runs/b8-watch --output results/b8-replay.json
+python -B -m verification.verify_prelude runs/b8-001 --watch runs/b8-watch --report results/b8-replay.json
+python -B -m clock_observer.power_events runs/b8-watch --output results/b8-power.json
+```
+
+1. The first command verifies the fixed schedule, source and build hashes,
+   reciprocal monitor acknowledgement, raw observations, waits, power
+   coverage, child lifetime and measurement boundaries. A digest binds
+   bytes to a trusted record. It cannot establish that a capture is genuine.
+2. Run the separate arithmetic audit after primary admission. It rebuilds
+   the assignments, eligibility, absolute clock intercepts, power-side
+   comparisons, blocked contrasts, quantiles and decisions.
+3. The last command also works on a sealed standalone passive stream.
+   It compares adjacent samples only within one power and clock epoch.
+   Each usable event needs four samples on either side. A paired count
+   of zero means no empirical before/after comparison is available.
+
+Read `decision.sufficient` before the first-read, wall-specific and
+candidate results. A successful diagnostic can reject the hypothesis.
+In `groups`, each path contains `cells` and `contrasts`. Positive paired
+reductions mean the test arm is shorter than its matched control.
+`dispatch_ns` includes the preliminary operation, any requested sleep,
+the Python or native call and materialization of all seven values.
+`span_ns` covers the seven reads alone. The separate eighth read follows
+the dispatch and cannot become the scoring observation. Error signs are
+observed minus predicted time in fs. One µs is 1,000,000,000 fs.
+
+### Prepare and run a new experiment only when intended
+
+Use ordinary user rights and a private local disk. The controlled runner
+requires Windows and an installed MSVC developer shell targeting the same
+architecture as the current Python process. Verify the target and compiler
+before starting. Use the same environment for the native test.
+
+```powershell
+python -B -c "import sysconfig; print(sysconfig.get_platform())"
+$env:VSCMD_ARG_TGT_ARCH
+Get-Command cl.exe -CommandType Application | Select-Object Source, Version
+python -B -W error -m unittest discover -s tests -t . -p 'test_prelude*.py'
+python -B -W error -m unittest tests.test_passive_clock
+```
+
+If several compilers are installed, point the process-local
+`WIFI_TIME_NATIVE_CC` at one trusted `cl.exe` matching the target. The
+compiled ABI test runs when that variable is set on Windows. The runner
+otherwise resolves `cl.exe` from the developer shell. Compile only from
+reviewed project sources. No installer, service or elevated session is
+needed. Use two foreground terminals in the same checkout.
+
+**Terminal A.** Start a new 20-minute monitor. The future trial directory
+must not exist yet. Leave this process running to its fixed end.
+
+```powershell
+python -B -m verification.passive_clock --execute --seconds 1200 --output runs/b8-watch --witness runs/b8-001
+```
+
+The monitor uses the standard seven-read observer and two status calls
+at 4 Hz with distinct QPC brackets. It records no network or station data.
+For a separate 1–1,800 s passive observation omit `--witness` and use a
+new destination. Standalone power replay does not require MSVC.
+
+**Terminal B.** After the monitor has written its plan, start the
+controlled trial within the first few minutes. It needs reported AC and at
+least 760 s remaining when checked. The build takes place in a fresh
+directory. The only DLL loaded for measurement is the new fixed-function
+helper built from `verification/burst.c`. The working files other than
+the measured DLL are temporary.
+
+```powershell
+python -B -m verification.prelude_trial --execute --output runs/b8-001 --watch runs/b8-watch
+```
+
+The trial's first handshake must complete before any run. It includes
+six 120 s periods with 5 s preconditioning. Three periods each add a
+bounded hashing worker. Terminal A continues after Terminal B exits.
+Wait for both completion records before joint replay. An unknown or
+non-AC reading can stop strict collection. Preserve the failed attempt
+and let the passive monitor finish if possible. Do not infer physical
+disconnection or charging mode from a status flag. Never patch or splice
+two attempts. Neither invocation changes a power or timing policy.
+
+Keep `trial.json`, `native/burst.dll`, `run-NN` and `complete.json` together.
+Each run contains the sealed local recording, timing sidecar with raw
+preliminary reads and enclosing times, and a worker and accounting receipt.
+The passive folder contains its plan, `local` clock record, `status.jsonl`,
+completion record and, when joined, `ack.json`. Protect these as private
+evidence. Never distribute a field DLL as an installation artifact.
+
+### Assess a proposed end-to-end uncertainty budget
+
+The main report intentionally leaves the physical bound unset. For a
+separate reviewed same-event assessment create a UTF-8 JSON manifest with
+exact fields `schema` = `wht/timing-budget-v1`, `kind` (`synthetic` or
+`external`), `route`, `boot`, `epoch`, `event`, `independent_reference`
+(Boolean), and `components`. The three identity fields are nonempty private
+strings, shared by every term. A present reference must be independent.
+
+| Route | Distinct components |
+| --- | --- |
+| `station_application` | `windows`, `station`, `network`, `reference` |
+| `station_qpc` | `station`, `network`, `reference` |
+| `network_qpc` | `network`, `reference` |
+
+Each available component contains precisely the three shared identity
+fields, signed integer `bias_ns`, nonnegative integer `half_width_ns`,
+`reviewed` set to true, and `source_sha256`. Supply distinct original
+evidence files named `windows.bin`, `station.bin`, `network.bin` and
+`reference.bin` as appropriate. Use lowercase SHA-256 digests. Omit an
+unavailable component or assign null. Do not enter zero to mean unknown.
+Retain calibration, validity, event matching and the treatment of
+asymmetry and holdover in each artifact. A common label cannot prove a
+common event. Check the independence and meaning of the evidence outside
+this arithmetic check.
+
+```powershell
+python -B -m clock_observer.timing_budget private/budget.json --evidence private/terms --output results/b8-budget.json
+```
+
+The tool sums absolute remaining bias plus half-width with no cancellation.
+Every term must meet its own allocation, leaving at least 150 µs unspent
+on a 1 ms objective. Excluded stages do not donate budget to another term.
+The fine budget in the main report answers a different question. It
+counts estimator pairs distinguishable by a hypothetical reference centered
+on either prediction. Its 10 ns design case is not a UTC specification.
+
+For B8, 0 denotes a completed diagnostic. The separate budget checker
+returns 1 when a complete case exceeds the allocations. The independent
+audit returns 1 on a discrepancy. Exit 2 covers malformed inputs or an
+operational error and 3 denotes a hold, interruption or missing evidence.
+Use Ctrl+C in each intended foreground terminal to interrupt it. The
+worker belongs to Terminal B. Retain the producer and matching evidence
+for replay. Reverting B8 and its index changes restores the prior tree.
+No system settings require rollback.
+
 ## Exit codes and rollback
 
 0 means the requested diagnostic completed with usable data. 2 indicates

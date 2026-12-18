@@ -49,8 +49,16 @@ passive Windows power reader and an external-reference resolution test.
 See the [B7 runbook](docs/LOCAL-CLOCK.md#experiment-b7) for the two
 collection modes, offline checks and calibration requirements.
 
+The [B8 experiment](docs/EXPERIMENT-B8.md) compares Python and native
+Windows bursts with zero, one or two preliminary reads, counter-only
+controls and delays. It pairs a longer independent passive observation
+with the controlled series. The [B8 procedure](docs/LOCAL-CLOCK.md#experiment-b8)
+covers replay, the optional live build and two different uncertainty budgets.
+
 Use Windows and Python 3.11 or later. No additional packages, administrator
-rights, time server access or radio hardware are required for this suite.
+rights, time server access or radio hardware are required for offline
+Python checks. B8 live collection and the optional native ABI test
+also use a matching installed MSVC developer toolchain.
 From the repository root run
 
 ```powershell
