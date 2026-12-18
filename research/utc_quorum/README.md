@@ -55,9 +55,14 @@ controls and delays. It pairs a longer independent passive observation
 with the controlled series. The [B8 procedure](docs/LOCAL-CLOCK.md#experiment-b8)
 covers replay, the optional live build and two different uncertainty budgets.
 
+The [B9 trial](docs/EXPERIMENT-B9.md) follows a timestamp through selection
+and application use. Read the [consumer and Wi-Fi results](docs/FINDINGS-B9.md)
+and the [B9 procedure](docs/LOCAL-CLOCK.md#experiment-b9) for separate
+latency, throughput, station and network evidence.
+
 Use Windows and Python 3.11 or later. No additional packages, administrator
 rights, time server access or radio hardware are required for offline
-Python checks. B8 live collection and the optional native ABI test
+Python checks. B8 and B9 live collection and the optional native ABI tests
 also use a matching installed MSVC developer toolchain.
 From the repository root run
 

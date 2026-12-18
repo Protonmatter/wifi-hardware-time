@@ -703,3 +703,10 @@ This was one Windows ARM64 host and one session. No station sampling, time-serve
 
 See the [B8 procedure](LOCAL-CLOCK.md#experiment-b8) for commands and
 evidence requirements.
+
+## B9 • Timestamp consumption, station timing and network limits
+
+The [B9 report](FINDINGS-B9.md) times the three implementations through a
+common caller, checks tie semantics and batch age, and separates the
+five station replays from the QPC pilot and the historical system hour.
+See the [frozen design](EXPERIMENT-B9.md) and [runbook](LOCAL-CLOCK.md#experiment-b9).

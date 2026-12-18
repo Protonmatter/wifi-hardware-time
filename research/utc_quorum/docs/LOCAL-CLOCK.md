@@ -1073,6 +1073,83 @@ worker belongs to Terminal B. Retain the producer and matching evidence
 for replay. Reverting B8 and its index changes restores the prior tree.
 No system settings require rollback.
 
+## Experiment B9
+
+Read the [frozen protocol](EXPERIMENT-B9.md) and [results](FINDINGS-B9.md).
+B9 keeps the normal v1 archive, independent QPC network vote and station
+algorithms unchanged. All commands below run from `research/utc_quorum`.
+Use a matching source revision, Python 3.11+ and fresh private outputs
+under existing parents. Paths in angle brackets stand for private inputs.
+
+### Replay first
+
+```powershell
+python -B -m clock_observer.consumer_report "<sealed B9 folder>" --output results/b9.json
+python -B -m verification.verify_consumer "<sealed B9 folder>" --report results/b9.json
+python -B -m verification.path_audit --wht "<full Git checkout>" --station $s1 $s2 $s3 $s4 $s5 --network $pilot --legacy $hour --output results/b9-paths.json
+```
+
+- The first command verifies six run receipts, v1 eight-read archives,
+  adaptive guards, raw words, trial and worker lifetimes and the linked
+  status recording. It compares the entire seven-read model with a view
+  that preserves only the first start and chosen read alongside ordinary
+  v1 metadata. It never loads the recorded DLL. Keep `native/compact.dll`
+  as opaque evidence and use the original line endings for pinned files.
+- The second requires an exact byte replay. A separate calculation
+  reconstructs each timestamp and interval from raw words, checks timing
+  statistics, winner ties and batch ages, rescans the power brackets and
+  recomputes paired decisions. It shares the file reader and v1 model.
+  A guard needs a successful enabled read, positive frequencies and age
+  under 1 s at the post-read return. Read `guards.width_over_5ms` to see
+  how often B5's separate call-duration test would matter.
+- The last command runs separately. Supply the five retained station
+  directories, the completed QPC JSONL pilot with matching manifest,
+  conditions and completion sidecars, and the v1 system-clock JSONL.
+  The checkout must contain the pinned upstream station commit. The
+  offline reader checks source digests, station continuity, five distinct
+  session markers and five distinct raw timing streams. It reports
+  known-QPC offset widths on a 15 s grid, both network grids and the
+  historical system-hour radius. It never joins the sessions. A separate
+  exploratory section shifts the grid by 500 ms in hour-long sessions
+  to test sensitivity to sampling phase. It cannot affect a decision.
+- `median2` stores twice the median in the enclosing unit. For example,
+  divide `ready.median2` by 2,000 for microseconds. p95 is the observed
+  nearest rank. Empty distributions have null statistics. For throughput,
+  divide `batches.<variant>.elapsed_ns` by `items`. The first and last
+  ages measure the lag from the selected upper QPC to return from C.
+  Do not divide the batch p95 to infer single-call latency.
+
+### Optional controlled Windows trial
+
+Use a standard user process on stable AC, in a developer shell with
+`cl.exe` targeting the running Python architecture. The optional
+`WIFI_TIME_NATIVE_CC` points to that compiler. The 10 MHz restriction
+keeps all conversions exactly reversible. The live runner builds fixed
+C sources under the fresh private trial folder. It never accepts a DLL
+path as input. It starts a bounded 4 Hz status observer and one owned
+hashing worker during each of three loaded periods. Expect about
+12.5 minutes and temporary CPU use. Other desktop activity is uncontrolled.
+
+```powershell
+python -B -m verification.consumer_trial --execute --output runs/b9-001
+```
+
+Wait for all six receipts and the top-level completion record before
+replay. The consumer timestamps the local dispatch event with a unit-rate
+translation. Its timer includes conversion and result construction.
+Deferred audit, archival read eight, model replay, storage and the
+application's later use are outside that latency. These measurements
+cannot calibrate a Windows-to-UTC transfer. No station acquisition or
+external time request runs as part of B9.
+
+Exit 0 indicates completed diagnostics, including a negative performance
+decision. Exit 1 indicates independent disagreement, 2 indicates input,
+build or operational error and 3 indicates interruption, hold or insufficient
+coverage. If interrupted with Ctrl+C, keep partial evidence separate.
+The supervised children have their own stop conditions. Do not stitch
+periods or overwrite a run. Reverting the B9 code, docs and two generated
+indexes restores B8. No persistent OS configuration needs restoring.
+
 ## Exit codes and rollback
 
 0 means the requested diagnostic completed with usable data. 2 indicates
