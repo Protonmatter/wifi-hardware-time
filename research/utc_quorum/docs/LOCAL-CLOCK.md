@@ -1504,6 +1504,13 @@ The local trial uses a generated application epoch and temporary CPU load.
 The offline study never queries an adapter. Neither changes a clock owner
 or the live holdover policy.
 
+## Experiment B14.1
+
+The [equipment guide](HARDWARE-B14.1.md) gives the Windows package inventory,
+offline comparison commands and exit codes. Read the [plan](EXPERIMENT-B14.1.md)
+and [findings](FINDINGS-B14.1.md) before requesting hardware. The design study
+cannot authorize an application release or change Windows time.
+
 ## Exit codes and rollback
 
 0 means the requested diagnostic completed with usable data. 2 indicates

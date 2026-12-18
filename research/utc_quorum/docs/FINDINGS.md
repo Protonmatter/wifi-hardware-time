@@ -753,3 +753,10 @@ The [findings](FINDINGS-B13.3.md) separate local Windows measurements from
 generated predictions and synthetic hardware mapping. The [technical plan](EXPERIMENT-B13.3.md)
 and [runbook](REFERENCE-B13.3.md) explain how to bind private captures
 and why the physical verdict remains unavailable.
+
+## B14.1 • Physical reference selection
+
+The [findings](FINDINGS-B14.1.md) show what the Surface driver packages
+actually declare and how many prior starts could fund a longer projection.
+The [plan](EXPERIMENT-B14.1.md) and [equipment guide](HARDWARE-B14.1.md)
+define the unresolved proof for each route. No hardware path is qualified.

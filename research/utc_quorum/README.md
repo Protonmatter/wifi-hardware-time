@@ -92,6 +92,11 @@ reader, a local-only three-period trial and a separate synthetic rehearsal.
 Read the [results](docs/FINDINGS-B13.3.md) and [private intake procedure](docs/REFERENCE-B13.3.md)
 before interpreting a rate score or configuring a lab.
 
+The [B14.1 equipment guide](docs/HARDWARE-B14.1.md) compares three physical
+reference paths. The [technical plan](docs/EXPERIMENT-B14.1.md) and
+[results](docs/FINDINGS-B14.1.md) distinguish installed driver packages,
+available hardware and simulated uncertainty budgets. Procurement is on hold.
+
 Use Windows and Python 3.11 or later. No additional packages, administrator
 rights, time server access or radio hardware are required for offline
 Python checks. B8 through B11 live collection and the optional native ABI tests
