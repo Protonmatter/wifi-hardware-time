@@ -108,6 +108,11 @@ Qualcomm SoC timer can narrow the station clock intervals. Read the
 [findings](docs/FINDINGS-B14.3.md) and [offline procedure](docs/SOC-B14.3.md)
 for the difference between whole-hour fitting and prior calibration.
 
+The [B14.4A Windows study](docs/EXPERIMENT-B14.4A.md) tests residual
+persistence and exponential decay against six reserved B9 periods.
+Read the [decision](docs/FINDINGS-B14.4A.md) and the
+[replay guide](docs/PERSISTENCE-B14.4A.md) for the model selection rules.
+
 Use Windows and Python 3.11 or later. No additional packages, administrator
 rights, time server access or radio hardware are required for offline
 Python checks. B8 through B11 live collection and the optional native ABI tests

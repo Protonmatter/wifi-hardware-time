@@ -774,3 +774,9 @@ The [findings](FINDINGS-B14.3.md) compare the optimistic whole-hour
 fit against prior calibration with continuity resets. The [plan](EXPERIMENT-B14.3.md)
 and [procedure](SOC-B14.3.md) explain why a precise counter translation
 does not identify the corresponding Windows sampling instant.
+
+## B14.4A • Windows residual persistence and decay
+
+The [results](FINDINGS-B14.4A.md) retain the adjustment-only baseline.
+The [plan](EXPERIMENT-B14.4A.md) and [procedure](PERSISTENCE-B14.4A.md)
+separate development selection from validation on six historical periods.

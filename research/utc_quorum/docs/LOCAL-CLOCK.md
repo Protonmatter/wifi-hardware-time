@@ -1526,6 +1526,13 @@ the exact five historical station sessions. The [plan](EXPERIMENT-B14.3.md)
 and [results](FINDINGS-B14.3.md) keep station time separate from Windows
 adjustments. The historical decision is held with exit 3.
 
+## Experiment B14.4A
+
+The [Windows persistence procedure](PERSISTENCE-B14.4A.md) separates
+simulation, development and reserved validation. The [frozen plan](EXPERIMENT-B14.4A.md)
+and [findings](FINDINGS-B14.4A.md) explain why a transient can have a
+bounded contribution even when absolute clock error remains unknown.
+
 ## Exit codes and rollback
 
 0 means the requested diagnostic completed with usable data. 2 indicates
