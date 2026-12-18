@@ -717,3 +717,10 @@ Read the [B10 results](FINDINGS-B10.md) for the complete provider latency,
 conditional inverse intervals and offline network timing limits. The
 [protocol](EXPERIMENT-B10.md) and [procedure](LOCAL-CLOCK.md#experiment-b10)
 separate local experiments, held-out observations and virtual schedules.
+
+## B11 • Published clock state and event-time delivery
+
+The [B11 results](FINDINGS-B11.md) cover actual caller timing, unknown rate
+transition times, deadline-aware station events and direct endpoint votes.
+The [clock ownership assessment](CLOCK-OWNERSHIP.md) separates Windows
+discipline from independent timing evidence. See the [runbook](LOCAL-CLOCK.md#experiment-b11).

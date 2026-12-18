@@ -65,9 +65,15 @@ model update, inverts station event timestamps on retained data, and
 compares retrospective and delivery-time network budgets. See the
 [results](docs/FINDINGS-B10.md) and [procedure](docs/LOCAL-CLOCK.md#experiment-b10).
 
+The [B11 study](docs/EXPERIMENT-B11.md) separates forecast lookup from
+telemetry refresh and tests a transition model, deadline-based station
+decisions and event-time network bounds. See the [caller amendment](docs/EXPERIMENT-B11-RETURN.md),
+[measurements](docs/FINDINGS-B11.md), [W32Time review](docs/CLOCK-OWNERSHIP.md)
+and [runbook](docs/LOCAL-CLOCK.md#experiment-b11).
+
 Use Windows and Python 3.11 or later. No additional packages, administrator
 rights, time server access or radio hardware are required for offline
-Python checks. B8 through B10 live collection and the optional native ABI tests
+Python checks. B8 through B11 live collection and the optional native ABI tests
 also use a matching installed MSVC developer toolchain.
 From the repository root run
 

@@ -1229,6 +1229,84 @@ There is no new service or setting to undo. Revert the B10 commit with
 its generated indexes for code rollback. Retain the matching checkout
 for historical replay.
 
+## Experiment B11
+
+Use the [technical plan](EXPERIMENT-B11.md), [caller timing amendment](EXPERIMENT-B11-RETURN.md),
+[results](FINDINGS-B11.md) and [W32Time review](CLOCK-OWNERSHIP.md) together.
+All commands below start in `research/utc_quorum` on Windows with Python 3.11+
+and fresh private output paths. They work with the existing source pins.
+The local wall predictions and the network UTC analysis are independent.
+
+### Reproduce the measurements
+
+```powershell
+python -B -m clock_observer.lookup_report $series --output results/b11.json
+python -B -m verification.verify_lookup $series --report results/b11.json
+python -B -m verification.transition_bounds $b10 --output results/b11-transitions.json
+python -B -m verification.deadline_study --wht $checkout --station $s1 $s2 $s3 $s4 $s5 --output results/b11-station.json
+python -B -m verification.event_network --network $pilot --output results/b11-network.json
+python -B -m verification.wall_identifiability --network $pilot --output results/b11-wall.json
+```
+
+- `$series` is a sealed B11 directory. The report checks the plan, source
+  hashes, passive witness, all four periods, worker receipts, dual lookup
+  order, raw seven-read decisions and full v1 model points. Revision 1 is
+  an internal timer with caller bounds. Its source digest is fixed and its
+  original writer retained privately. Only revision 2 (`external=true`)
+  times actual returns in the caller. Compare their reports separately.
+  Use a different new destination for each run.
+- The verification pass rebuilds same-event predictions with exact
+  fractions, checks direct witness residuals, power and eligibility,
+  then recomputes paired outcomes. It shares the original file reader
+  and full-model replay. Neither tool executes a saved DLL.
+- `$b10` is the original sealed integrated provider series. The transition
+  study checks one-switch endpoints against an independent enumeration
+  at the possible extrema. It does not correct a previously delivered
+  prediction. Compare both the source seal and the matched population.
+- `$checkout` must contain the pinned station Git history. Supply the
+  same five distinct original folders. The release simulation consumes
+  screened station observations in receipt order. A non-null phase is
+  a synthetic scenario. The reported service clock excludes archive
+  screening and compute time, whose live availability has not been shown.
+- `$pilot` is the original completed QPC JSONL bundle with sidecars.
+  The event study uses optimistic q₄ arrival cutoffs, local simulation
+  and independent interval votes. Use `--include-events` only with a
+  private destination to retain the individual point and all majority
+  pieces. The wall sensitivity study reuses the same sealed exchanges to
+  check multiple feasible UTC mappings. It cannot measure a service effect.
+- Statistics use nearest-rank p95. `median2` is twice the median in the
+  named units. Divide twice-ns by 2,000 for µs or twice-femtoseconds by
+  2,000,000 for ns. Missing distributions retain nulls.
+- No replay sends clock traffic, calls a vendor device or changes the host
+  clock. The existing exchange module reads counter frequency on import.
+
+### Optional local caller trial
+
+From a matching installed MSVC developer environment, use standard privileges
+and stable reported AC on a Windows host with a 10 MHz QPC. The optional
+`WIFI_TIME_NATIVE_CC` names the matching compiler. Reserve a private output
+under an existing parent. Do not point it at another trial.
+
+```powershell
+python -B -m verification.lookup_trial --execute --output runs/b11-001
+```
+
+The foreground recorder builds its own normalized native source, starts
+a separate 4 Hz status process and uses one producer thread per period.
+There are four periods of 162 s, including eight warm-up slots each.
+Two loaded periods use a bounded hashing process. Monitor the four completion
+lines and the top-level receipt. The loop checks owned child health between
+events. Only use full sealed series. Waits and method calls can be delayed
+by Windows scheduling, and an in-flight OS call can delay interruption.
+
+Press Ctrl+C to stop. Preserve partial data and do not splice periods.
+Exit 0 means the diagnostic completed, including a negative adoption result.
+Exit 1 indicates an independent numerical mismatch, 2 an operational or input
+failure and 3 a live hold, interruption or insufficient performance coverage.
+No code sets system time, reconfigures W32Time or starts station acquisition.
+Revert B11 with its generated indexes for code rollback. The previous
+handbook snapshot can restore the notes. No service or setting needs rollback.
+
 ## Exit codes and rollback
 
 0 means the requested diagnostic completed with usable data. 2 indicates
