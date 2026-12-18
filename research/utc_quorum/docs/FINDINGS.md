@@ -787,3 +787,10 @@ The [findings](FINDINGS-B14.4B.md) show why predicting changes in delay
 cannot locate an absolute capture time. The [design](EXPERIMENT-B14.4B.md),
 [procedure](PHASE-B14.4B.md) and [additional bound](PHASE-BOUND-B14.4B.md)
 separate host delivery, feasible physical histories and sampling cadence.
+
+## B14.5 • Sampling cadence and rate constraints
+
+The [results](FINDINGS-B14.5.md) identify a hypothetical 5 Hz design that
+loses support when the archived skipped slots are restored. No candidate
+passes. See the [design](EXPERIMENT-B14.5.md), [procedure](CADENCE-B14.5.md)
+and [interpolation control](INTERPOLATION-B14.5.md).

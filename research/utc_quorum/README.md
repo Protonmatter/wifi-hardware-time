@@ -118,6 +118,11 @@ in delivery delay from the physical capture instant. See the
 [findings](docs/FINDINGS-B14.4B.md), [procedure](docs/PHASE-B14.4B.md)
 and [sampling limit](docs/PHASE-BOUND-B14.4B.md).
 
+The [B14.5 cadence study](docs/EXPERIMENT-B14.5.md) tests whether faster
+sampling or a different rate allowance could support a 100 µs station clock.
+See the [findings](docs/FINDINGS-B14.5.md), [offline procedure](docs/CADENCE-B14.5.md)
+and [interpolation control](docs/INTERPOLATION-B14.5.md).
+
 Use Windows and Python 3.11 or later. No additional packages, administrator
 rights, time server access or radio hardware are required for offline
 Python checks. B8 through B11 live collection and the optional native ABI tests

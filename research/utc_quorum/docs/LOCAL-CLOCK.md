@@ -1541,6 +1541,14 @@ and [results](FINDINGS-B14.4B.md) retain the uncertainty policy. The
 [supplement](PHASE-BOUND-B14.4B.md) addresses the limits of a perfect
 capture timestamp at the existing sample spacing. Expect historical exit 3.
 
+## Experiment B14.5
+
+Use the [offline cadence procedure](CADENCE-B14.5.md) for generated
+controls or replay of five original sessions. The [plan](EXPERIMENT-B14.5.md)
+and [interpolation control](INTERPOLATION-B14.5.md) distinguish hypothetical
+timelines from measurements. The [findings](FINDINGS-B14.5.md) explain
+historical exit 3. No acquisition frequency or clock policy changed.
+
 ## Exit codes and rollback
 
 0 means the requested diagnostic completed with usable data. 2 indicates
