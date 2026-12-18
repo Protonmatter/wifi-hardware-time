@@ -731,3 +731,10 @@ The [B12 results](FINDINGS-B12.md) separate field service cost, historical
 application availability, simulated controller rankings and the limits of a
 [wired reference rehearsal](WITNESS-B12.md). See the [preregistered plan](EXPERIMENT-B12.md)
 and [runbook](LOCAL-CLOCK.md#experiment-b12).
+
+## B13.1 • Native application reader
+
+The [B13.1 comparison](FINDINGS-B13.1.md) measures two readers sharing a
+single event and immutable publication, including caller-side validation.
+See the [plan](EXPERIMENT-B13.1.md), [range correction](EXPERIMENT-B13.1-RANGE.md)
+and [runbook](LOCAL-CLOCK.md#experiment-b131).

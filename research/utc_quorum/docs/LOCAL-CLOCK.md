@@ -1363,6 +1363,86 @@ witness pairs or budget. No exit qualifies UTC. For rollback revert the B12
 change with both research indexes and retain evidence with its pinned source
 version. No OS restoration is needed.
 
+## Experiment B13.1
+
+[Design](EXPERIMENT-B13.1.md) · [Range amendment](EXPERIMENT-B13.1-RANGE.md) · [Results](FINDINGS-B13.1.md)
+
+The optional C++ reader serves the existing application board. Keep one trusted
+writer and a single board per continuous domain. A reader never writes a
+clock. It uses the same Python publication object, lock, domain and expiry.
+The existing Python implementation is the default and remains the exact
+reference. The native path requires release Windows CPython 3.11+ with the
+GIL enabled, matching headers and import libraries and a matching MSVC
+developer environment. No elevation, third-party time service or driver
+is required. Use a fresh private directory on local storage for each build.
+
+From `research/utc_quorum` in a matching Developer PowerShell session, set
+`WIFI_TIME_NATIVE_CC` to the full path to the installed compiler, then run
+
+```powershell
+$env:WIFI_TIME_NATIVE_CC = (Get-Command cl.exe -CommandType Application -ErrorAction Stop).Source
+python -B -W error -m unittest tests.test_native_application tests.test_native_application_trial tests.test_native_application_report -v
+```
+
+The reader tests compile in a private directory, exercise the extension in a
+child interpreter and remove the directory after that process exits. The
+build test is skipped without explicit compiler selection. To use the reader
+inside a research application, supply the existing `board`, its `key`, a
+trusted QPC nanosecond function `now` and a fresh `build_path` of type `Path`.
+
+```python
+from verification.native_application import Reader, build
+from verification.native_application_trial import timed
+
+library, identity = build(build_path)
+reader = Reader(board, library)
+event = now()
+begin, returned, validated, status, reply = timed(reader, key, event, now)
+if status == "ok":
+    timestamp = reply.value.utc
+    uncertainty = reply.value.guard
+else:
+    timestamp = uncertainty = None
+```
+
+The build uses the adjacent source only. Never load a saved evidence image.
+A lookup returns a provisional value. Retain a result only after the validation
+return stamp has passed the expiry check. Do not retry a stale, busy, reversed,
+revoked or replaced read as though it belonged to the original event. Revoke
+on producer failure. Use QPC for ordering across revisions.
+
+### Optional local comparison
+
+Use a standard user session, reported AC, a 10 MHz QPC and existing private
+parent directories. The first command takes about eight minutes. It uses
+four synthetic-input periods, a separate power observer and one bounded CPU
+worker in each middle period. It sends no packets. Monitor the four completion
+lines and require `complete.json`. Ctrl+C stops foreground collection. Keep
+partial data separate and never overwrite, resume or concatenate periods.
+
+```powershell
+python -B -W error -m verification.native_application_trial --execute --output runs/b13-001
+if ($LASTEXITCODE -ne 0) { throw "Preserve the partial B13.1 directory" }
+python -B -W error -m verification.native_application_report runs/b13-001 --output results/b13-001.json
+```
+
+The second command is offline. It checks the pinned sources and build hash,
+power, schedule, both return times, all interval pieces and both generations.
+Inspect `sufficient`, `p95_target`, `median_target` and `robust_candidate`
+separately. The four `cells` split by workload and Windows read order. Eight
+`orders` additionally split by which application reader ran first. The
+`difference_ns` distribution uses native minus Python on paired successes.
+`median2` is twice the median. For each successful call, `validation_span_ns`
+measures from lookup return through the final validation stamp. The fields
+`over_50us_before_validation` and `crossed_50us_during_validation` split the
+total misses at that boundary. A timing pass cannot establish UTC accuracy.
+
+Exit 0 means a complete diagnostic, 1 a numerical mismatch, 2 invalid input,
+build or operational failure and 3 a hold, interruption or insufficient
+coverage. Use fresh destinations. For rollback keep the Python reader,
+exit the interpreter to release the native image and archive the source and
+trial together. No permanent system changes require reversal.
+
 ## Exit codes and rollback
 
 0 means the requested diagnostic completed with usable data. 2 indicates

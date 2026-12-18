@@ -77,6 +77,11 @@ separate real caller cost, the recorded Wi-Fi pilot and simulated controller
 comparisons. See [the runbook](docs/LOCAL-CLOCK.md#experiment-b12) and
 [independent reference example](docs/WITNESS-B12.md) for replay and limits.
 
+The [B13.1 native reader](docs/EXPERIMENT-B13.1.md) accelerates projection
+and validation on the existing Python board. Read the [range amendment](docs/EXPERIMENT-B13.1-RANGE.md),
+[timing results](docs/FINDINGS-B13.1.md) and [build and replay instructions](docs/LOCAL-CLOCK.md#experiment-b131).
+The optional build uses matching Windows CPython headers and MSVC.
+
 Use Windows and Python 3.11 or later. No additional packages, administrator
 rights, time server access or radio hardware are required for offline
 Python checks. B8 through B11 live collection and the optional native ABI tests
