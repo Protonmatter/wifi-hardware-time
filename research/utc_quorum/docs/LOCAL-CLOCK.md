@@ -1533,6 +1533,14 @@ simulation, development and reserved validation. The [frozen plan](EXPERIMENT-B1
 and [findings](FINDINGS-B14.4A.md) explain why a transient can have a
 bounded contribution even when absolute clock error remains unknown.
 
+## Experiment B14.4B
+
+Use the [capture phase procedure](PHASE-B14.4B.md) to reproduce the
+control or the five archived sessions. The [design](EXPERIMENT-B14.4B.md)
+and [results](FINDINGS-B14.4B.md) retain the uncertainty policy. The
+[supplement](PHASE-BOUND-B14.4B.md) addresses the limits of a perfect
+capture timestamp at the existing sample spacing. Expect historical exit 3.
+
 ## Exit codes and rollback
 
 0 means the requested diagnostic completed with usable data. 2 indicates

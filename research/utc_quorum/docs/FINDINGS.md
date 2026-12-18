@@ -780,3 +780,10 @@ does not identify the corresponding Windows sampling instant.
 The [results](FINDINGS-B14.4A.md) retain the adjustment-only baseline.
 The [plan](EXPERIMENT-B14.4A.md) and [procedure](PERSISTENCE-B14.4A.md)
 separate development selection from validation on six historical periods.
+
+## B14.4B • Qualcomm capture phase and latency
+
+The [findings](FINDINGS-B14.4B.md) show why predicting changes in delay
+cannot locate an absolute capture time. The [design](EXPERIMENT-B14.4B.md),
+[procedure](PHASE-B14.4B.md) and [additional bound](PHASE-BOUND-B14.4B.md)
+separate host delivery, feasible physical histories and sampling cadence.

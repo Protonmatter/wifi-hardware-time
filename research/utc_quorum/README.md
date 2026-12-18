@@ -113,6 +113,11 @@ persistence and exponential decay against six reserved B9 periods.
 Read the [decision](docs/FINDINGS-B14.4A.md) and the
 [replay guide](docs/PERSISTENCE-B14.4A.md) for the model selection rules.
 
+The [B14.4B capture study](docs/EXPERIMENT-B14.4B.md) separates changes
+in delivery delay from the physical capture instant. See the
+[findings](docs/FINDINGS-B14.4B.md), [procedure](docs/PHASE-B14.4B.md)
+and [sampling limit](docs/PHASE-BOUND-B14.4B.md).
+
 Use Windows and Python 3.11 or later. No additional packages, administrator
 rights, time server access or radio hardware are required for offline
 Python checks. B8 through B11 live collection and the optional native ABI tests
