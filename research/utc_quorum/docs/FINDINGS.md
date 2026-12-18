@@ -760,3 +760,10 @@ The [findings](FINDINGS-B14.1.md) show what the Surface driver packages
 actually declare and how many prior starts could fund a longer projection.
 The [plan](EXPERIMENT-B14.1.md) and [equipment guide](HARDWARE-B14.1.md)
 define the unresolved proof for each route. No hardware path is qualified.
+
+## B14.2 • Residual frequency and adaptive holdover
+
+The [findings](FINDINGS-B14.2.md) compare predictions made at a fixed
+cut with the effect of updates arriving during the interval. Keep the
+current guard. See the [plan](EXPERIMENT-B14.2.md) and
+[procedure](RESIDUAL-B14.2.md) for coverage, expiry and the station gap.

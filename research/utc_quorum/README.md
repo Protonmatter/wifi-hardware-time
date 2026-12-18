@@ -97,6 +97,12 @@ reference paths. The [technical plan](docs/EXPERIMENT-B14.1.md) and
 [results](docs/FINDINGS-B14.1.md) distinguish installed driver packages,
 available hardware and simulated uncertainty budgets. Procurement is on hold.
 
+The [B14.2 residual study](docs/EXPERIMENT-B14.2.md) compares forecasts
+made before an event with reconstructions using later adjustment returns.
+The [results](docs/FINDINGS-B14.2.md) retain the current clock policy.
+See the [offline procedure](docs/RESIDUAL-B14.2.md) for the incomplete
+station cohort, exit meanings and exact comparison rules.
+
 Use Windows and Python 3.11 or later. No additional packages, administrator
 rights, time server access or radio hardware are required for offline
 Python checks. B8 through B11 live collection and the optional native ABI tests

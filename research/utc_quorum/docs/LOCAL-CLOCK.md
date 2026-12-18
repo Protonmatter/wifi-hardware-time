@@ -1511,6 +1511,14 @@ offline comparison commands and exit codes. Read the [plan](EXPERIMENT-B14.1.md)
 and [findings](FINDINGS-B14.1.md) before requesting hardware. The design study
 cannot authorize an application release or change Windows time.
 
+## Experiment B14.2
+
+Read the [residual study procedure](RESIDUAL-B14.2.md) with its
+[frozen design](EXPERIMENT-B14.2.md) and [findings](FINDINGS-B14.2.md).
+The historical command writes an aggregate and exits 3 when the required
+station evidence is insufficient. No forecast from this study can release
+a timestamp or change the rate allowance.
+
 ## Exit codes and rollback
 
 0 means the requested diagnostic completed with usable data. 2 indicates
