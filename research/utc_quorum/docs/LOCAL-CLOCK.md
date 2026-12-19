@@ -1621,6 +1621,13 @@ the five recordings or run portable generated controls. Historical exit 3
 keeps the [results](FINDINGS-B14.13A.md) conditional. The [reference
 design](REFERENCE-B14.13A.md) does not authorize collection.
 
+## Experiment B14.14A
+
+The [forensic replay](FORENSICS-B14.14A.md#reproduction) uses either
+generated controls or the five verified station archives. Historical
+exit 3 preserves the conditional [findings](FINDINGS-B14.14A.md).
+The [producer requirements](PRODUCER-B14.14A.md) are design evidence only.
+
 ## Exit codes and rollback
 
 0 means the requested diagnostic completed with usable data. 2 indicates

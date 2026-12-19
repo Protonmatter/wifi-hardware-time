@@ -20,7 +20,10 @@ class QuorumTests(unittest.TestCase):
              "tests.test_evidence_stages", "tests.test_current_projection",
              "tests.test_joint_fit", "tests.test_joint_replay",
              "tests.test_correction_motion", "tests.test_lag_events",
-             "tests.test_phase_reference", "-q"],
+             "tests.test_phase_reference", "tests.test_counter_worlds",
+             "tests.test_placement_states", "tests.test_case_timeline",
+             "tests.test_short_protocol", "tests.test_forensic_study",
+             "tests.test_placement_range", "-q"],
             cwd=root, check=True, timeout=120,
         )
 

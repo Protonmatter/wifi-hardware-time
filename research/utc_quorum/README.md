@@ -173,6 +173,11 @@ and when a delayed device event can have a tighter interval. See the
 [mathematics and replay](docs/CORRECTIONS-B14.13A.md) and
 [independent reference design](docs/REFERENCE-B14.13A.md).
 
+[B14.14A](docs/FINDINGS-B14.14A.md) reconstructs four timing reversals,
+tests conditional placement by host state and specifies a generated
+[ordered read experiment](docs/PRODUCER-B14.14A.md). See the
+[proof and offline replay](docs/FORENSICS-B14.14A.md).
+
 Use Windows and Python 3.11 or later. No additional packages, administrator
 rights, time server access or radio hardware are required for offline
 Python checks. B8 through B11 live collection and the optional native ABI tests

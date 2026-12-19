@@ -863,3 +863,10 @@ The [motion study](FINDINGS-B14.13A.md) tests smooth correction bounds
 and finds four temporary-looking deviations. A hypothetical past device
 event is a separate target from current host time. See the [independent
 reference design](REFERENCE-B14.13A.md). No policy or acquisition change.
+
+## B14.14A • Four timing reversals and short-term placement
+
+The [case study](FINDINGS-B14.14A.md) constructs several histories for
+the same words and tests relative timing within selected host windows.
+No absolute phase or event identity follows. The [ordered read design](PRODUCER-B14.14A.md)
+remains synthetic. Both acquisition holds remain in place.
