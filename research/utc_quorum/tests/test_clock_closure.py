@@ -6,20 +6,20 @@ from dataclasses import replace
 from fractions import Fraction as F
 from itertools import combinations, product
 import random
+import subprocess
+import sys
 import unittest
 
-from clock_observer import clock_closure as cc, capture_records as cr, soc_clock as sc
-from verification import clock_closure_study as study
+from clock_observer import clock_closure as cc
+from verification import clock_closure_study as study, clock_archive as ca
 
 
 def tags(offsets):
     return [
-        sc.Tag(
+        cc.Tag(
             i + 1,
             10_000_000 * i,
             100 + 10_000_000 * i,
-            200 + 10_000_000 * i,
-            10_000_000 * i,
             10**15 + 1_000_000 * i + x,
             10**15 + 1_000_000 * i,
         )
@@ -28,6 +28,16 @@ def tags(offsets):
 
 
 class ClockModels(unittest.TestCase):
+    def test_generated_controls_without_platform_clock(self):
+        code = (
+            "import sys; sys.modules['utc_quorum.exchange']=None; "
+            "from verification import clock_closure_study as s; "
+            "assert s.report(None,None)['qualified'] is False"
+        )
+        subprocess.run(
+            [sys.executable, "-B", "-W", "error", "-c", code], check=True, timeout=20
+        )
+
     def test_every_phase_every_tick_and_origin(self):
         for p in range(96):
             rows = [(n, (5 * n + p) // 96) for n in range(192)]
@@ -164,7 +174,7 @@ class ClockModels(unittest.TestCase):
 
     def test_missing_and_opposing_middle(self):
         def event(n, x=0):
-            return cr.Group(n, n, n, n, n, 0, n * 100000 + x, n * 100000, 0)
+            return cc.Group(n, n * 100000 + x, n * 100000)
 
         a, v, b = event(1), event(2, 300), event(3)
         (result,) = cc.excursions([a, v, b], {1, 3})
@@ -175,7 +185,14 @@ class ClockModels(unittest.TestCase):
         self.assertFalse(study.intersection([result, second])["feasible"])
         for value in range(-400, 401):
             corrected = event(2, 300 - value)
-            ok = cr.relation(a, corrected) == cr.relation(corrected, b) == "compatible"
+
+            def possible(x, y):
+                dt, ds = y.tsf - x.tsf, y.soc - x.soc
+                lo = F(1000037, 10**6) * F(4999, 5000) * (ds - 1) - 26
+                hi = F(1000039, 10**6) * F(5001, 5000) * (ds + 1) + 26
+                return lo <= dt <= hi
+
+            ok = possible(a, corrected) and possible(corrected, b)
             self.assertEqual(ok, low <= value * 10**12 <= high)
         for schedule in ({2, 3}, {1, 2}, {1, 4}):
             with self.assertRaises(ValueError):
@@ -198,11 +215,21 @@ class ClockModels(unittest.TestCase):
                     kind="delay",
                     raw_timestamp=102,
                     vdev=0,
-                    tsf_delay_raw=(150 - s) & cr.MASK,
+                    tsf_delay_raw=(150 - s) & ca.MASK,
                 ),
             ]
-            _, groups = cr.parse(rows, [dict(r, received_qpc=110) for r in rows])
-            results.append(cc.causal_excess(50, groups[0].at, 10, groups[0].tsf))
+            self.assertEqual(
+                rows[2]["tsf_delay_raw"],
+                (rows[0]["tsf_raw"] - rows[1]["soc_timer_raw"]) % 2**32,
+            )
+            if sys.platform == "win32":
+                from clock_observer import capture_records as cr
+
+                _, groups = cr.parse(rows, [dict(r, received_qpc=110) for r in rows])
+                self.assertEqual(groups[0].soc, s)
+            results.append(
+                cc.causal_excess(50, rows[0]["raw_timestamp"], 10, rows[0]["tsf_raw"])
+            )
         self.assertEqual(len(set(results)), 1)
         self.assertGreater(results[0], 0)
 

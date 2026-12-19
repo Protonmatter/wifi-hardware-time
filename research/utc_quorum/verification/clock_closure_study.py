@@ -10,23 +10,10 @@ from pathlib import Path
 import subprocess
 from typing import Any
 
-from clock_observer import (
-    capture_identity as ci,
-    capture_records as cr,
-    clock_closure as cc,
-    soc_clock as sc,
-    station,
-)
-from clock_observer.application import require
+from clock_observer import clock_closure as cc
+from clock_observer.station_handoff import require
 from clock_observer.capture import encode, sha, write_once
 from clock_observer.consumer_report import ERRORS
-from verification import (
-    cadence_study as cadence,
-    capture_identity_study as identity,
-    phase_study as phase,
-    soc_study,
-)
-from verification.stability_study import STATION
 from verification import clock_archive
 
 PLAN = Path(__file__).resolve().parents[1] / "docs" / "EXPERIMENT-B14.8A.md"
@@ -94,6 +81,25 @@ def controls() -> dict:
 
 
 def session(folder: Path, api: Any, seen: set[str]) -> dict:
+    # The existing archive validators depend on Windows. Generated controls
+    # and saved-text unit tests must not initialize those clock bindings.
+    from clock_observer import (
+        capture_identity as ci,
+        capture_records as cr,
+        soc_clock as sc,
+        station,
+    )
+    from verification import (
+        cadence_study as cadence,
+        capture_identity_study as identity,
+        phase_study as phase,
+    )
+    from verification.stability_study import STATION
+
+    require(
+        (cc.TICK, cc.SLOW, cc.FAST, cc.PPM) == (ci.TICK, ci.SLOW, ci.FAST, ci.PPM),
+        "model mismatch",
+    )
     key, rows, _, _, _ = cadence._measure(folder, api, seen)
     pins = station._hashes(folder)
     require(sha(encode(pins)) == key, "session change")
@@ -115,12 +121,15 @@ def session(folder: Path, api: Any, seen: set[str]) -> dict:
     commands, groups = cr.parse(raw[1:-1], [v for v in live if v["kind"] in cr.FIELDS])
     ledger = identity.account(commands, groups, req, slots, rows)
     schedule = {x["report_raw_qpc"] for x in slots}
-    extra = cc.excursions(groups, schedule)
+    extra = cc.excursions([cc.Group(g.at, g.tsf, g.soc) for g in groups], schedule)
     require(
         len(extra) == ledger["unassigned"] and station._hashes(folder) == pins,
         "unassigned count or changed session",
     )
     segments = sc.segments(rows)
+    admitted = [
+        [cc.Tag(v.seq, v.lo, v.hi, v.tsf, v.soc) for v in seg] for seg in segments
+    ]
     # Separate, exploratory host-only inequality. The earlier scheduled
     # request supplies a lower bound only under the stated freshness premise.
     earlier = [v for v in groups if v.at in schedule]
@@ -152,14 +161,14 @@ def session(folder: Path, api: Any, seen: set[str]) -> dict:
         gap = F(*conflict["excess_tsf_ps"])
         conflict["extra_tsf_attoseconds"] = int(gap * 10**6)
     maps = []
-    for group in segments:
+    for group, points in zip(segments, admitted, strict=True):
         # A singleton supplies no increment constraints.
         if len(group) == 1:
             maps.append(
                 dict(observations=1, affine_compatible=None, fixed_compatible=None)
             )
             continue
-        fit = cc.mapping(group)
+        fit = cc.mapping(points)
         proof = ci.witness(group)
         fit["witness"] = proof
         maps.append(fit)
@@ -168,7 +177,7 @@ def session(folder: Path, api: Any, seen: set[str]) -> dict:
         mode=STATION[key],
         raw_sha256=pins["raw-timing.jsonl"],
         ledger=ledger,
-        unit_test=cc.units(segments),
+        unit_test=cc.units(admitted),
         segments=maps,
         comparisons=comparisons,
         exploratory=dict(
@@ -196,6 +205,9 @@ def intersection(rows: list[dict]) -> dict | None:
 
 
 def history(repo: Path, folders: list[Path]) -> dict:
+    from clock_observer import station
+    from verification.stability_study import STATION
+
     require(
         len(folders) == len({f.resolve(strict=True) for f in folders}) == len(STATION),
         "five sessions required",
@@ -223,11 +235,33 @@ def report(repo: Path | None, folders: list[Path] | None) -> dict:
         PLAN.with_name("CAUSAL-CONTROL-B14.8A.md"),
         Path(inspect.getfile(clock_archive)),
         Path(__file__),
-        *(
-            Path(inspect.getfile(m))
-            for m in (cc, ci, cr, sc, station, cadence, identity, phase, soc_study)
-        ),
+        Path(inspect.getfile(cc)),
+        Path(inspect.getfile(require)),
     ]
+    if repo is not None:
+        from clock_observer import capture_identity, capture_records, soc_clock, station
+        from verification import (
+            cadence_study,
+            capture_identity_study,
+            phase_study,
+            soc_study,
+            stability_study,
+        )
+
+        files.extend(
+            Path(inspect.getfile(m))
+            for m in (
+                capture_identity,
+                capture_records,
+                soc_clock,
+                station,
+                cadence_study,
+                capture_identity_study,
+                phase_study,
+                soc_study,
+                stability_study,
+            )
+        )
     pins = {p.name: sha(p.read_bytes()) for p in files}
     example = controls()
     data = history(repo, folders) if repo is not None and folders is not None else None

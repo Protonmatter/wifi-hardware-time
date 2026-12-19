@@ -8,6 +8,7 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 from dataclasses import dataclass
 import hashlib
+import inspect
 import json
 import logging
 import os
@@ -17,7 +18,8 @@ import subprocess
 import tempfile
 import uuid
 
-from clock_observer.application import number, require
+from clock_observer.clock_closure import number
+from clock_observer.station_handoff import require
 from clock_observer.capture import encode, sha, write_once
 from clock_observer.consumer_report import ERRORS
 from verification.native_handoff import compiler
@@ -481,7 +483,13 @@ def analyze(trace: Trace, exe: Path) -> dict:
 
 
 def audit(driver: Path, copy: Path, roots: list[Path]) -> dict:
-    sources = [PLAN, SOURCE, Path(__file__)]
+    sources = [
+        PLAN,
+        SOURCE,
+        Path(__file__),
+        Path(inspect.getfile(number)),
+        Path(inspect.getfile(require)),
+    ]
     pins = {p.name: sha(p.read_bytes()) for p in sources}
     meta = catalog(driver, copy)
     inputs = inventory(roots)

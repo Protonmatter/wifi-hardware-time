@@ -7,11 +7,57 @@ from collections import Counter
 from dataclasses import dataclass
 from typing import Sequence
 
-from . import capture_identity as ci, capture_records as cr, soc_clock as sc
-from .application import number, require
+from .station_handoff import require
 
 Span = tuple[int, int]
 PS = 10**6  # picoseconds in one microsecond
+PPM = 10**6  # rate denominator
+TICK = 100_000  # 10 MHz host QPC
+SLOW, FAST = 1_000_037, 1_000_039  # ps per SoC unit under B14.6A
+
+
+def number(x: object) -> bool:
+    return type(x) is int and 0 <= x < 2**64
+
+
+@dataclass(frozen=True)
+class Tag:
+    """Minimum input after historical admission, or a generated test value."""
+
+    seq: int
+    lo: int
+    hi: int
+    tsf: int
+    soc: int
+
+
+@dataclass(frozen=True)
+class Group:
+    """Unassigned reports have no submission edge."""
+
+    at: int
+    tsf: int
+    soc: int
+
+
+def continuous(rows: Sequence[Tag]) -> None:
+    require(0 < len(rows) <= 8000, "invalid segment")
+    for i, x in enumerate(rows):
+        require(
+            all(number(v) for v in (x.seq, x.lo, x.hi, x.tsf, x.soc))
+            and x.seq > 0
+            and x.lo <= x.hi,
+            "invalid tag",
+        )
+        if i:
+            a = rows[i - 1]
+            require(
+                x.seq == a.seq + 1
+                and a.hi + 1 < x.lo <= a.lo + 30_000_000
+                and a.tsf < x.tsf
+                and a.soc + 1 < x.soc,
+                "cross-segment increment",
+            )
 
 
 def inverse(s: int, phase: int = 0) -> Span:
@@ -33,11 +79,10 @@ def phases(pairs: Sequence[tuple[int, int]]) -> Span | None:
     return None if lo > hi else (lo, hi)
 
 
-def mapping(rows: Sequence[sc.Tag]) -> dict:
+def mapping(rows: Sequence[Tag]) -> dict:
     """Common intercept exists iff every pair of intercept intervals intersects."""
-    require(
-        len(rows) <= 8000 and len(sc.segments(rows)) == 1, "single continuous group"
-    )
+    continuous(rows)
+    require(len(rows) >= 2, "two points required")
     offsets = [r.tsf - r.soc for r in rows]
     spread = max(offsets) - min(offsets)
     # A common *positive* slope is shared by the entire segment. Compare by
@@ -61,25 +106,21 @@ def mapping(rows: Sequence[sc.Tag]) -> dict:
     )
 
 
-def units(groups: Sequence[Sequence[sc.Tag]]) -> dict:
+def units(groups: Sequence[Sequence[Tag]]) -> dict:
     """Visible field increments vs host brackets, separately from hidden ticks."""
     count = raw = micro = 0
     residues = [0] * 5
     widths: Counter[int] = Counter()
     require(0 < len(groups) <= 8000, "empty groups")
     for group in groups:
-        require(0 < len(group) <= 8000, "invalid segment")
-        if len(group) == 1:
-            sc._check(group[0])
-        else:
-            require(len(sc.segments(group)) == 1, "cross-segment increment")
+        continuous(group)
         for r in group:
             residues[r.soc % 5] += 1
             lo, hi = inverse(r.soc)
             widths[hi - lo + 1] += 1
         for x, y in zip(group, group[1:]):
-            low = (y.lo - x.hi - 1) * ci.TICK
-            high = (y.hi + 1 - x.lo) * ci.TICK
+            low = (y.lo - x.hi - 1) * TICK
+            high = (y.hi + 1 - x.lo) * TICK
             ds = y.soc - x.soc
             count += 1
             # 1 us = 10^6 ps. A factor of (10^6 +/- 200) ps includes the ppm allowance.
@@ -95,14 +136,18 @@ def units(groups: Sequence[Sequence[sc.Tag]]) -> dict:
     )
 
 
-def excess(a: cr.Group, b: cr.Group) -> Span:
+def excess(a: Group, b: Group) -> Span:
     """Observed minus allowable increment, in 10^-12 us, using B14.6A."""
     dt, ds = b.tsf - a.tsf, b.soc - a.soc
     require(a.at < b.at and ds > 1 and dt > 0, "nonincreasing group")
     return (
-        (dt - 26) * 10**12 - (ds + 1) * ci.FAST * (ci.PPM + 200),
-        (dt + 26) * 10**12 - (ds - 1) * ci.SLOW * (ci.PPM - 200),
+        (dt - 26) * 10**12 - (ds + 1) * FAST * (PPM + 200),
+        (dt + 26) * 10**12 - (ds - 1) * SLOW * (PPM - 200),
     )
+
+
+def direction(span: Span) -> str:
+    return "high" if span[0] > 0 else "low" if span[1] < 0 else "compatible"
 
 
 def causal_excess(start: int, logged: int, first: int, last: int) -> int:
@@ -113,18 +158,18 @@ def causal_excess(start: int, logged: int, first: int, last: int) -> int:
         and first < last,
         "causal order",
     )
-    return (last - first - 26) * 10**12 - (logged + 1 - start) * ci.TICK * (
-        ci.PPM + 200
-    )
+    return (last - first - 26) * 10**12 - (logged + 1 - start) * TICK * (PPM + 200)
 
 
-def excursions(groups: Sequence[cr.Group], scheduled: set[int]) -> list[dict]:
+def excursions(groups: Sequence[Group], scheduled: set[int]) -> list[dict]:
     """Subtract x from the middle TSF. The outgoing edge then gains x."""
     assigned = [v for v in groups if v.at in scheduled]
     times = [v.at for v in assigned]
     all_times = [v.at for v in groups]
     require(
-        len(times) == len(scheduled) and all_times == sorted(set(all_times)),
+        len(times) == len(scheduled)
+        and all_times == sorted(set(all_times))
+        and all(number(n) for g in groups for n in (g.at, g.soc, g.tsf)),
         "schedule or order",
     )
     results = []
@@ -143,9 +188,9 @@ def excursions(groups: Sequence[cr.Group], scheduled: set[int]) -> list[dict]:
                 excess_attoseconds=[low, high],
                 zero_compatible=low <= 0 <= high,
                 feasible=low <= high,
-                neighbors_compatible=cr.relation(a, b) == "compatible",
-                entering=cr.relation(a, v),
-                leaving=cr.relation(v, b),
+                neighbors_compatible=direction(excess(a, b)) == "compatible",
+                entering=direction(left),
+                leaving=direction(right),
             )
         )
     return results
