@@ -17,7 +17,8 @@ class QuorumTests(unittest.TestCase):
              "tests.test_clock_closure", "tests.test_clock_archive",
              "tests.test_source_discrimination", "tests.test_scan_archive",
              "tests.test_scan_envelopes", "tests.test_arrival_screen",
-             "tests.test_evidence_stages", "tests.test_current_projection", "-q"],
+             "tests.test_evidence_stages", "tests.test_current_projection",
+             "tests.test_joint_fit", "tests.test_joint_replay", "-q"],
             cwd=root, check=True, timeout=120,
         )
 

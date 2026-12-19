@@ -849,3 +849,10 @@ The [availability study](FINDINGS-B14.11A.md) separates the first possible
 warning from complete receipt and current-time uncertainty. The [minimum
 producer contract](PRODUCER-B14.11A.md) keeps early refusal separate from
 timestamp admission. No evidence or acquisition policy changed.
+
+## B14.12A • Joint station time and SoC transfer
+
+Under assumed simultaneous readings the [joint study](FINDINGS-B14.12A.md)
+supports a strict 500 µs midpoint radius through 99.84% idle and 99.73% loaded.
+The [independent challenge](DIRECTION-B14.12A.md) identifies the physical
+placement and progression evidence still needed. No hardware or UTC qualification.

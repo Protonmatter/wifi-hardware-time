@@ -163,6 +163,11 @@ decomposes the delivery path and projects delayed observations to current
 station time. See the [plan](docs/EXPERIMENT-B14.11A.md), [replay](docs/AVAILABILITY-B14.11A.md)
 and [producer evidence requirements](docs/PRODUCER-B14.11A.md).
 
+[B14.12A](docs/FINDINGS-B14.12A.md) tests how much a second counter can
+constrain station time through [joint replay](docs/JOINT-B14.12A.md).
+The [design decision](docs/DIRECTION-B14.12A.md) separates independent
+placement from the evidence needed to project through the next gap.
+
 Use Windows and Python 3.11 or later. No additional packages, administrator
 rights, time server access or radio hardware are required for offline
 Python checks. B8 through B11 live collection and the optional native ABI tests

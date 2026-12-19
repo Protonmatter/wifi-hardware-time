@@ -1607,6 +1607,13 @@ partial checks, timing joins and current-time bounds. Historical results
 remain unqualified, exit 3. Read the [findings](FINDINGS-B14.11A.md)
 and [producer contract](PRODUCER-B14.11A.md) before any future design.
 
+## Experiment B14.12A
+
+See the [joint replay](JOINT-B14.12A.md#reproduction) for generated controls
+and private Windows replay of the five verified sessions. Historical exit 3
+keeps the [findings](FINDINGS-B14.12A.md) conditional. The [research
+decision](DIRECTION-B14.12A.md) leaves all acquisition and publication gates intact.
+
 ## Exit codes and rollback
 
 0 means the requested diagnostic completed with usable data. 2 indicates
