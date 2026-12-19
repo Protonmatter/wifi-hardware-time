@@ -894,3 +894,11 @@ for 99.5% of the loaded hour under a conditional ±500 µs target.
 guarantee even without a step. The [injected peer](FINDINGS-B14.17B.md)
 checks a different question, whether two endpoint records agree on a packet.
 No newly measured UDP, radio or independent clock evidence is claimed.
+
+## B14.18 • Native clock costs and corroborated local echoes
+
+The [compiled station fit](FINDINGS-B14.18A.md) retained guarded ±500 µs
+coverage for 99.7929% of the idle hour and 99.5673% of the loaded hour in
+conditional replay. [Independent event analysis](FINDINGS-B14.18B.md)
+quantifies the remaining placement ambiguity. All 32 local requests echoed.
+The timestamp data returned zero, including both prefilled directions.

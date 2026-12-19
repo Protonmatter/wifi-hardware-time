@@ -1635,6 +1635,13 @@ The [file-only procedure](ORDERED-B14.15A.md#reproduction) separates a
 generated reference controls. The [findings](FINDINGS-B14.15A.md)
 leave both acquisition holds and the original publication policy intact.
 
+## Experiments B14.18A and B14.18B
+
+See the [protocol](EXPERIMENT-B14.18.md), [offline build and replay](REPLAY-B14.18.md),
+[station measurements](FINDINGS-B14.18A.md) and [socket findings](FINDINGS-B14.18B.md).
+Four authorized loopback sessions completed. Unit tests and replay need no
+new traffic. Historical costs are bound to the original compiled image.
+
 ## Experiments B14.17A and B14.17B
 
 Use the [protocol](EXPERIMENT-B14.17.md), [history and simulation procedure](ANCHORS-B14.17A.md#reproduction)

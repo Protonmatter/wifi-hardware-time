@@ -9,6 +9,12 @@ clock movement. They cannot establish the accuracy of UTC or of an access point.
 
 ## Start offline
 
+[B14.18A](docs/FINDINGS-B14.18A.md) measures the native station fit and
+compares a separate delayed consumer. [B14.18B](docs/FINDINGS-B14.18B.md)
+tests independent timing evidence and four local UDP controls. The
+[reproduction guide](docs/REPLAY-B14.18.md) separates saved and generated
+checks from live client activation.
+
 [B14.17A](docs/FINDINGS-B14.17A.md) compares recent station observations
 with individual expiry and proves a conditional limit on a causal clock.
 [B14.17B](docs/FINDINGS-B14.17B.md) tests packet association and timestamp
