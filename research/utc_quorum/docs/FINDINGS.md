@@ -842,3 +842,10 @@ The [rate and phase results](FINDINGS-B14.10A.md) exclude a single constant
 alternate rate under the declared model. A native warning recognized the
 original extras on replay, after the tested short deadlines. The [additional
 evidence](DISCRIMINATION-B14.10A.md) needed for admission remains unavailable.
+
+## B14.11A • Evidence arrival and current station time
+
+The [availability study](FINDINGS-B14.11A.md) separates the first possible
+warning from complete receipt and current-time uncertainty. The [minimum
+producer contract](PRODUCER-B14.11A.md) keeps early refusal separate from
+timestamp admission. No evidence or acquisition policy changed.

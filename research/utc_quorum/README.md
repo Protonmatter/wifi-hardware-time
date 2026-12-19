@@ -158,6 +158,11 @@ phases and checks a native receipt-order warning against Python. See the
 [plan](docs/EXPERIMENT-B14.10A.md), [replay](docs/TRANSITIONS-B14.10A.md)
 and [source and mapping requirements](docs/DISCRIMINATION-B14.10A.md).
 
+[B14.11A](docs/FINDINGS-B14.11A.md) tests when a partial warning is possible,
+decomposes the delivery path and projects delayed observations to current
+station time. See the [plan](docs/EXPERIMENT-B14.11A.md), [replay](docs/AVAILABILITY-B14.11A.md)
+and [producer evidence requirements](docs/PRODUCER-B14.11A.md).
+
 Use Windows and Python 3.11 or later. No additional packages, administrator
 rights, time server access or radio hardware are required for offline
 Python checks. B8 through B11 live collection and the optional native ABI tests

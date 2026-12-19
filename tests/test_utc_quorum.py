@@ -16,7 +16,8 @@ class QuorumTests(unittest.TestCase):
              "tests.test_notification", "tests.test_notification_native",
              "tests.test_clock_closure", "tests.test_clock_archive",
              "tests.test_source_discrimination", "tests.test_scan_archive",
-             "tests.test_scan_envelopes", "tests.test_arrival_screen", "-q"],
+             "tests.test_scan_envelopes", "tests.test_arrival_screen",
+             "tests.test_evidence_stages", "tests.test_current_projection", "-q"],
             cwd=root, check=True, timeout=120,
         )
 

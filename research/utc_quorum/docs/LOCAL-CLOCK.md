@@ -1600,6 +1600,13 @@ Python and C++ receipt-order decisions and a separate generated active-loop
 benchmark. The [findings](FINDINGS-B14.10A.md) preserve both holds. Only
 existing local data enter the two archive modes, which return 3.
 
+## Experiment B14.11A
+
+Follow the [availability replay](AVAILABILITY-B14.11A.md) to reproduce
+partial checks, timing joins and current-time bounds. Historical results
+remain unqualified, exit 3. Read the [findings](FINDINGS-B14.11A.md)
+and [producer contract](PRODUCER-B14.11A.md) before any future design.
+
 ## Exit codes and rollback
 
 0 means the requested diagnostic completed with usable data. 2 indicates
