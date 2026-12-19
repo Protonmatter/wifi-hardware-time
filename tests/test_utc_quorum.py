@@ -28,7 +28,9 @@ class QuorumTests(unittest.TestCase):
              "tests.test_producer_audit", "tests.test_progression",
              "tests.test_rate_vertices", "tests.test_packet_reference",
              "tests.test_station_holdover", "tests.test_progression_study",
-             "tests.test_udp_evidence", "tests.test_udp_offline", "-q"],
+             "tests.test_udp_evidence", "tests.test_udp_offline",
+             "tests.test_recent_anchors", "tests.test_slew_limits", "tests.test_anchor_study",
+             "tests.test_echo_evidence", "tests.test_echo17_peer", "tests.test_echo17_native", "-q"],
             cwd=root, check=True, timeout=120,
         )
 

@@ -1635,6 +1635,13 @@ The [file-only procedure](ORDERED-B14.15A.md#reproduction) separates a
 generated reference controls. The [findings](FINDINGS-B14.15A.md)
 leave both acquisition holds and the original publication policy intact.
 
+## Experiments B14.17A and B14.17B
+
+Use the [protocol](EXPERIMENT-B14.17.md), [history and simulation procedure](ANCHORS-B14.17A.md#reproduction)
+and [independent peer runbook](FINDINGS-B14.17B.md#runbook). Both sets of
+controls run offline. Neither real peer activation nor a radio capture forms
+part of the tests. Keep the original acquisition and publication gates.
+
 ## Experiments B14.16A and B14.16B
 
 See the [common plan](EXPERIMENT-B14.16.md) and the

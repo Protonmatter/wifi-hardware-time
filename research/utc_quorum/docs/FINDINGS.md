@@ -885,3 +885,12 @@ in-gap ambiguity and holdover under several evidence assumptions.
 [Winsock](FINDINGS-B14.16B.md) records one tagged submission, a successful
 TX lookup with a zero value and a timeout before any echo was observed.
 The socket result supplies no qualified clock reading.
+
+## B14.17 • Unexpired anchors and the missing clock reference
+
+[Station replay](FINDINGS-B14.17A.md) finds a 707.6 µs validation margin
+for 99.5% of the loaded hour under a conditional ±500 µs target.
+[Different terminal rates](TERMINAL-B14.17A.md) defeat a strict ±100 µs
+guarantee even without a step. The [injected peer](FINDINGS-B14.17B.md)
+checks a different question, whether two endpoint records agree on a packet.
+No newly measured UDP, radio or independent clock evidence is claimed.

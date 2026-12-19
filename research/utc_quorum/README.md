@@ -9,6 +9,12 @@ clock movement. They cannot establish the accuracy of UTC or of an access point.
 
 ## Start offline
 
+[B14.17A](docs/FINDINGS-B14.17A.md) compares recent station observations
+with individual expiry and proves a conditional limit on a causal clock.
+[B14.17B](docs/FINDINGS-B14.17B.md) tests packet association and timestamp
+buffers using an injected native client and a separately logged peer.
+See the [plan](docs/EXPERIMENT-B14.17.md) and [replay](docs/ANCHORS-B14.17A.md#reproduction).
+
 The [B1 implementation plan](docs/EXPERIMENT-B1.md) fixes the workloads,
 cadences, joint evidence checks and follow-up rule. See the
 [B1 runbook](docs/LOCAL-CLOCK.md#experiment-b1) for the read-only preflight,
