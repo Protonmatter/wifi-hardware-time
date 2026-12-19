@@ -12,7 +12,8 @@ class QuorumTests(unittest.TestCase):
         root = Path(__file__).resolve().parents[1] / "research" / "utc_quorum"
         subprocess.run(
             [sys.executable, "-B", "-W", "error", "-m", "unittest",
-             "tests.test_station_handoff", "tests.test_handoff_native", "-q"],
+             "tests.test_station_handoff", "tests.test_handoff_native",
+             "tests.test_notification", "tests.test_notification_native", "-q"],
             cwd=root, check=True, timeout=120,
         )
 

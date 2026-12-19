@@ -814,3 +814,9 @@ The [results](FINDINGS-B14.7.md) distinguish active dispatch, wake-up after
 inactivity and physical evidence. All historical groups remained ineligible.
 See the [plan](EXPERIMENT-B14.7.md), [runbook](HANDOFF-B14.7.md) and
 [quiet-period protocol](QUIET-B14.7.md).
+
+## B14.8B • Notification and wake-up
+
+The [findings](FINDINGS-B14.8B.md) compare producer lateness, consumer
+observation and complete return under a [balanced schedule](EXPERIMENT-B14.8B.md).
+See the [runbook](NOTIFICATION-B14.8B.md) for measurement and replay.

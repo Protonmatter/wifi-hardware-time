@@ -1571,6 +1571,13 @@ historical refusal and software-only measurements. Use the [primary design](EXPE
 [quiet-period protocol](QUIET-B14.7.md) and [results](FINDINGS-B14.7.md)
 to interpret the output. Historical exit 3 preserves the hold.
 
+## Experiment B14.8B
+
+See the [notification procedure](NOTIFICATION-B14.8B.md) for generated
+controls, a Windows timing run, file replay and historical refusal. The
+[design](EXPERIMENT-B14.8B.md) and [results](FINDINGS-B14.8B.md)
+separate signal timing from placement and clock qualification.
+
 ## Exit codes and rollback
 
 0 means the requested diagnostic completed with usable data. 2 indicates
