@@ -23,7 +23,9 @@ class QuorumTests(unittest.TestCase):
              "tests.test_phase_reference", "tests.test_counter_worlds",
              "tests.test_placement_states", "tests.test_case_timeline",
              "tests.test_short_protocol", "tests.test_forensic_study",
-             "tests.test_placement_range", "-q"],
+             "tests.test_placement_range", "tests.test_ordered_edges",
+             "tests.test_ordered_transfer", "tests.test_ordered_study",
+             "tests.test_producer_audit", "-q"],
             cwd=root, check=True, timeout=120,
         )
 

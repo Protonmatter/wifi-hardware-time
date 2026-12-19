@@ -1628,6 +1628,13 @@ generated controls or the five verified station archives. Historical
 exit 3 preserves the conditional [findings](FINDINGS-B14.14A.md).
 The [producer requirements](PRODUCER-B14.14A.md) are design evidence only.
 
+## Experiment B14.15A
+
+The [file-only procedure](ORDERED-B14.15A.md#reproduction) separates a
+[saved-event search](PRODUCER-B14.15A.md) from the station replay and
+generated reference controls. The [findings](FINDINGS-B14.15A.md)
+leave both acquisition holds and the original publication policy intact.
+
 ## Exit codes and rollback
 
 0 means the requested diagnostic completed with usable data. 2 indicates

@@ -870,3 +870,10 @@ The [case study](FINDINGS-B14.14A.md) constructs several histories for
 the same words and tests relative timing within selected host windows.
 No absolute phase or event identity follows. The [ordered read design](PRODUCER-B14.14A.md)
 remains synthetic. Both acquisition holds remain in place.
+
+## B14.15A • Ordered counter endpoints and calibration lifetime
+
+The [ordered-read study](FINDINGS-B14.15A.md) tests relative sample
+placement, an independent reference and the time left after validation.
+The [producer audit](PRODUCER-B14.15A.md) found no qualified triple.
+[Both historical modes](ORDERED-B14.15A.md#reproduction) retain exit 3.
