@@ -1585,6 +1585,14 @@ controls, a Windows timing run, file replay and historical refusal. The
 [design](EXPERIMENT-B14.8B.md) and [results](FINDINGS-B14.8B.md)
 separate signal timing from placement and clock qualification.
 
+## Experiment B14.9A
+
+Use the [offline source study](SOURCES-B14.9A.md) for generated controls,
+the five station sessions and a separate saved-ETL comparison. Historical
+exit 3 preserves both holds. Read the [findings](FINDINGS-B14.9A.md) and
+[minimum evidence requirements](OBSERVABLES-B14.9A.md) before designing any
+further experiment.
+
 ## Exit codes and rollback
 
 0 means the requested diagnostic completed with usable data. 2 indicates

@@ -148,6 +148,11 @@ The [B14.8B notification experiment](docs/EXPERIMENT-B14.8B.md) compares
 streamed delivery, two blocked workers and an already-signaled local event.
 See the [findings](docs/FINDINGS-B14.8B.md) and [runbook](docs/NOTIFICATION-B14.8B.md).
 
+[B14.9A](docs/FINDINGS-B14.9A.md) tests the timing of unassigned reports
+against independent scan markers and reconstructs two possible clock
+histories. See the [plan](docs/EXPERIMENT-B14.9A.md), [offline replay](docs/SOURCES-B14.9A.md)
+and [evidence requirements](docs/OBSERVABLES-B14.9A.md).
+
 Use Windows and Python 3.11 or later. No additional packages, administrator
 rights, time server access or radio hardware are required for offline
 Python checks. B8 through B11 live collection and the optional native ABI tests

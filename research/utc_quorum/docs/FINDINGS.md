@@ -828,3 +828,10 @@ would establish source identity, effective skew and a shared capture edge.
 The [findings](FINDINGS-B14.8B.md) compare producer lateness, consumer
 observation and complete return under a [balanced schedule](EXPERIMENT-B14.8B.md).
 See the [runbook](NOTIFICATION-B14.8B.md) for measurement and replay.
+
+## B14.9A • Station reports and scan activity
+
+The [archived scan and source study](FINDINGS-B14.9A.md) links the
+two-report pattern to scan activity. Source switching and temporary offset
+updates can reproduce the same observations. The [evidence design](OBSERVABLES-B14.9A.md)
+keeps hardware identity and acquisition approval separate.
