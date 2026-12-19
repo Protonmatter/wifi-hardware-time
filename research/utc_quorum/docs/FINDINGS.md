@@ -902,3 +902,11 @@ coverage for 99.7929% of the idle hour and 99.5673% of the loaded hour in
 conditional replay. [Independent event analysis](FINDINGS-B14.18B.md)
 quantifies the remaining placement ambiguity. All 32 local requests echoed.
 The timestamp data returned zero, including both prefilled directions.
+
+## B14.19 • Reading during replacement and testing Windows timestamp delivery
+
+The [native consumer](FINDINGS-B14.19A.md) retained 99.5664% guarded
+±500 µs coverage on the loaded replay with early generation invalidation
+and a competing reader. The [socket contrast](FINDINGS-B14.19B.md)
+returned an RX field exactly when requested on loopback. Its data was zero.
+The separate physical model requires additional calibrated evidence.

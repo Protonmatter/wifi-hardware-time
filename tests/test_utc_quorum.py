@@ -33,7 +33,10 @@ class QuorumTests(unittest.TestCase):
              "tests.test_echo_evidence", "tests.test_echo17_peer", "tests.test_echo17_native",
              "tests.test_native18", "tests.test_validation18", "tests.test_lag18",
              "tests.test_event_evidence18", "tests.test_loopback18", "tests.test_receive18",
-             "tests.test_receive_study18", "-q"],
+             "tests.test_receive_study18",
+             "tests.test_board19", "tests.test_handoff_native19", "tests.test_readers19",
+             "tests.test_ingress19", "tests.test_capability19", "tests.test_option19",
+             "tests.test_option19_native", "tests.test_physical19", "tests.test_design19", "-q"],
             cwd=root, check=True, timeout=120,
         )
 

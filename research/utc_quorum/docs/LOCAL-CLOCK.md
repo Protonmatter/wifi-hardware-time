@@ -1635,6 +1635,13 @@ The [file-only procedure](ORDERED-B14.15A.md#reproduction) separates a
 generated reference controls. The [findings](FINDINGS-B14.15A.md)
 leave both acquisition holds and the original publication policy intact.
 
+## Experiments B14.19A and B14.19B
+
+See the [plan](EXPERIMENT-B14.19.md), [reproduction commands](REPLAY-B14.19.md),
+[reader and revocation trials](FINDINGS-B14.19A.md) and
+[Windows and physical evidence](FINDINGS-B14.19B.md). Real local sessions
+and read-only inventory are finished. Neither is needed for generated tests.
+
 ## Experiments B14.18A and B14.18B
 
 See the [protocol](EXPERIMENT-B14.18.md), [offline build and replay](REPLAY-B14.18.md),

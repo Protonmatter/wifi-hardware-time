@@ -25,6 +25,11 @@ research/utc_quorum/verification/echo17_client.cpp text eol=lf
 research/utc_quorum/verification/echo17_fixture.cpp text eol=lf
 research/utc_quorum/verification/anchor18.cpp text eol=lf
 research/utc_quorum/verification/receive18.hpp text eol=lf
+research/utc_quorum/verification/handoff19.cpp text eol=lf
+research/utc_quorum/verification/option19.hpp text eol=lf
+research/utc_quorum/verification/identity19.ps1 text eol=lf
+# B14.19B verifies the exact Windows source bytes passed to MSVC.
+research/windows_timestamps/ndis_query_probe.c text eol=crlf
 *.svg text eol=lf
 # Preserve the standalone atlas digest in Windows checkouts.
 docs/overview/archify-studio/index.html text eol=lf
