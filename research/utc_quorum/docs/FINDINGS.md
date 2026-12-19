@@ -877,3 +877,11 @@ The [ordered-read study](FINDINGS-B14.15A.md) tests relative sample
 placement, an independent reference and the time left after validation.
 The [producer audit](PRODUCER-B14.15A.md) found no qualified triple.
 [Both historical modes](ORDERED-B14.15A.md#reproduction) retain exit 3.
+
+## B14.16 • Progression and packet timing
+
+[Station progression](FINDINGS-B14.16A.md) tests joint feasibility,
+in-gap ambiguity and holdover under several evidence assumptions.
+[Winsock](FINDINGS-B14.16B.md) records one tagged submission, a successful
+TX lookup with a zero value and a timeout before any echo was observed.
+The socket result supplies no qualified clock reading.

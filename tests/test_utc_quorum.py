@@ -25,7 +25,10 @@ class QuorumTests(unittest.TestCase):
              "tests.test_short_protocol", "tests.test_forensic_study",
              "tests.test_placement_range", "tests.test_ordered_edges",
              "tests.test_ordered_transfer", "tests.test_ordered_study",
-             "tests.test_producer_audit", "-q"],
+             "tests.test_producer_audit", "tests.test_progression",
+             "tests.test_rate_vertices", "tests.test_packet_reference",
+             "tests.test_station_holdover", "tests.test_progression_study",
+             "tests.test_udp_evidence", "tests.test_udp_offline", "-q"],
             cwd=root, check=True, timeout=120,
         )
 

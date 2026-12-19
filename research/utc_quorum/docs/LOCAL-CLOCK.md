@@ -1635,6 +1635,15 @@ The [file-only procedure](ORDERED-B14.15A.md#reproduction) separates a
 generated reference controls. The [findings](FINDINGS-B14.15A.md)
 leave both acquisition holds and the original publication policy intact.
 
+## Experiments B14.16A and B14.16B
+
+See the [common plan](EXPERIMENT-B14.16.md) and the
+[station replay](PROGRESSION-B14.16A.md#reproduction).
+The [Winsock controls](WINSOCK-NATIVE-B14.16B.md) use injected calls.
+The [saved control](FINDINGS-B14.16B.md#reproduce-without-packets)
+requires private evidence and never starts another exchange.
+Do not use the B4 executable for reproduction.
+
 ## Exit codes and rollback
 
 0 means the requested diagnostic completed with usable data. 2 indicates

@@ -183,6 +183,12 @@ can tighten placement bounds. See the [producer audit](docs/PRODUCER-B14.15A.md)
 and [transfer equations and replay](docs/ORDERED-B14.15A.md). No ordered
 triple or independent event tie has been established on the target.
 
+[B14.16A](docs/FINDINGS-B14.16A.md) evaluates station progression,
+unobserved motion and [conditional clock budgets](docs/PROGRESSION-B14.16A.md).
+[B14.16B](docs/FINDINGS-B14.16B.md) separates the Windows UDP socket
+path from packet timestamp provenance. The [offline controls](docs/WINSOCK-NATIVE-B14.16B.md)
+require no network. The separate one-shot experiment has concluded.
+
 Use Windows and Python 3.11 or later. No additional packages, administrator
 rights, time server access or radio hardware are required for offline
 Python checks. B8 through B11 live collection and the optional native ABI tests

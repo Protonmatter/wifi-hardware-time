@@ -16,6 +16,10 @@ research/utc_quorum/verification/scan_context.cpp text eol=lf
 research/utc_quorum/verification/arrival_screen.cpp text eol=lf
 research/utc_quorum/verification/evidence_stages.cpp text eol=lf
 research/utc_quorum/verification/producer_scan.cpp text eol=lf
+research/utc_quorum/verification/udp_timestamp.hpp text eol=lf
+research/utc_quorum/verification/udp_fixture.cpp text eol=lf
+research/utc_quorum/verification/udp_winsock.cpp text eol=lf
+research/utc_quorum/verification/udp_control.cpp text eol=lf
 *.svg text eol=lf
 # Preserve the standalone atlas digest in Windows checkouts.
 docs/overview/archify-studio/index.html text eol=lf
