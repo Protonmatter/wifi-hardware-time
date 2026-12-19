@@ -856,3 +856,10 @@ Under assumed simultaneous readings the [joint study](FINDINGS-B14.12A.md)
 supports a strict 500 µs midpoint radius through 99.84% idle and 99.73% loaded.
 The [independent challenge](DIRECTION-B14.12A.md) identifies the physical
 placement and progression evidence still needed. No hardware or UTC qualification.
+
+## B14.13A • Station corrections and delayed radio events
+
+The [motion study](FINDINGS-B14.13A.md) tests smooth correction bounds
+and finds four temporary-looking deviations. A hypothetical past device
+event is a separate target from current host time. See the [independent
+reference design](REFERENCE-B14.13A.md). No policy or acquisition change.

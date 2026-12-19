@@ -1614,6 +1614,13 @@ and private Windows replay of the five verified sessions. Historical exit 3
 keeps the [findings](FINDINGS-B14.12A.md) conditional. The [research
 decision](DIRECTION-B14.12A.md) leaves all acquisition and publication gates intact.
 
+## Experiment B14.13A
+
+Follow the [motion replay](CORRECTIONS-B14.13A.md#reproduction) to recheck
+the five recordings or run portable generated controls. Historical exit 3
+keeps the [results](FINDINGS-B14.13A.md) conditional. The [reference
+design](REFERENCE-B14.13A.md) does not authorize collection.
+
 ## Exit codes and rollback
 
 0 means the requested diagnostic completed with usable data. 2 indicates
