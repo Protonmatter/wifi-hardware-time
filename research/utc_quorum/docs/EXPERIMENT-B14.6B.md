@@ -1,0 +1,54 @@
+# B14.6B • Where does station timestamp delivery time go?
+
+18 December 2026 · Starting revision `65b9f42` · [B14.5](FINDINGS-B14.5.md) · [Procedure](DELIVERY-B14.6B.md) · [Results](FINDINGS-B14.6B.md)
+
+## Decision, scope and risk
+
+Freeze this design before implementation, quantile calculation or tail inspection. The archives, coarse B14.4B stage costs, B14.5 distributions and rejection counts have already been seen. This is a diagnostic replay. Determine which observed stage consumes the deadline, whether an earlier data delivery boundary alone could remove the long tail, and what can be separated from admission. B14.6A owns hardware capture identity. No assumption of physically simultaneous TSF, SoC and QPC readings.
+
+Do not run or change acquisition, ETW, the installed driver, sampling rate, recovery, system clock, services, network votes, calibration or live application publication. No new dependencies, new measurements, unquarantine, work on the parent checkout or raw trace publication. The risk is analytical. An arrival can precede parsing, durability and validation. A numerical speedup cannot confer eligibility. An observed time segment can contain several causes. Neither subtraction of marginal percentiles nor correlations with flush counts can identify a cause.
+
+## Source review and binding
+
+1. Reuse the trusted historical code export and B14.5 pinned source, size, five-session roster, sidecar digest, request ordering, group and rejection checks. Require the original 10 MHz QPC domain and include all 7,906 requests in demand. Keep the four rejected observations invalid. Respect the older inline and newer background identity schedule variants. No before-submission identity or beacon work is part of submission-to-return cost. Count recorded skips separately. Verify inputs again after processing.
+2. Inspect `research/acquisition/persistent_sampler.py` for permit, native completion, durable request and ready-session polling, validation and controller receipt. Inspect `run_bound_campaign.py` for the request log, wait, gate and processing stamps, `report_wait.py` for flush and wait policy, `etw_flush.py` for synchronous call brackets, and `run_acquisition_campaign.py` for reader enqueue and later pump. Match the archival writer layouts. Treat processing as a mark before the schedule file write. It is not application return.
+3. Require each schedule and receipt to match the full session order. Match live report, SoC and delay records to the original raw timing identities and the scheduled report. Check live order, numeric types without booleans, arrival at or after each log, report receipt, final delay receipt and the B14.5 pair and analysis costs. Refuse duplicate or missing records, negative time, invalid flush counts, malformed brackets, failed flushes, positive loss indicators and inconsistent chronology. Unknown optional identity fields cannot establish success. The offline whole-run screen remains necessary.
+
+## Exact time accounting
+
+Use integer 100 ns QPC ticks throughout. Compute statistics separately per session, then compare the two hours by label. Denominators include rejected requests except where explicitly identified. Use lower nearest-rank order statistics at 50, 95, 99 and 99.9 percent, plus maxima. Do not present a tail probability estimate from five known sessions.
+
+| Mark | Meaning |
+|---|---|
+| L, I, K | Submission, observed terminal completion, validated receipt at the controller |
+| B, W, P | Recorded start of listening, end-of-wait schedule mark, processing mark |
+| R, U | Report and final delay event log times |
+| E, D | Reader timestamps for report and final delay, before controller parsing |
+| Q | Earliest data join `max(K, D, R + 1 tick)`, as in B14.5 |
+| A | Processing join `max(Q, P)`, as in B14.5 |
+| F | Latest flush return, or B if none |
+| J | `max(Q, B, F)`, an optimistic join that retains all observed synchronous flushes |
+| G | `max(I, U, R + 1 tick)`, an intentionally optimistic floor retaining only terminal I/O and raw log availability |
+
+Require L ≤ I ≤ K ≤ B ≤ W ≤ P and L ≤ R ≤ U ≤ D, R ≤ E ≤ D, E ≤ W. Each flush starts and returns inside [B,W], in call order, up to five. Preserve ties and the possibility that D follows P. No assumed ordering of I versus R or K versus D. Verify G ≤ Q ≤ J ≤ A and no overlap with the next submission.
+
+- Partition [L,A) into completion, completion to K, K to B, time inside bracketed flush calls, other time in [B,W), W to P and any suffix P to A. Verify the seven components sum exactly for each request. Split the wait into flush and other time by actual brackets. Distinguish time before, inside and after the flush calls without naming unsampled work a particular sleep or scheduler delay.
+- Independently measure the observer path L to R, R to U, U to D, D to Q and Q to A. Keep the branches separate. Report counts of which input reaches Q last including ties, how often final receipt precedes the last flush return, any D after P, and durations Q to J, J to A and Q to A. Partition by flush count. Record joint stage values at the worst A in each session with earliest sequence winning ties. Aggregate only durations and counts.
+- Tail attribution is deterministic accounting. Use the B14.5 5 Hz service deadline of **474,750 ticks** and any-period cap of **1,237,375 ticks** for ±25 µs placement and 200 ppm. Equality is allowed. For each threshold count first crossings in the controller partition, split every observed interval at the deadline and sum excess ticks by stage. Both counts and total excess must conserve exactly. Report the count already late at each join, the cases that could clear by removing the suffix to that join and the residual misses. Show failures due to rejected requests separately from latency.
+
+## Timing feasibility and architecture
+
+At 5 Hz use the B14.5 single-anchor distance limit of 2,474,749 ticks. The prior center covers through the tick immediately preceding receipt when `T + C ≤ 2,474,750`, where T is the nominal period and C is delivery time from that center. Keep actual placement unknown. For each join compute the maximum immediate placement allowance under the worst observed service plus the 200 ms period and the existence of a steady-state serial period `C ≤ T ≤ 2,474,750 − C`. Retain the distinction between 100% support in this loss-free calculation and the 99.5% time target for the actual virtual sequence.
+
+1. Reproduce the existing pair and processing schedules. Compare the optimistic G and J joins. For each join simulate 5 Hz packed and with inherited holes, preserving the four rejected outcomes, serialized service, startup, tail and missed-slot revocation. Only an analytical floor may use the placement-window minimum of 250 ticks if necessary. Compute elapsed coverage, worst outage and the two B14.5 immediate and settled flags. Use both hours separately. A join removing deadlines but failing coverage due to gaps cannot be recommended as sufficient.
+2. Compute one explicit architectural separation. Keep serial occupancy through A on every request, vary the hypothetical data time among G, Q, J and A on that fixed submission schedule. Never shorten a rejected operation's decision time or carry a result through a missed slot. Compare time support with the fully shortened serial simulations. No actual early admission is introduced. If observed occupancy never changes a slot at 5 Hz, demonstrate the difference with a deterministic synthetic stall.
+3. Derive a per-request budget for a hypothetical additional fixed validation cost after Q while retaining A occupancy. Count exact remaining margin at 0, 0.1, 0.5, 1, 2, 5 and 10 ms. A negative margin already misses at zero additional cost. These distributions are sensitivities. Do not substitute a native microbenchmark for a measured end-to-end delivery.
+4. Document what must precede use, what could be deferred only behind a safe ownership boundary, and the missing stage marks needed to test that design. Never weaken identity, health, continuity, flush outcome, durable evidence, freshness, cancellation or recovery. Bound each queue, reject missing data, invalidate on loss, enforce the previous publication and expiration checks. This milestone implements an offline diagnostic only.
+
+## Implementation and validation sequence
+
+- Freeze and SHA-256 this plan in `docs/EXPERIMENT-B14.6B.md`. Keep a separate local copy. Begin with focused tests for `clock_observer/station_delivery.py` and `verification/delivery_study.py`. Reuse B14.5 scheduling and eligibility with no changes to earlier modules. Add a companion test module if it helps isolate the CLI and input binding.
+- Provide `python -B -W error -m verification.delivery_study --simulate --output <fresh-file>` and historical `--wht <trusted-full-checkout> --station <five directories> --output <fresh-file>`. No adapters, traffic or Windows settings. Use versioned aggregate JSON with plan, sources, roster and assumptions, deterministic order, exclusive output creation and generic diagnostics. Exit 0 for successful controls, 1 for arithmetic failure, 2 for refused evidence, arguments or I/O, 3 for a complete historical diagnostic on hold. A design can be numerically interesting at exit 3. Always retain false publication, hardware and UTC qualification flags.
+- Test exact boundaries and one tick beyond, overlapping branches, tied events, delayed last record, wrong or missing group, invalid or overlapping flush intervals, statuses, loss, request identity, empty sets, skipped slots, busy and late rejection, occupied destination, changed sidecars, deterministic reversal and full roster. Include controls where removing a suffix helps and where even the earliest useful join fails. Validate barriers with independent rational or event-sweep calculations, rederive stage accounting from direct evidence reads, and compare both B14.5 reports byte for byte.
+- Run compilation, focused tests, full timing suite with Windows ARM64 native support, four frozen suites, pinned rehearsal, scoped Ruff and mypy. Run the root test suite, knowledge index, navigation, diagram, headline and whitespace checks. Repeat focused controls and historical replay from a clean source export. Record all skips.
+- Add `docs/DELIVERY-B14.6B.md`, `docs/FINDINGS-B14.6B.md` and links in the module README, findings index and local clock handbook. Regenerate shared indexes. Re-read the PR head before publishing. If B14.6A lands first, apply only the B files and navigation on top and revalidate the integrated tree. Preserve PR history and verify CI, the posted summary and the actual commit. Store the operational findings, diagrams and aggregate in the existing Obsidian timing handbook with collision checks and link validation. Rollback is a scoped reversal of B and its regenerated indexes plus a guarded restore of touched notes. No endpoint rollback is needed.

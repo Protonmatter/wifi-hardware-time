@@ -1,0 +1,56 @@
+# B14.8A • Do Qualcomm TSF and SoC describe one physical edge?
+
+19 December 2026 · Starting revision `80af911607bd0cb0edc520b8f146eb9df4acb311` · [Identity study](FINDINGS-B14.6A.md) · [Handoff](FINDINGS-B14.7.md)
+
+## Decision and boundary
+
+Freeze this protocol and its SHA-256 before implementation. These archives have been studied previously. This is a reproducible investigation with synthetic falsification controls, without an independent holdout. Separate four questions. Does the report identify the source and event? Can its values describe a common epoch? Can independent evidence bound signed sampling skew? Does a hardware contract specify one shared capture edge? A positive answer to one never supplies the others.
+
+Astra 6.3 High reviewed the design first. Its principal challenges were loss of identifiability after quantization, circular use of a difference field as an offset, conflicting report layouts, and the risk of calling a filtered ETL search complete. Include negative controls for each. Verify the two earlier conditional ±100 ppm conflicts and the seven unusual unassigned groups without assuming either has a particular cause.
+
+Operate only on the pinned local files and public technical sources. Use no device requests, firmware or driver changes, private control paths, new recording, real-time ETW, network timing, elevation, installation, power change, clock change or new dependency. Preserve both acquisition holds and every previous policy. No changes to the reader, producer, voter, estimator, or B14.7 and B14.8B experiments. A7 physical testing remains a separate decision. No input or output qualifies a timestamp for publication.
+
+## A1 • Build and clock identity
+
+1. Check both copies of the message catalog against version 268535144, 1,510,137 bytes and SHA-256 `44f472870771bb5022764e62e29c1f5625d53b47b0e0a79cd86849b5a446bbaa`. Check the paired local driver against `ca884ce1a22113194f3c467f36abc39afb0c137e5a7a8e2697420438b21e4115`. Treat this as file identity. Runtime firmware and catalog binding require independent evidence.
+2. Parse the full reviewed set 68–70, 20767–20777, 22349, 22439, 25041 and 25948–25950 exactly once. Retain ordinal, signature, source location and row hash with interpreted roles. No redistribution of source assets or strings from the private catalog.
+3. Map raw ticks, converted time, scheduler, PMM, TQM, current and calculated TSF1/2, offsets, update sites, allocation, MAC and virtual interface. Record unknown units, direction, wrap, bank, generation and uncertainty. Matching names and adjacent definitions cannot supply equations or program order.
+
+## A2 • Public comparison
+
+Pin source revisions or dated primary reports, symbols and applicable platforms. Trace a public request, selection of the TSF/QTimer action, callback and exported values. Compare old and new WMI definitions, especially the trailing word, event type and alternative timer. Keep user commands, firmware action 4, message ID 25950, the Windows transport event and WlanLogger event 1 in separate namespaces. Check the independent Linux WCN7850 timing report against device family and firmware applicability. Record contradictions and evidence still needed to apply any interpretation here. Do not transplant measurements, layouts or assumptions to the Windows path.
+
+## A3 • Saved-file coverage
+
+The preflight found 28 primary TSF files, 28 corresponding mirror copies, and eight additional bound study files. Deduplicate by full bytes after SHA-256 and size checks. The 36 unique TSF files total 5,255,168,000 bytes. Account separately for 32 other ETLs, 17 unique. Bind the two sorted rosters including roles and lengths, and TSF sidecar digests or explicit absence. Freeze compact JSON list digests `ade7bae1edde5d0d76322605fa15704808c7e5f03bb76ab69c4d2c7583388069` and `dee3cd7098c75c47554beb7534d875f35fe36aac00a9a0595344b0528647069a`. Refuse changed, missing, duplicated or additional inputs. Rehash after processing. Keep host paths, payloads, raw coordinates and recordings private.
+
+- Implement `verification/clock_trace_audit.cpp` using only file-mode OpenTraceW, ProcessTrace and CloseTrace, raw timestamps, local regular ETL files and a bounded callback. Count every delivered event before filtering. Limit each file to 2 GiB, 60 million events, 4,096 provider/descriptor buckets and 50,000 selected records. Abort on overrun or incomplete processing. No existing decoder limits are relaxed.
+- Summarize provider, ID, version, payload lengths, extended data, clock, losses and statuses. Scan delivered UserData across providers for selected distinctive clock, offset, action, report and logging markers as ASCII and UTF-16LE. Count records once per marker. Keep unclassified records explicit. Opaque data and unsupported encodings remain unresolved. No inference from absence beyond the searched representations.
+- Recognize only the established numeric WlanLogger diagnostic families. Recheck exact text, widths, termination and tails. Compare ordered values, ticks, summary and header with each available TSF sidecar. Keep malformed, absent, mismatched and ambiguous cases visible. Do not silently discard events or join by proximity. Test generated payloads, wrong providers and versions, truncation, residue after NUL, and invalid local inputs.
+- Implement `verification/clock_archive.py` for pinned private inputs, native output verification and aggregate reporting. The separate five-session historical sample is not a recording of these ETLs merely because field names match. Check sidecar hashes. Preserve full private manifest and issue only paths-free summaries.
+
+## A4 • Exact clock and quantization tests
+
+Implement pure functions in `clock_observer/clock_closure.py` and a reproducible CLI in `verification/clock_closure_study.py`. Use integers, fractions, independent reference calculations and inclusive conservative endpoints. Load the original five sessions through the pinned B14.5 reader and B14.6A association audit. Preserve 7,906 attempts, all 7,920 diagnostic groups, 7,902 accepted, four late, fourteen unassigned and original continuity splits. No late or extra admission. Never infer hardware continuity across a boundary.
+
+1. For adjacent accepted samples in one segment compare the host elapsed range from the submission and report brackets expanded by one QPC tick with two hypotheses for visible SoC increments. Allow ±200 ppm on nominal duration per unit and ±1 difference bin. Compare 5/96 µs per unit with 1 µs per unit. State the dependence on capture placement and continuous advance.
+2. Independently test the hidden-counter hypothesis. Invert `S = floor((5n + p)/96)` for nonnegative integer ticks, with truncation p=0 and half-up rounding p=48. Count candidates and residues modulo five. Use a common phase intersection across independent full tick/coarse pairs and exact cross-checks through a complete cycle. Show collisions, boundary behavior, impossible combinations and the effects of origin and wrap. Do not infer frequency or phase from rounded residues.
+3. For each continuous group test fixed `T−S` and a positive affine map with independent closed half-microsecond bins. Intersect all pair constraints `(ΔT−1)/(ΔS+1) ≤ slope ≤ (ΔT+1)/(ΔS−1)` and check exact feasibility against a small exhaustive oracle. Report the minimum per-observation additional allowance for a fixed offset. Constant or affine failures cannot reject changing offsets or atomic sampling.
+4. Specify signed closure with a reference global clock G, independently observed offset O and T. Compute `R = T−G−O`, aggregate shared error terms by signed coefficient, and propagate calibrated conversion, independent placement and offset uncertainty. Enforce same source and generation, causal availability, validity and independent provenance. Reject missing bounds, mixed clocks and circular derivations. No automatic interpretation of R as elapsed physical time.
+
+## A5 • Identification and falsification
+
+Construct atomic, sequential in either order, calculated and earlier cached histories that emit exactly the same available fields. Use independent signed event brackets to reject known skew or stale cases under controls, and require applicable architectural evidence for shared-edge semantics. Reuse and recheck B14.6A simultaneous and displaced witnesses. Test full-word aliasing and changing offsets.
+
+For every unassigned group bracketed by scheduled reports, intersect the allowable **signed excess in the middle TSF value** on the entering and leaving edges under the previous ±200 ppm, 25 µs jump, ±1 µs difference bin and +37 to +39 ppm SoC model. Check surrounding scheduled compatibility. Compare zero, nonzero and common-excursion feasibility. Keep per-edge compatibility separate from a single physical trajectory. For the two prior ±100 ppm contradictions quantify required extra allowance and recheck the 200 ppm sensitivity. No attribution to a beacon, MAC bank, cache or skew without independent evidence.
+
+## A6 • Physical verification protocol
+
+Write `docs/VERIFICATION-B14.8A.md` with a vendor evidence checklist, independent event instrument layout, observation schema, calibration, source and trigger identity, randomized controls, reset and stale tests, worst-case interval rules, stopping criteria and explicit evidence levels. Include the RF alternative only with verified frame and physical point identity. Require bounded signed skew on every admitted pair including quantization and mapping uncertainty, independent freshness and continuity. Exploratory 25 µs, preferred 5 µs and stretch 1 µs are proposed allocations. A 25 µs pairing cost consumes the entire illustrative placement budget. A common epoch does not by itself demonstrate a physical latch. No physical work in A1–A6.
+
+## Verification, publication and rollback
+
+- Write tests in `tests/test_clock_closure.py` and `tests/test_clock_archive.py`. Include strict invalid and positive fixtures, generated mechanisms and a native self-test. Compile C++17 with MSVC ARM64 warnings as errors. Run syntax checks, unittest discovery, Ruff and mypy using repository settings, the frozen external tests, offline rehearsal and prior identity replays. Verify deterministic outputs and hashes independently. Report any deviation without revising this frozen plan.
+- CLI outcomes are 0 for generated controls, 1 for failed control checks, 2 for input/processing failure and 3 for historical diagnostics without qualification. Write once to fresh paths. Check the aggregate tables against the raw local analysis before documenting results in `docs/CLOCKS-B14.8A.md` and `docs/FINDINGS-B14.8A.md`.
+- Review the diff and generated indexes, run parent tests and CI checks, recheck the live PR head and publish only the reviewed addition to PR 19. Preserve concurrent work. Add a linked comment and chapter 43 in the existing handbook, with evidence limits, local tables and exact file inventory. Verify readback. No merge.
+- Operational risk is low. Principal risks are incomplete decoding, large local reads, unverified clock semantics and concurrent edits. Fail closed. The executable is temporary. Roll back by reverting only this addition and restoring only the new handbook content against its checked preimage. Preserve unrelated changes and original evidence.

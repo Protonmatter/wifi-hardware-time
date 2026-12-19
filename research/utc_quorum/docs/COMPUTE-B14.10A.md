@@ -1,0 +1,11 @@
+# B14.10A • Active-loop comparison supplement
+
+19 December 2026 · [Original plan](EXPERIMENT-B14.10A.md)
+
+This software-only supplement responds to the question about implementation language. It was specified after the historical receipt-delay results and before any benchmark runs. Preserve the original decisions, all measurements and the no-publication rule. The initial result already puts the earliest complete station group beyond 2 ms. CPU timing cannot measure the historical delivery path.
+
+Compare the portable Python reference with its C++17 equivalent on this Windows ARM64 host. Use the [generated stream](../verification/transition_study.py) of 240 completed reports including command, reset, ambiguous, changed and compatible cases, at 20 ms. Preconstruct both inputs in memory. Reject any difference in decision fields before measurement. Each timed operation includes fresh stream state, record checks, residue, proximity, rate screen, decision formation and accumulation of an integer checksum across every decision. Compare each batch checksum. Exclude compilation, process startup, parsing input text, pipe transit, serialization and external scoring. Native code uses the standard steady clock and Python uses perf_counter_ns. No per-event timer reads.
+
+Warm each path before its timed loop. Use 64 repeated streams per timed batch, twelve paired rounds with alternating order. Retain each duration and all slow rounds. Report medians and ranges of amortized ns per completed group, and median paired Python/C++ ratio. Round for presentation only. No outlier removal, thread priority, affinity, timer-resolution change, load injection, trace collection, new dependency or hardware access. Run only while the other thread is outside its measurement window. Use one bounded test executable and a new local output, with source, compiler and input fingerprints. The benchmark CLI exits 0 for parity and completion, 1 on disagreement or 2 for invalid input or execution errors.
+
+This compares these two in-memory implementations with their own object representations and validation costs. It is not a single-call latency percentile, worker wake, actual application use, a Rust comparison, a hardware accuracy measurement or a production performance guarantee.

@@ -1,0 +1,9 @@
+# B14.12A • Retrospective single-word ambiguity
+
+19 December 2026 · Exploratory supplement after the [independent challenge](CHALLENGE-B14.12A.md) returned zero immediate contradictions at 256 sampled positions in each direction. The result motivated a stronger test. Freeze before computing it. Keep every earlier outcome unchanged.
+
+For *every* timely position in the 18 retained epochs, substitute +100 or −100 SoC units in memory at that position alone. Hold other words and brackets fixed. Assume a coherent derived residue. No edit to a wire field, archived file or primary estimator. This tests numerical observability after the transport and identity checks. A damaged packet with an unchanged residue is a separate failure mode.
+
+Use the strict constructive subset with both true values at observed bin centers, one shared instant, no jumps, ±200 ppm TSF and 1,000,037 to 1,000,039 host ps per SoC count. For each adjacent pair intersect the two exact duration intervals. Forward and backward reachable host intervals of the unmodified prefix and suffix can be joined at the changed position by replacing only its incoming and outgoing edges. Compare that intersection with the original bracket. Count feasibility at the changed observation, after the entire epoch, and unresolved cases in each direction. A feasible result exhibits a complete history. Failure of this subset alone cannot exclude the wider model. No simultaneous injections. No correctness or sensor-error rate can be inferred.
+
+As a second output, count unmodified positions whose entire-epoch feasible common sampling instants span at least 200 µs. Verify against direct reconstruction on small generated sequences and check bin-center reachability for every original. These calculations intentionally use later observations and must never tighten an earlier current-time result. Implement in `clock_observer/joint_challenge.py` and the offline report with the supplement hash.
