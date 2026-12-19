@@ -13,6 +13,7 @@ research/acquisition/live_observer.c text eol=lf
 research/tsf/decode_tsf_etl.c text eol=lf
 research/utc_quorum/verification/clock_trace_audit.cpp text eol=lf
 research/utc_quorum/verification/scan_context.cpp text eol=lf
+research/utc_quorum/verification/arrival_screen.cpp text eol=lf
 *.svg text eol=lf
 # Preserve the standalone atlas digest in Windows checkouts.
 docs/overview/archify-studio/index.html text eol=lf

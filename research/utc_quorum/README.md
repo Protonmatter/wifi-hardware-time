@@ -153,6 +153,11 @@ against independent scan markers and reconstructs two possible clock
 histories. See the [plan](docs/EXPERIMENT-B14.9A.md), [offline replay](docs/SOURCES-B14.9A.md)
 and [evidence requirements](docs/OBSERVABLES-B14.9A.md).
 
+[B14.10A](docs/FINDINGS-B14.10A.md) projects scan-era clock rates and
+phases and checks a native receipt-order warning against Python. See the
+[plan](docs/EXPERIMENT-B14.10A.md), [replay](docs/TRANSITIONS-B14.10A.md)
+and [source and mapping requirements](docs/DISCRIMINATION-B14.10A.md).
+
 Use Windows and Python 3.11 or later. No additional packages, administrator
 rights, time server access or radio hardware are required for offline
 Python checks. B8 through B11 live collection and the optional native ABI tests

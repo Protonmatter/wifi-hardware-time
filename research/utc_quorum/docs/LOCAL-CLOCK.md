@@ -1593,6 +1593,13 @@ exit 3 preserves both holds. Read the [findings](FINDINGS-B14.9A.md) and
 [minimum evidence requirements](OBSERVABLES-B14.9A.md) before designing any
 further experiment.
 
+## Experiment B14.10A
+
+The [transition study](TRANSITIONS-B14.10A.md) compares exact projections,
+Python and C++ receipt-order decisions and a separate generated active-loop
+benchmark. The [findings](FINDINGS-B14.10A.md) preserve both holds. Only
+existing local data enter the two archive modes, which return 3.
+
 ## Exit codes and rollback
 
 0 means the requested diagnostic completed with usable data. 2 indicates

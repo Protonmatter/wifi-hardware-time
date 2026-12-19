@@ -1,0 +1,48 @@
+# B14.10A • Which hardware observation would change the answer?
+
+19 December 2026 · [Results](FINDINGS-B14.10A.md) · [Protocol](EXPERIMENT-B14.10A.md) · [Earlier evidence design](OBSERVABLES-B14.9A.md)
+
+## A2 • What the source code can establish
+
+There is a concrete mechanism by which changing a selector changes the TSF offset used in a calculation. The key unknown is whether the Windows scan path uses it.
+
+| Evidence | Supported reading | Unresolved question |
+|---|---|---|
+| [Public HAL selector, lines 617–665](https://github.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8650/blob/38d50357db2728300a61b6f757f2d3a09651c155/vendor/qcom/opensource/wlan/qca-wifi-host-cmn/hal/wifi3.0/hal_internal.h#L617-L665) | In this version, `hal_get_tsf_enum` uses MAC 0 or 1 and TSF ID 0 or 1 to select a pair of offset words. ID 0 maps to TSF1, ID 1 to TSF2 for each MAC. | Do the active firmware and Windows report attach these semantics to this event? |
+| [Host state, lines 556–580](https://github.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8650/blob/38d50357db2728300a61b6f757f2d3a09651c155/vendor/qcom/opensource/wlan/qcacld-3.0/core/hdd/src/wlan_hdd_tsf.c#L556-L580) | A valid TSF identifier permits the host to update its MAC/TSF selection. The data path uses both identifiers. | An invalid or omitted ID is not evidence that a previous selection remains current. |
+| [Kiwi calculation, lines 1888–1918](https://github.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8650/blob/38d50357db2728300a61b6f757f2d3a09651c155/vendor/qcom/opensource/wlan/qca-wifi-host-cmn/hal/wifi3.0/kiwi/hal_kiwi.c#L1888-L1918) | A separate path combines firmware time, a global offset and the selected TSF offset with a distinct host sync observation. | Which effective generation did each component describe? |
+| [Firmware layout, lines 29781–29833](https://github.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8650/blob/38d50357db2728300a61b6f757f2d3a09651c155/vendor/qcom/opensource/wlan/fw-api/fw/wmi_unified.h#L29781-L29833) and [logging path](https://github.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8650/blob/38d50357db2728300a61b6f757f2d3a09651c155/vendor/qcom/opensource/wlan/qcacld-3.0/core/wma/src/wma_features.c#L337-L385) | The header defines validity, timer choice and class semantics. The host can log timing words separately from handling selector metadata. The report-class field has changed meaning across revisions. | A TSF versus uplink-delay classifier alone cannot separate solicited and scan-associated TSF. |
+| [Public management frame information](https://github.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8650/blob/38d50357db2728300a61b6f757f2d3a09651c155/vendor/qcom/opensource/wlan/fw-api/fw/wmi_unified.h#L6261-L6272) | A signed local-versus-peer TSF delta can describe the received management frame. The remote component may be unavailable. | A frame delta cannot be substituted for a station offset or a sampling epoch for another event. |
+| [Exact-build Windows inspection](../../../docs/tsf/tsf-association-and-quarantine-disposition.md) | The expected report structure is 60 bytes in the inspected schema. The diagnostic handler retains selected words and omits potential bank, MAC, validity, class and alternative timer fields. | Expected extent does not establish the actual validated event, selector or generation in a recorded operation. |
+| [Package definitions](CLOCKS-B14.8A.md) | IDs 68–70 relate to assignment, 20767–20777 distinguish clock and offset roles, 22349 and 22439 suggest update contexts, and 25950 names selector fields. | The archive has no verified transaction joining those definitions to a scan pair. |
+
+The four physical candidates in the public helper are **MAC0/TSF1, MAC0/TSF2, MAC1/TSF1 and MAC1/TSF2**. A virtual interface, link, clock-generation identifier, hardware timer and event identifier answer different questions. None of these four labels can be assigned to an individual historical first member. An oscillator may drive several counters or mappings. A changed bank need not imply a changed oscillator.
+
+## A3 • Which changes could look alike?
+
+Let the reported time be `T = Q + D + O[MAC,bank,generation] + B[mode]`. Q denotes a converted reference, D a global offset, O a bank-specific offset and B a possible mode-specific transformation. This is a family of hypotheses. No calibrated B term has been observed.
+
+The [generated controls](../verification/transition_study.py) supply independently declared selector and interval evidence. They compare four ordered observations before, at the first member, at the second and afterward. A 100 ps initial mapping can produce a 400 ps first-member mapping by choosing a bank with a 400 ps offset, changing the global offset by 300 ps, or applying a 300 ps mode correction. Reversion and persistence are separate controls. The tiny values are exact illustrative integers.
+
+A simultaneous bank change and a compensating −300 ps global update can leave total time unchanged. A generation change can occur behind a stable selector. The [transition check](../clock_observer/scan_envelopes.py) reports each component separately including inactive banks. It never stops at the first changed component. It compares interval separation, so overlapping estimates are inconclusive. Evidence spanning a transition, learned after the decision, derived from the same pair or from incompatible epochs is unresolved. The example assumes two distinct, ordered validity records with complete lineage. Real provenance cannot be established by setting a flag.
+
+The results reject one rigid offset and the stronger single-rate model under the tested conditions. A changing rate, source reinitialization, bank-dependent offset changes, a scan-time projection, a stale pair or combinations remain possible. Arbitrary opposite changes `D+c` and `O−c` leave the sum unchanged.
+
+## A5 • Minimum discriminating evidence
+
+**Start with documentation.** Request the build-matched contract for the original report envelope, how firmware assigns a timer during scan entry and exit, and the clock relationship of its returned fields. Confirm that a supported observation route exists. These are prerequisites for a future decision. No new capture or vendor contact is part of this study.
+
+| Evidence added | What becomes testable | Limitation |
+|---|---|---|
+| One original event with its validated length, report class, status, valid selectors, boot/reset and assignment generation | Which timer and mode the producer claims for one observation | Does not prove a change, freshness or the transaction that owns it. |
+| Ordinary plus first plus second plus following ordinary, each joined to an independent event token, scan or request sequence, MAC, link and clock ID | Switch and return versus persistent assignment | A stable selector may conceal a new generation or projection. |
+| The same sequence with independently maintained offset commits for global and all active and inactive bank mappings, plus mode terms | Stable mapping, offset change, simultaneous changes and cancellation | Need coherent read extent, signed scale, effective interval, offset error, publication time and independent lineage. |
+| Independent common event, or documented physical capture contract with bounded aperture, timer continuity and full-width raw counters | Common-epoch agreement, sample age and signed read skew under the calibrated model | Accurate reconstruction alone cannot demonstrate physical atomicity. |
+
+For one independently measured phase difference, a disjointness margin g between old and new admissible phase intervals remains strictly positive under equal additional radius e at each endpoint only while `2e < g`. Use the **smallest within-segment** gap when designing a common sensitivity check. This tests separation of those particular intervals, without resolving which mechanism changed. Do not spend that margin as an accuracy allowance. The separate proposed pairing allocation remains ±5 µs.
+
+**Minimum test of a line.** A third independently identified first-member observation in one uninterrupted verified generation is the first opportunity to challenge a line fit to the prior two. Freeze the rate and phase ranges after those two. From the second sample propagate the extremes of the retained scale, duration, rate, step and quantization intervals to the newly bounded event using outward rounding. Apply the full feasible set when dependencies are known. Reject the proposed line if the independent third TSF interval is disjoint. Do not refit it into the prediction. A match with one held-out observation establishes compatibility only. A precision or reliability claim needs independently replicated states and an explicit error budget.
+
+**Causal eligibility.** Require independent event ownership, complete and coherent evidence, valid generation and coverage, published mapping and bounded observation age before the application decision. Refuse ties without ordering, conflicting identities, ambiguous or missed commits, drops, resets and stale state. A provisional report-log warning cannot authorize use, even in a low-latency worker. Preserve every rejection and the original enrollment denominator. Real application consumption, event-to-host placement and physical validation need their own measurements.
+
+Stop at the first unsupported dependency. Both acquisition holds stay in force. The [previous lab protocol](VERIFICATION-B14.8A.md) describes future controls, with separate authorization required for any new physical work.

@@ -835,3 +835,10 @@ The [archived scan and source study](FINDINGS-B14.9A.md) links the
 two-report pattern to scan activity. Source switching and temporary offset
 updates can reproduce the same observations. The [evidence design](OBSERVABLES-B14.9A.md)
 keeps hardware identity and acquisition approval separate.
+
+## B14.10A • Alternate rates, offsets and receipt order
+
+The [rate and phase results](FINDINGS-B14.10A.md) exclude a single constant
+alternate rate under the declared model. A native warning recognized the
+original extras on replay, after the tested short deadlines. The [additional
+evidence](DISCRIMINATION-B14.10A.md) needed for admission remains unavailable.

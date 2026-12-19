@@ -15,7 +15,8 @@ class QuorumTests(unittest.TestCase):
              "tests.test_station_handoff", "tests.test_handoff_native",
              "tests.test_notification", "tests.test_notification_native",
              "tests.test_clock_closure", "tests.test_clock_archive",
-             "tests.test_source_discrimination", "tests.test_scan_archive", "-q"],
+             "tests.test_source_discrimination", "tests.test_scan_archive",
+             "tests.test_scan_envelopes", "tests.test_arrival_screen", "-q"],
             cwd=root, check=True, timeout=120,
         )
 
