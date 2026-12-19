@@ -815,6 +815,14 @@ inactivity and physical evidence. All historical groups remained ineligible.
 See the [plan](EXPERIMENT-B14.7.md), [runbook](HANDOFF-B14.7.md) and
 [quiet-period protocol](QUIET-B14.7.md).
 
+## B14.8A • Qualcomm counter pairing
+
+The [clock study](FINDINGS-B14.8A.md) rejects raw 19.2 MHz units for the
+visible field under the stated model. Seven unmatched TSF values also
+violate a conditional host timing test that uses no SoC term. The
+[physical verification protocol](VERIFICATION-B14.8A.md) identifies what
+would establish source identity, effective skew and a shared capture edge.
+
 ## B14.8B • Notification and wake-up
 
 The [findings](FINDINGS-B14.8B.md) compare producer lateness, consumer

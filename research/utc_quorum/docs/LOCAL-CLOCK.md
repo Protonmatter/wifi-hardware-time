@@ -1571,6 +1571,13 @@ historical refusal and software-only measurements. Use the [primary design](EXPE
 [quiet-period protocol](QUIET-B14.7.md) and [results](FINDINGS-B14.7.md)
 to interpret the output. Historical exit 3 preserves the hold.
 
+## Experiment B14.8A
+
+Use the [saved-file replay](CLOCKS-B14.8A.md#offline-runbook) for the
+Qualcomm catalog, archived ETLs and independent five-session clock study.
+Read the [results](FINDINGS-B14.8A.md) before interpreting field names.
+The [lab design](VERIFICATION-B14.8A.md) confers no acquisition authority.
+
 ## Experiment B14.8B
 
 See the [notification procedure](NOTIFICATION-B14.8B.md) for generated

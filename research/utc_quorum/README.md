@@ -138,6 +138,12 @@ events offline and tests identity, delivery and revocation. See the
 [findings](docs/FINDINGS-B14.7.md), [build and replay guide](docs/HANDOFF-B14.7.md)
 and [quiet-period test](docs/QUIET-B14.7.md).
 
+The [B14.8A clock study](docs/EXPERIMENT-B14.8A.md) checks the source and
+clock units behind the diagnostic words. See the [findings](docs/FINDINGS-B14.8A.md),
+[clock map and offline replay](docs/CLOCKS-B14.8A.md) and
+[physical verification protocol](docs/VERIFICATION-B14.8A.md).
+The shared sampling edge remains unverified.
+
 The [B14.8B notification experiment](docs/EXPERIMENT-B14.8B.md) compares
 streamed delivery, two blocked workers and an already-signaled local event.
 See the [findings](docs/FINDINGS-B14.8B.md) and [runbook](docs/NOTIFICATION-B14.8B.md).

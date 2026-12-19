@@ -13,7 +13,8 @@ class QuorumTests(unittest.TestCase):
         subprocess.run(
             [sys.executable, "-B", "-W", "error", "-m", "unittest",
              "tests.test_station_handoff", "tests.test_handoff_native",
-             "tests.test_notification", "tests.test_notification_native", "-q"],
+             "tests.test_notification", "tests.test_notification_native",
+             "tests.test_clock_closure", "tests.test_clock_archive", "-q"],
             cwd=root, check=True, timeout=120,
         )
 
