@@ -9,6 +9,10 @@ clock movement. They cannot establish the accuracy of UTC or of an access point.
 
 ## Start offline
 
+[B14.20A](docs/FINDINGS-B14.20A.md) tests three independent clock readers.
+[B14.20B](docs/FINDINGS-B14.20B.md) tests station correction evidence, rate
+ambiguity and delayed event labels. See the [offline procedure](docs/REPLAY-B14.20.md).
+
 [B14.19A](docs/FINDINGS-B14.19A.md) traces native publication through
 the reader's last check, including competing access and stale tickets.
 [B14.19B](docs/FINDINGS-B14.19B.md) compares Windows socket options and

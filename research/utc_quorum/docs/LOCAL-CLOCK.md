@@ -1635,6 +1635,13 @@ The [file-only procedure](ORDERED-B14.15A.md#reproduction) separates a
 generated reference controls. The [findings](FINDINGS-B14.15A.md)
 leave both acquisition holds and the original publication policy intact.
 
+## Experiments B14.20A and B14.20B
+
+Use the [protocol](EXPERIMENT-B14.20.md) and [replay commands](REPLAY-B14.20.md).
+The [application comparison](FINDINGS-B14.20A.md) uses local CPU time and
+private reversible calculations. The [physical study](FINDINGS-B14.20B.md)
+uses saved traces and generated controls. Neither changes operational policy.
+
 ## Experiments B14.19A and B14.19B
 
 See the [plan](EXPERIMENT-B14.19.md), [reproduction commands](REPLAY-B14.19.md),

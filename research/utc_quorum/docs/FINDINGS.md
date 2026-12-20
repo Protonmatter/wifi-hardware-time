@@ -910,3 +910,11 @@ The [native consumer](FINDINGS-B14.19A.md) retained 99.5664% guarded
 and a competing reader. The [socket contrast](FINDINGS-B14.19B.md)
 returned an RX field exactly when requested on loopback. Its data was zero.
 The separate physical model requires additional calibrated evidence.
+
+## B14.20 • Independent readers and station rate uncertainty
+
+[Three native readers](FINDINGS-B14.20A.md) met 99.5% in steady generated
+time. Neither board met the target on both compressed hours. In a separate
+[station analysis](FINDINGS-B14.20B.md), two histories fit all 7,902 accepted
+samples while differing by 142 ppm at each event under the assumed slew law.
+An independent rate observation or a delayed labeling contract merits testing.

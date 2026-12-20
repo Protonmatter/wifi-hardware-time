@@ -36,7 +36,9 @@ class QuorumTests(unittest.TestCase):
              "tests.test_receive_study18",
              "tests.test_board19", "tests.test_handoff_native19", "tests.test_readers19",
              "tests.test_ingress19", "tests.test_capability19", "tests.test_option19",
-             "tests.test_option19_native", "tests.test_physical19", "tests.test_design19", "-q"],
+             "tests.test_option19_native", "tests.test_physical19", "tests.test_design19",
+             "tests.test_stream20", "tests.test_native20", "tests.test_ordering20",
+             "tests.test_corrections20", "tests.test_design20", "tests.test_delayed20", "-q"],
             cwd=root, check=True, timeout=120,
         )
 
