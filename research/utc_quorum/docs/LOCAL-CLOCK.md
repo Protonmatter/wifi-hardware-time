@@ -1635,6 +1635,14 @@ The [file-only procedure](ORDERED-B14.15A.md#reproduction) separates a
 generated reference controls. The [findings](FINDINGS-B14.15A.md)
 leave both acquisition holds and the original publication policy intact.
 
+## Experiments B14.25A and B14.25B
+
+The [second consumer](FINDINGS-B14.25A.md) rechecks permission before
+retaining a private effect. The [buffered worker](FINDINGS-B14.25B.md)
+limits which delayed validations it can add. Read the [study plan](EXPERIMENT-B14.25.md),
+[design](DESIGN-B14.25.md) and [offline replay instructions](REPLAY-B14.25.md).
+These experiments leave live acquisition, clock adjustment and publication unchanged.
+
 ## Experiments B14.24A and B14.24B
 
 The [atomic intent study](FINDINGS-B14.24A.md) tests cancellation before

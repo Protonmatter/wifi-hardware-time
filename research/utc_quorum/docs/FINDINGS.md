@@ -952,3 +952,12 @@ each delivered 2,400 of 2,400 longer-run events early. Under two injected
 validation delays the already validated subset kept twelve additional events
 at wider intervals. The [delay bound](READINESS-B14.24B.md) concerns
 conditional label availability. Physical timing remains unqualified.
+
+## B14.25 • Second consumer and bounded refinement
+
+The [guarded receiver](FINDINGS-B14.25A.md) retained zero known obsolete
+effects in 3,456 offers. Hidden changes and withdrawal after the last
+observation remained possible. In the [paced comparison](FINDINGS-B14.25B.md)
+the extra validation wait earned no additional deliveries over READY.
+These offline checks leave hardware and UTC accuracy open. See the
+[replay instructions](REPLAY-B14.25.md) for recording and verifier identities.

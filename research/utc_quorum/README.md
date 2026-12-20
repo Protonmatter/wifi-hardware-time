@@ -9,6 +9,10 @@ clock movement. They cannot establish the accuracy of UTC or of an access point.
 
 ## Start offline
 
+[B14.25A](docs/FINDINGS-B14.25A.md) rechecks authority in a second consumer.
+[B14.25B](docs/FINDINGS-B14.25B.md) tests a bounded wait for a tighter interval.
+See the [plan](docs/EXPERIMENT-B14.25.md) and [replay guide](docs/REPLAY-B14.25.md).
+
 [B14.24A](docs/FINDINGS-B14.24A.md) orders cancellation intent with a private
 write. [B14.24B](docs/FINDINGS-B14.24B.md) compares waiting for a positive
 observation with using only validated inputs. See the [delay calculation](docs/READINESS-B14.24B.md)
