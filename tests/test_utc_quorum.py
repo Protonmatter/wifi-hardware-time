@@ -49,7 +49,8 @@ class QuorumTests(unittest.TestCase):
              "tests.test_intent24", "tests.test_intent_native24", "tests.test_pace24",
              "tests.test_pace_native24", "tests.test_readiness24", "tests.test_orders24",
              "tests.test_receiver25", "tests.test_hybrid25",
-             "tests.test_dependency26", "tests.test_scan26", "-q"],
+             "tests.test_dependency26", "tests.test_scan26",
+             "tests.test_finality27", "tests.test_frontier27", "-q"],
             cwd=root, check=True, timeout=120,
         )
 

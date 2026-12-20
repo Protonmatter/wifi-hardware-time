@@ -9,6 +9,12 @@ clock movement. They cannot establish the accuracy of UTC or of an access point.
 
 ## Start offline
 
+[B14.27A](docs/FINDINGS-B14.27A.md) tests a supplied finality claim against
+the entire buffered observation span. [B14.27B](docs/FINDINGS-B14.27B.md)
+reads the sealed P26 traces to calculate exact deadline and queue thresholds.
+Use the [plan](docs/EXPERIMENT-B14.27.md), [method](docs/DESIGN-B14.27.md)
+and [offline reproduction guide](docs/REPLAY-B14.27.md).
+
 [B14.26A](docs/FINDINGS-B14.26A.md) tests the lifetime of selected station
 evidence and reauthorization at the consumer. [B14.26B](docs/FINDINGS-B14.26B.md)
 compares READY with one bounded scan at dispatch and identifies the first free

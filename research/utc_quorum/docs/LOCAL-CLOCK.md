@@ -1635,6 +1635,14 @@ The [file-only procedure](ORDERED-B14.15A.md#reproduction) separates a
 generated reference controls. The [findings](FINDINGS-B14.15A.md)
 leave both acquisition holds and the original publication policy intact.
 
+## Experiments B14.27A and B14.27B
+
+The [finality study](FINDINGS-B14.27A.md) shows what a consuming owner
+needs beyond its local notice log. The [cost and queue study](FINDINGS-B14.27B.md)
+uses saved P26 marks to locate strict deadline and first-free-slot thresholds.
+See the [plan](EXPERIMENT-B14.27.md), [design](DESIGN-B14.27.md) and
+[replay procedure](REPLAY-B14.27.md). No live finality source is qualified.
+
 ## Experiments B14.26A and B14.26B
 
 The [evidence lifetime model](FINDINGS-B14.26A.md) names every selected

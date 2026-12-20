@@ -974,3 +974,20 @@ conditional gain and 13 narrower intervals held on identical receipt and
 completion marks. The queue readback explains the stall crossing at position
 53. Neither study qualifies radio capture identity or accuracy against UTC.
 See the [replay instructions](REPLAY-B14.26.md).
+
+## B14.27 • Finality and the next deadline boundary
+
+The [finality model](FINDINGS-B14.27A.md) made 24 conditional approvals
+with zero unsafe approvals on 105 complete generated histories. Two worlds
+with different historical support share an identical delivered prefix when
+a relevant notice is withheld. The current research producers do not supply
+the trusted finality assertion that would distinguish them.
+
+The [sealed P26 readback](FINDINGS-B14.27B.md) independently reconstructed
+8,640 event components. On DISPATCH's saved marks, READY would credit 4,204
+and DISPATCH 4,205. An extra 203.6 µs under full pass-through, or 222.1 µs
+with saved queue wait, erases another credited result. The direct evidence
+gain has 7.5901 ms of deadline slack. Ten of
+fourteen observed stall queue margins lie within ±25 µs. The processing
+components come from separate elapsed programs and do not establish a
+causal policy cost. See the [reproduction guide](REPLAY-B14.27.md).
