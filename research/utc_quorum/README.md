@@ -9,6 +9,11 @@ clock movement. They cannot establish the accuracy of UTC or of an access point.
 
 ## Start offline
 
+[B14.23A](docs/FINDINGS-B14.23A.md) orders a reversible transaction with withdrawal.
+[B14.23B](docs/FINDINGS-B14.23B.md) measures paced delivery and compares evidence
+cutoffs with the [original deadline](docs/PROTOCOL-B14.22B.md).
+Use the [offline reproduction guide](docs/REPLAY-B14.23.md).
+
 [B14.22A](docs/FINDINGS-B14.22A.md) separates clock publication from authority.
 [B14.22B](docs/FINDINGS-B14.22B.md) tests a native buffered station clock and
 the sensitivity of withheld observations. Use the [offline checks](docs/REPLAY-B14.22.md).

@@ -1,0 +1,9 @@
+# B14.23B • Interior trial extension
+
+[Primary plan](EXPERIMENT-B14.23.md) · [Original protocol](PROTOCOL-B14.22B.md) · [Paced study](FINDINGS-B14.23B.md)
+
+**Follow-up decided after the first 15 paced trials.** At a 20 ms margin, 228 of 480 scheduled startup IDs earned credit. All 228 supported results arrived early in those trials. The first 80 loaded IDs were unsupported, including the 600 ms stall and all overflowing IDs. The idle stall did affect usable work. Do not replace those trials, adjust their denominators or select new spans by outcome.
+
+Freeze a separate ledger, requiring the original worker, original clock and queue logic, original baseline, the same m=20 ms variant, the same stall, original receipt schedules, simulated 25 ms input validation and 500 ms deadline. For an hour with N original grid positions, use 120 original consecutive IDs starting at 1 + floor(kN/4) for k=1,2,3. Replay all preceding source rows to warm the interval state. Each excerpt starts with an empty application queue. Run idle then loaded for k=1, loaded then idle for k=2, idle then loaded for k=3. Repeat k=2 with pressure in idle then loaded order, with a 600 ms stall at local ID 41. Complete all eight once. Any shorter run is incomplete. Do not combine these with the startup study for acceptance.
+
+Report every scheduled ID including missing labels, queue drops and late completions. Compare the two midpoint starts by exact original ID. A difference in elapsed scheduling between the two trials is possible. Establish recovery from the first later credited ID, with an explicit unresolved result if none. Include latency distributions for all completed items. Use the timer as found. No policy attribution follows from a lateness distribution. An interior success would still be neither an uninterrupted hour nor an independent timing reference.

@@ -934,3 +934,12 @@ after a definite delivered withdrawal. A missing notice left exposure until
 expiry. The [native station queue](FINDINGS-B14.22B.md) matched the exact
 reference on five recordings. The omission test could not detect a common
 shift. [Independent validation](PROTOCOL-B14.22B.md) remains prospective.
+
+## B14.23 • Transaction ordering and paced station labels
+
+The [conditional sink](FINDINGS-B14.23A.md) undid 32 deadline crossings.
+Two writes preceded withdrawal while the notifier waited for the lock.
+The [paced worker](FINDINGS-B14.23B.md) delivered 719 of 720 interior labels
+before the deadline using evidence through 20 ms earlier. One was 232 µs
+late. Startup reached 228 of 480. Neither changes the original deadline rule
+or establishes physical accuracy. See the [exact cutoff sweep](CUTOFF-B14.23B.md).

@@ -1635,6 +1635,14 @@ The [file-only procedure](ORDERED-B14.15A.md#reproduction) separates a
 generated reference controls. The [findings](FINDINGS-B14.15A.md)
 leave both acquisition holds and the original publication policy intact.
 
+## Experiments B14.23A and B14.23B
+
+The [conditional sink](FINDINGS-B14.23A.md) orders private updates and notices.
+The [paced consumer](FINDINGS-B14.23B.md) reports the difference between the
+evidence cutoff, intended deadline and worker completion. Read the
+[plan](EXPERIMENT-B14.23.md), [cutoff analysis](CUTOFF-B14.23B.md)
+and [offline reproduction guide](REPLAY-B14.23.md). Neither changes live policy.
+
 ## Experiments B14.22A and B14.22B
 
 Use the [plan](EXPERIMENT-B14.22.md) and [reproduction guide](REPLAY-B14.22.md).
