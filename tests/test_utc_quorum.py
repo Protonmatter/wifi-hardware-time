@@ -40,7 +40,10 @@ class QuorumTests(unittest.TestCase):
              "tests.test_stream20", "tests.test_native20", "tests.test_ordering20",
              "tests.test_corrections20", "tests.test_design20", "tests.test_delayed20",
              "tests.test_lease21", "tests.test_native21", "tests.test_labels21",
-             "tests.test_translation21", "tests.test_delays21", "tests.test_target21", "-q"],
+             "tests.test_translation21", "tests.test_delays21", "tests.test_target21",
+             "tests.test_authority22", "tests.test_authority_native22",
+             "tests.test_labels22", "tests.test_label_native22", "tests.test_holdout22",
+             "tests.test_sensitivity22", "-q"],
             cwd=root, check=True, timeout=120,
         )
 

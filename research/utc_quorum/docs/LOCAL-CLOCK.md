@@ -1635,6 +1635,13 @@ The [file-only procedure](ORDERED-B14.15A.md#reproduction) separates a
 generated reference controls. The [findings](FINDINGS-B14.15A.md)
 leave both acquisition holds and the original publication policy intact.
 
+## Experiments B14.22A and B14.22B
+
+Use the [plan](EXPERIMENT-B14.22.md) and [reproduction guide](REPLAY-B14.22.md).
+The [separate authority channel](FINDINGS-B14.22A.md) protects a private
+calculation after a delivered notice. The [native queue](FINDINGS-B14.22B.md)
+dates earlier events. Neither changes the operational application clock.
+
 ## Experiments B14.21A and B14.21B
 
 Use the [experiment plan](EXPERIMENT-B14.21.md) and [offline commands](REPLAY-B14.21.md).

@@ -9,6 +9,10 @@ clock movement. They cannot establish the accuracy of UTC or of an access point.
 
 ## Start offline
 
+[B14.22A](docs/FINDINGS-B14.22A.md) separates clock publication from authority.
+[B14.22B](docs/FINDINGS-B14.22B.md) tests a native buffered station clock and
+the sensitivity of withheld observations. Use the [offline checks](docs/REPLAY-B14.22.md).
+
 [B14.21A](docs/FINDINGS-B14.21A.md) tests expiry when the producer stalls or exits.
 [B14.21B](docs/FINDINGS-B14.21B.md) computes guarded station labels and minimum
 common reporting delays. Start with the [offline checks](docs/REPLAY-B14.21.md).

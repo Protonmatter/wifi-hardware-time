@@ -926,3 +926,11 @@ calculation. A change before that deadline could remain unseen. For past
 events, [intersection of the station intervals](FINDINGS-B14.21B.md) exceeded
 99.5% guarded ±500 µs availability on both hours with 500 ms delay. The
 original placement ambiguity precludes the strict ±100 µs guard.
+
+## B14.22 • Revocation delivery and native event labeling
+
+The [reader study](FINDINGS-B14.22A.md) recorded zero guarded successes
+after a definite delivered withdrawal. A missing notice left exposure until
+expiry. The [native station queue](FINDINGS-B14.22B.md) matched the exact
+reference on five recordings. The omission test could not detect a common
+shift. [Independent validation](PROTOCOL-B14.22B.md) remains prospective.
