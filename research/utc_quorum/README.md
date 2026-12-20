@@ -9,6 +9,10 @@ clock movement. They cannot establish the accuracy of UTC or of an access point.
 
 ## Start offline
 
+[B14.21A](docs/FINDINGS-B14.21A.md) tests expiry when the producer stalls or exits.
+[B14.21B](docs/FINDINGS-B14.21B.md) computes guarded station labels and minimum
+common reporting delays. Start with the [offline checks](docs/REPLAY-B14.21.md).
+
 [B14.20A](docs/FINDINGS-B14.20A.md) tests three independent clock readers.
 [B14.20B](docs/FINDINGS-B14.20B.md) tests station correction evidence, rate
 ambiguity and delayed event labels. See the [offline procedure](docs/REPLAY-B14.20.md).

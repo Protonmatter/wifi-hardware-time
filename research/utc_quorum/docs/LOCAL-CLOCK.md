@@ -1635,6 +1635,12 @@ The [file-only procedure](ORDERED-B14.15A.md#reproduction) separates a
 generated reference controls. The [findings](FINDINGS-B14.15A.md)
 leave both acquisition holds and the original publication policy intact.
 
+## Experiments B14.21A and B14.21B
+
+Use the [experiment plan](EXPERIMENT-B14.21.md) and [offline commands](REPLAY-B14.21.md).
+The [expiry trials](FINDINGS-B14.21A.md) and [retrospective labels](FINDINGS-B14.21B.md)
+use different targets. Delayed data cannot authorize a prior application action.
+
 ## Experiments B14.20A and B14.20B
 
 Use the [protocol](EXPERIMENT-B14.20.md) and [replay commands](REPLAY-B14.20.md).

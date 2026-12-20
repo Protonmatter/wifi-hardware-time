@@ -918,3 +918,11 @@ time. Neither board met the target on both compressed hours. In a separate
 [station analysis](FINDINGS-B14.20B.md), two histories fit all 7,902 accepted
 samples while differing by 142 ppm at each event under the assumed slew law.
 An independent rate observation or a delayed labeling contract merits testing.
+
+## B14.21 • Observable changes and buffered events
+
+[Native leases](FINDINGS-B14.21A.md) enforced expiry through the application
+calculation. A change before that deadline could remain unseen. For past
+events, [intersection of the station intervals](FINDINGS-B14.21B.md) exceeded
+99.5% guarded ±500 µs availability on both hours with 500 ms delay. The
+original placement ambiguity precludes the strict ±100 µs guard.
