@@ -10,7 +10,7 @@ Find the calls, file names, terms and short strings recorded in this research. T
 
 ## Search
 
-Indexed **1081 source files** and **29863 distinct terms**.
+Indexed **1081 source files** and **29864 distinct terms**.
 
 The [JSON index](research-index.json) includes Python definitions/calls, C/Java/PowerShell call-shaped tokens, authored short strings and Markdown code terms. Vendor binaries, local artifacts, historical reproduction sources and generated indexes are excluded. Unresolved call-shaped tokens are explicitly labeled.
 
@@ -610,7 +610,7 @@ Hashes use UTF-8 text with LF newlines so the navigation index is portable acros
 | [research/utc_quorum/docs/REPLAY-B14.24.md](../../research/utc_quorum/docs/REPLAY-B14.24.md) | `7e68d570e3a0` |
 | [research/utc_quorum/docs/REPLAY-B14.25.md](../../research/utc_quorum/docs/REPLAY-B14.25.md) | `4e3c291b6365` |
 | [research/utc_quorum/docs/REPLAY-B14.26.md](../../research/utc_quorum/docs/REPLAY-B14.26.md) | `d3a4d5f62c4c` |
-| [research/utc_quorum/docs/REPLAY-B14.27.md](../../research/utc_quorum/docs/REPLAY-B14.27.md) | `551e7bbc0840` |
+| [research/utc_quorum/docs/REPLAY-B14.27.md](../../research/utc_quorum/docs/REPLAY-B14.27.md) | `026c7fa9b3e2` |
 | [research/utc_quorum/docs/RESIDUAL-B14.2.md](../../research/utc_quorum/docs/RESIDUAL-B14.2.md) | `c9d6395dfece` |
 | [research/utc_quorum/docs/RETROSPECTIVE-B14.12A.md](../../research/utc_quorum/docs/RETROSPECTIVE-B14.12A.md) | `4c3fd7ec3e3b` |
 | [research/utc_quorum/docs/RUNBOOK.md](../../research/utc_quorum/docs/RUNBOOK.md) | `78681ebf750b` |
@@ -691,7 +691,7 @@ Hashes use UTF-8 text with LF newlines so the navigation index is portable acros
 | [research/utc_quorum/tests/test_exchange.py](../../research/utc_quorum/tests/test_exchange.py) | `a789378b7776` |
 | [research/utc_quorum/tests/test_finality27.py](../../research/utc_quorum/tests/test_finality27.py) | `239ed8364aeb` |
 | [research/utc_quorum/tests/test_forensic_study.py](../../research/utc_quorum/tests/test_forensic_study.py) | `3787edf7d159` |
-| [research/utc_quorum/tests/test_frontier27.py](../../research/utc_quorum/tests/test_frontier27.py) | `863b4118fc6e` |
+| [research/utc_quorum/tests/test_frontier27.py](../../research/utc_quorum/tests/test_frontier27.py) | `e452cbe5dd39` |
 | [research/utc_quorum/tests/test_handoff_native.py](../../research/utc_quorum/tests/test_handoff_native.py) | `77dca96219ed` |
 | [research/utc_quorum/tests/test_handoff_native19.py](../../research/utc_quorum/tests/test_handoff_native19.py) | `a73674e29de1` |
 | [research/utc_quorum/tests/test_handoff_study.py](../../research/utc_quorum/tests/test_handoff_study.py) | `9773df30f674` |

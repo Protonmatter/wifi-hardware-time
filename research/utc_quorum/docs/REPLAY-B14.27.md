@@ -12,7 +12,7 @@ python -B -W error -m verification.finality27 --simulate --output "$out/finality
 python -B -W error -m verification.frontier27 --simulate --output "$out/frontier27-controls.json"
 ~~~
 
-The finality tests cover current and stale assertions, source mismatch, missing dependencies, effective-time boundaries, a later contradictory notice, retention loss and a generated two-world omission. The frontier tests cover P26 column order, exact integer projection, one-tick deadline ties, queue ties, malformed source data and a changed ledger. The native focused test needs a C++17 compiler. These commands create only new local result files.
+The finality tests cover current and stale assertions, source mismatch, missing dependencies, effective-time boundaries, a later contradictory notice, retention loss and a generated two-world omission. The frontier tests cover P26 column order, exact integer projection, one-tick deadline ties, queue ties, malformed source data and a changed ledger. The native focused test needs a C++17 compiler. The ledger mutation fixture needs a local Windows drive and is skipped on Linux. These commands create only new local result files.
 
 ## Archived finality summary
 

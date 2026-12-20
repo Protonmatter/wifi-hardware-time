@@ -118,6 +118,7 @@ class NativeColumns(unittest.TestCase):
         self.assertEqual(event.disposition, original.disposition)
         self.assertEqual(event.computed - event.begin, event.processing)
 
+    @unittest.skipUnless(os.name == "nt", "fixed-drive ledger fixture")
     def test_sealed_ledger_rejects_missing_extra_and_changed_trace(self):
         t = scan26.cases()["budget_at"]
         with tempfile.TemporaryDirectory() as directory:
