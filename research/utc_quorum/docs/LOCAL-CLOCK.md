@@ -1635,6 +1635,14 @@ The [file-only procedure](ORDERED-B14.15A.md#reproduction) separates a
 generated reference controls. The [findings](FINDINGS-B14.15A.md)
 leave both acquisition holds and the original publication policy intact.
 
+## Experiments B14.24A and B14.24B
+
+The [atomic intent study](FINDINGS-B14.24A.md) tests cancellation before
+the notifier acquires the application lock. The [paired delivery trials](FINDINGS-B14.24B.md)
+compare two consumers at the same 480 ms evidence cutoff. See the
+[plan](EXPERIMENT-B14.24.md), [timing model](READINESS-B14.24B.md)
+and [reproduction procedure](REPLAY-B14.24.md). No live policy changed.
+
 ## Experiments B14.23A and B14.23B
 
 The [conditional sink](FINDINGS-B14.23A.md) orders private updates and notices.

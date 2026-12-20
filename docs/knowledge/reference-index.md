@@ -10,7 +10,7 @@ Find the calls, file names, terms and short strings recorded in this research. T
 
 ## Search
 
-Indexed **1021 source files** and **28583 distinct terms**.
+Indexed **1041 source files** and **28995 distinct terms**.
 
 The [JSON index](research-index.json) includes Python definitions/calls, C/Java/PowerShell call-shaped tokens, authored short strings and Markdown code terms. Vendor binaries, local artifacts, historical reproduction sources and generated indexes are excluded. Unresolved call-shaped tokens are explicitly labeled.
 
@@ -317,7 +317,7 @@ Hashes use UTF-8 text with LF newlines so the navigation index is portable acros
 | [research/tsf/sampler_win32.py](../../research/tsf/sampler_win32.py) | `e1c36a52535d` |
 | [research/tsf/sampler_worker.py](../../research/tsf/sampler_worker.py) | `e676919043f5` |
 | [research/tsf/tsf_sampler.py](../../research/tsf/tsf_sampler.py) | `60ced325aa38` |
-| [research/utc_quorum/README.md](../../research/utc_quorum/README.md) | `207175f1c5ea` |
+| [research/utc_quorum/README.md](../../research/utc_quorum/README.md) | `ed6ce96759ab` |
 | [research/utc_quorum/analyze.py](../../research/utc_quorum/analyze.py) | `606edf798919` |
 | [research/utc_quorum/clock_observer/__init__.py](../../research/utc_quorum/clock_observer/__init__.py) | `40c6333d3f33` |
 | [research/utc_quorum/clock_observer/application.py](../../research/utc_quorum/clock_observer/application.py) | `e42adfeb6cfa` |
@@ -354,6 +354,7 @@ Hashes use UTF-8 text with LF newlines so the navigation index is portable acros
 | [research/utc_quorum/clock_observer/hardware.py](../../research/utc_quorum/clock_observer/hardware.py) | `3bb1e7086c41` |
 | [research/utc_quorum/clock_observer/holdout22.py](../../research/utc_quorum/clock_observer/holdout22.py) | `6cca4bdb3ce9` |
 | [research/utc_quorum/clock_observer/holdover.py](../../research/utc_quorum/clock_observer/holdover.py) | `fb082f78f89b` |
+| [research/utc_quorum/clock_observer/intent24.py](../../research/utc_quorum/clock_observer/intent24.py) | `05c6a412def3` |
 | [research/utc_quorum/clock_observer/inverse.py](../../research/utc_quorum/clock_observer/inverse.py) | `411834df52c1` |
 | [research/utc_quorum/clock_observer/joint.py](../../research/utc_quorum/clock_observer/joint.py) | `4238ece867b2` |
 | [research/utc_quorum/clock_observer/joint_challenge.py](../../research/utc_quorum/clock_observer/joint_challenge.py) | `2aebd7194d29` |
@@ -374,6 +375,7 @@ Hashes use UTF-8 text with LF newlines so the navigation index is portable acros
 | [research/utc_quorum/clock_observer/ordered_edges.py](../../research/utc_quorum/clock_observer/ordered_edges.py) | `aa5382b37ccf` |
 | [research/utc_quorum/clock_observer/ordered_transfer.py](../../research/utc_quorum/clock_observer/ordered_transfer.py) | `74c202efe06e` |
 | [research/utc_quorum/clock_observer/pace23.py](../../research/utc_quorum/clock_observer/pace23.py) | `bae50408ac21` |
+| [research/utc_quorum/clock_observer/pace24.py](../../research/utc_quorum/clock_observer/pace24.py) | `7b4d1832800b` |
 | [research/utc_quorum/clock_observer/packet_reference.py](../../research/utc_quorum/clock_observer/packet_reference.py) | `c24ab29a93d0` |
 | [research/utc_quorum/clock_observer/persistence.py](../../research/utc_quorum/clock_observer/persistence.py) | `0774f0fa48b1` |
 | [research/utc_quorum/clock_observer/persistence_series.py](../../research/utc_quorum/clock_observer/persistence_series.py) | `9fa7cf2dc0ea` |
@@ -401,6 +403,7 @@ Hashes use UTF-8 text with LF newlines so the navigation index is portable acros
 | [research/utc_quorum/clock_observer/qualification.py](../../research/utc_quorum/clock_observer/qualification.py) | `c050799fe783` |
 | [research/utc_quorum/clock_observer/rate_vertices.py](../../research/utc_quorum/clock_observer/rate_vertices.py) | `44a1b3e3c361` |
 | [research/utc_quorum/clock_observer/read_order.py](../../research/utc_quorum/clock_observer/read_order.py) | `38471cba5880` |
+| [research/utc_quorum/clock_observer/readiness24.py](../../research/utc_quorum/clock_observer/readiness24.py) | `27b05a78624e` |
 | [research/utc_quorum/clock_observer/recent_anchors.py](../../research/utc_quorum/clock_observer/recent_anchors.py) | `be50bd7c89c3` |
 | [research/utc_quorum/clock_observer/reference.py](../../research/utc_quorum/clock_observer/reference.py) | `99419b855dda` |
 | [research/utc_quorum/clock_observer/residual.py](../../research/utc_quorum/clock_observer/residual.py) | `6246f5ebdeda` |
@@ -478,6 +481,7 @@ Hashes use UTF-8 text with LF newlines so the navigation index is portable acros
 | [research/utc_quorum/docs/EXPERIMENT-B14.21.md](../../research/utc_quorum/docs/EXPERIMENT-B14.21.md) | `d7402a0a5898` |
 | [research/utc_quorum/docs/EXPERIMENT-B14.22.md](../../research/utc_quorum/docs/EXPERIMENT-B14.22.md) | `3f7bf6018b4b` |
 | [research/utc_quorum/docs/EXPERIMENT-B14.23.md](../../research/utc_quorum/docs/EXPERIMENT-B14.23.md) | `513a031b5545` |
+| [research/utc_quorum/docs/EXPERIMENT-B14.24.md](../../research/utc_quorum/docs/EXPERIMENT-B14.24.md) | `42ef6ad52dfe` |
 | [research/utc_quorum/docs/EXPERIMENT-B14.3.md](../../research/utc_quorum/docs/EXPERIMENT-B14.3.md) | `26cb520bb2ed` |
 | [research/utc_quorum/docs/EXPERIMENT-B14.4A.md](../../research/utc_quorum/docs/EXPERIMENT-B14.4A.md) | `0600290db26c` |
 | [research/utc_quorum/docs/EXPERIMENT-B14.4B.md](../../research/utc_quorum/docs/EXPERIMENT-B14.4B.md) | `9b3b9660dc53` |
@@ -526,6 +530,8 @@ Hashes use UTF-8 text with LF newlines so the navigation index is portable acros
 | [research/utc_quorum/docs/FINDINGS-B14.22B.md](../../research/utc_quorum/docs/FINDINGS-B14.22B.md) | `9dc319fe101f` |
 | [research/utc_quorum/docs/FINDINGS-B14.23A.md](../../research/utc_quorum/docs/FINDINGS-B14.23A.md) | `91ab8767b166` |
 | [research/utc_quorum/docs/FINDINGS-B14.23B.md](../../research/utc_quorum/docs/FINDINGS-B14.23B.md) | `a6a7e6f410e9` |
+| [research/utc_quorum/docs/FINDINGS-B14.24A.md](../../research/utc_quorum/docs/FINDINGS-B14.24A.md) | `cdab780f021c` |
+| [research/utc_quorum/docs/FINDINGS-B14.24B.md](../../research/utc_quorum/docs/FINDINGS-B14.24B.md) | `d0f8445a1b36` |
 | [research/utc_quorum/docs/FINDINGS-B14.3.md](../../research/utc_quorum/docs/FINDINGS-B14.3.md) | `60ee5564bfdc` |
 | [research/utc_quorum/docs/FINDINGS-B14.4A.md](../../research/utc_quorum/docs/FINDINGS-B14.4A.md) | `b0202b6ba864` |
 | [research/utc_quorum/docs/FINDINGS-B14.4B.md](../../research/utc_quorum/docs/FINDINGS-B14.4B.md) | `efbf8e90c4d0` |
@@ -537,7 +543,7 @@ Hashes use UTF-8 text with LF newlines so the navigation index is portable acros
 | [research/utc_quorum/docs/FINDINGS-B14.8B.md](../../research/utc_quorum/docs/FINDINGS-B14.8B.md) | `3ef922dcdda6` |
 | [research/utc_quorum/docs/FINDINGS-B14.9A.md](../../research/utc_quorum/docs/FINDINGS-B14.9A.md) | `f87be8a8e0bb` |
 | [research/utc_quorum/docs/FINDINGS-B9.md](../../research/utc_quorum/docs/FINDINGS-B9.md) | `0c6a465fa68c` |
-| [research/utc_quorum/docs/FINDINGS.md](../../research/utc_quorum/docs/FINDINGS.md) | `7ef26603af13` |
+| [research/utc_quorum/docs/FINDINGS.md](../../research/utc_quorum/docs/FINDINGS.md) | `f041d4f4415f` |
 | [research/utc_quorum/docs/FORENSICS-B14.14A.md](../../research/utc_quorum/docs/FORENSICS-B14.14A.md) | `4c44ea4b944c` |
 | [research/utc_quorum/docs/HANDOFF-B14.7.md](../../research/utc_quorum/docs/HANDOFF-B14.7.md) | `92f0b4c83872` |
 | [research/utc_quorum/docs/HARDWARE-B14.1.md](../../research/utc_quorum/docs/HARDWARE-B14.1.md) | `e1de8a74689b` |
@@ -548,7 +554,7 @@ Hashes use UTF-8 text with LF newlines so the navigation index is portable acros
 | [research/utc_quorum/docs/INTERPOLATION-B14.5.md](../../research/utc_quorum/docs/INTERPOLATION-B14.5.md) | `302581ccc09e` |
 | [research/utc_quorum/docs/JOINT-B14.12A.md](../../research/utc_quorum/docs/JOINT-B14.12A.md) | `af1d5739757f` |
 | [research/utc_quorum/docs/LABELS-B14.21B.md](../../research/utc_quorum/docs/LABELS-B14.21B.md) | `870532b70606` |
-| [research/utc_quorum/docs/LOCAL-CLOCK.md](../../research/utc_quorum/docs/LOCAL-CLOCK.md) | `4bed914f53f9` |
+| [research/utc_quorum/docs/LOCAL-CLOCK.md](../../research/utc_quorum/docs/LOCAL-CLOCK.md) | `69b335245bdd` |
 | [research/utc_quorum/docs/LOCALIZATION-B14.13A.md](../../research/utc_quorum/docs/LOCALIZATION-B14.13A.md) | `5f9106f84f04` |
 | [research/utc_quorum/docs/NATIVE-B14.22B.md](../../research/utc_quorum/docs/NATIVE-B14.22B.md) | `490bbfd2d766` |
 | [research/utc_quorum/docs/NEXT-EXPERIMENT.md](../../research/utc_quorum/docs/NEXT-EXPERIMENT.md) | `99cc44e54d70` |
@@ -572,6 +578,7 @@ Hashes use UTF-8 text with LF newlines so the navigation index is portable acros
 | [research/utc_quorum/docs/PROTOCOL-B14.22B.md](../../research/utc_quorum/docs/PROTOCOL-B14.22B.md) | `649d81f05a44` |
 | [research/utc_quorum/docs/QUIET-B14.7.md](../../research/utc_quorum/docs/QUIET-B14.7.md) | `0313eb110871` |
 | [research/utc_quorum/docs/READERS-B14.19A.md](../../research/utc_quorum/docs/READERS-B14.19A.md) | `4f9c768e59a4` |
+| [research/utc_quorum/docs/READINESS-B14.24B.md](../../research/utc_quorum/docs/READINESS-B14.24B.md) | `7510081f77f6` |
 | [research/utc_quorum/docs/RECEIVE-B14.18B.md](../../research/utc_quorum/docs/RECEIVE-B14.18B.md) | `8eb48abfefc5` |
 | [research/utc_quorum/docs/REFERENCE-B13.3.md](../../research/utc_quorum/docs/REFERENCE-B13.3.md) | `9b0f39871fb0` |
 | [research/utc_quorum/docs/REFERENCE-B14.13A.md](../../research/utc_quorum/docs/REFERENCE-B14.13A.md) | `a70795d83ab0` |
@@ -581,6 +588,7 @@ Hashes use UTF-8 text with LF newlines so the navigation index is portable acros
 | [research/utc_quorum/docs/REPLAY-B14.21.md](../../research/utc_quorum/docs/REPLAY-B14.21.md) | `ec27a1f7524c` |
 | [research/utc_quorum/docs/REPLAY-B14.22.md](../../research/utc_quorum/docs/REPLAY-B14.22.md) | `83fb6cbec911` |
 | [research/utc_quorum/docs/REPLAY-B14.23.md](../../research/utc_quorum/docs/REPLAY-B14.23.md) | `0b02d4d2b09a` |
+| [research/utc_quorum/docs/REPLAY-B14.24.md](../../research/utc_quorum/docs/REPLAY-B14.24.md) | `7e68d570e3a0` |
 | [research/utc_quorum/docs/RESIDUAL-B14.2.md](../../research/utc_quorum/docs/RESIDUAL-B14.2.md) | `c9d6395dfece` |
 | [research/utc_quorum/docs/RETROSPECTIVE-B14.12A.md](../../research/utc_quorum/docs/RETROSPECTIVE-B14.12A.md) | `4c3fd7ec3e3b` |
 | [research/utc_quorum/docs/RUNBOOK.md](../../research/utc_quorum/docs/RUNBOOK.md) | `78681ebf750b` |
@@ -669,6 +677,8 @@ Hashes use UTF-8 text with LF newlines so the navigation index is portable acros
 | [research/utc_quorum/tests/test_holdover.py](../../research/utc_quorum/tests/test_holdover.py) | `3465ee68d066` |
 | [research/utc_quorum/tests/test_hop.py](../../research/utc_quorum/tests/test_hop.py) | `7d68559f6d4f` |
 | [research/utc_quorum/tests/test_ingress19.py](../../research/utc_quorum/tests/test_ingress19.py) | `94468e5ed620` |
+| [research/utc_quorum/tests/test_intent24.py](../../research/utc_quorum/tests/test_intent24.py) | `f8689bd04cef` |
+| [research/utc_quorum/tests/test_intent_native24.py](../../research/utc_quorum/tests/test_intent_native24.py) | `fbe15d64d79c` |
 | [research/utc_quorum/tests/test_interior23.py](../../research/utc_quorum/tests/test_interior23.py) | `97b532f1047d` |
 | [research/utc_quorum/tests/test_inverse.py](../../research/utc_quorum/tests/test_inverse.py) | `21768917e2a6` |
 | [research/utc_quorum/tests/test_inverse_study.py](../../research/utc_quorum/tests/test_inverse_study.py) | `e9bc92fd64d5` |
@@ -704,9 +714,12 @@ Hashes use UTF-8 text with LF newlines so the navigation index is portable acros
 | [research/utc_quorum/tests/test_ordered_study.py](../../research/utc_quorum/tests/test_ordered_study.py) | `718eea1817e8` |
 | [research/utc_quorum/tests/test_ordered_transfer.py](../../research/utc_quorum/tests/test_ordered_transfer.py) | `573baf8dc19f` |
 | [research/utc_quorum/tests/test_ordering20.py](../../research/utc_quorum/tests/test_ordering20.py) | `23498ba6d6fc` |
+| [research/utc_quorum/tests/test_orders24.py](../../research/utc_quorum/tests/test_orders24.py) | `eecfc1d57641` |
 | [research/utc_quorum/tests/test_p2.py](../../research/utc_quorum/tests/test_p2.py) | `fbbfcb0c8ed4` |
 | [research/utc_quorum/tests/test_pace23.py](../../research/utc_quorum/tests/test_pace23.py) | `8a8711fefd76` |
+| [research/utc_quorum/tests/test_pace24.py](../../research/utc_quorum/tests/test_pace24.py) | `1dcc25eb5bc0` |
 | [research/utc_quorum/tests/test_pace_native23.py](../../research/utc_quorum/tests/test_pace_native23.py) | `a01d9ef4fc86` |
+| [research/utc_quorum/tests/test_pace_native24.py](../../research/utc_quorum/tests/test_pace_native24.py) | `df8caf5594b8` |
 | [research/utc_quorum/tests/test_pacing.py](../../research/utc_quorum/tests/test_pacing.py) | `35105f62a269` |
 | [research/utc_quorum/tests/test_packet_reference.py](../../research/utc_quorum/tests/test_packet_reference.py) | `5c93425ff4c9` |
 | [research/utc_quorum/tests/test_passive_clock.py](../../research/utc_quorum/tests/test_passive_clock.py) | `8b2d903cc87e` |
@@ -742,6 +755,7 @@ Hashes use UTF-8 text with LF newlines so the navigation index is portable acros
 | [research/utc_quorum/tests/test_quorum.py](../../research/utc_quorum/tests/test_quorum.py) | `b9764e639bad` |
 | [research/utc_quorum/tests/test_rate_vertices.py](../../research/utc_quorum/tests/test_rate_vertices.py) | `cb75be277ce5` |
 | [research/utc_quorum/tests/test_readers19.py](../../research/utc_quorum/tests/test_readers19.py) | `61ecaf126af9` |
+| [research/utc_quorum/tests/test_readiness24.py](../../research/utc_quorum/tests/test_readiness24.py) | `e4bd7b39c7aa` |
 | [research/utc_quorum/tests/test_receive18.py](../../research/utc_quorum/tests/test_receive18.py) | `ca0b329f740f` |
 | [research/utc_quorum/tests/test_receive_study18.py](../../research/utc_quorum/tests/test_receive_study18.py) | `8711b0225eb9` |
 | [research/utc_quorum/tests/test_recent_anchors.py](../../research/utc_quorum/tests/test_recent_anchors.py) | `74bff22ab240` |
@@ -842,6 +856,8 @@ Hashes use UTF-8 text with LF newlines so the navigation index is portable acros
 | [research/utc_quorum/verification/holdout22.py](../../research/utc_quorum/verification/holdout22.py) | `680b5f39b528` |
 | [research/utc_quorum/verification/identity19.ps1](../../research/utc_quorum/verification/identity19.ps1) | `0e7ca704c1b7` |
 | [research/utc_quorum/verification/ingress19.py](../../research/utc_quorum/verification/ingress19.py) | `00910ad641d2` |
+| [research/utc_quorum/verification/intent24.py](../../research/utc_quorum/verification/intent24.py) | `68d4680f3dab` |
+| [research/utc_quorum/verification/intent_native24.py](../../research/utc_quorum/verification/intent_native24.py) | `9bfa9b519406` |
 | [research/utc_quorum/verification/interior23.py](../../research/utc_quorum/verification/interior23.py) | `c789071a32dc` |
 | [research/utc_quorum/verification/inverse_study.py](../../research/utc_quorum/verification/inverse_study.py) | `824f5f6cf134` |
 | [research/utc_quorum/verification/joint_study.py](../../research/utc_quorum/verification/joint_study.py) | `bf771da0d492` |
@@ -878,8 +894,11 @@ Hashes use UTF-8 text with LF newlines so the navigation index is portable acros
 | [research/utc_quorum/verification/order_trial.py](../../research/utc_quorum/verification/order_trial.py) | `b13b1d19aef8` |
 | [research/utc_quorum/verification/ordered_study.py](../../research/utc_quorum/verification/ordered_study.py) | `0bdd66f6ed6f` |
 | [research/utc_quorum/verification/ordering20.py](../../research/utc_quorum/verification/ordering20.py) | `b62ebfbef89c` |
+| [research/utc_quorum/verification/orders24.py](../../research/utc_quorum/verification/orders24.py) | `682c86181210` |
 | [research/utc_quorum/verification/pace23.py](../../research/utc_quorum/verification/pace23.py) | `32ea7eff1701` |
+| [research/utc_quorum/verification/pace24.py](../../research/utc_quorum/verification/pace24.py) | `2b2dce63ded7` |
 | [research/utc_quorum/verification/pace_native23.py](../../research/utc_quorum/verification/pace_native23.py) | `66977260b0db` |
+| [research/utc_quorum/verification/pace_native24.py](../../research/utc_quorum/verification/pace_native24.py) | `d9548451419a` |
 | [research/utc_quorum/verification/passive_clock.py](../../research/utc_quorum/verification/passive_clock.py) | `e6082548987b` |
 | [research/utc_quorum/verification/path_audit.py](../../research/utc_quorum/verification/path_audit.py) | `ff86c30f02af` |
 | [research/utc_quorum/verification/persistence_fixture.py](../../research/utc_quorum/verification/persistence_fixture.py) | `0d8b5cb61bc5` |
@@ -894,6 +913,7 @@ Hashes use UTF-8 text with LF newlines so the navigation index is portable acros
 | [research/utc_quorum/verification/progression_study.py](../../research/utc_quorum/verification/progression_study.py) | `d002d4f9d8c5` |
 | [research/utc_quorum/verification/provider_trial.py](../../research/utc_quorum/verification/provider_trial.py) | `908ade48d3e4` |
 | [research/utc_quorum/verification/readers19.py](../../research/utc_quorum/verification/readers19.py) | `ebea2d117e1f` |
+| [research/utc_quorum/verification/readiness24.py](../../research/utc_quorum/verification/readiness24.py) | `d0be81d091f5` |
 | [research/utc_quorum/verification/receive18.py](../../research/utc_quorum/verification/receive18.py) | `388dbb70caa5` |
 | [research/utc_quorum/verification/receive_study18.py](../../research/utc_quorum/verification/receive_study18.py) | `3b591a6c282d` |
 | [research/utc_quorum/verification/reference_adapter.py](../../research/utc_quorum/verification/reference_adapter.py) | `13c2ed03d149` |
@@ -1048,7 +1068,7 @@ Hashes use UTF-8 text with LF newlines so the navigation index is portable acros
 | [tests/test_tsf_report_contract.py](../../tests/test_tsf_report_contract.py) | `0d8a83ee060c` |
 | [tests/test_tsf_routes.py](../../tests/test_tsf_routes.py) | `b461867a2900` |
 | [tests/test_tsf_sampler.py](../../tests/test_tsf_sampler.py) | `cbf73592b664` |
-| [tests/test_utc_quorum.py](../../tests/test_utc_quorum.py) | `3f612455cfb7` |
+| [tests/test_utc_quorum.py](../../tests/test_utc_quorum.py) | `80748a98f043` |
 | [tests/test_validation_archive.py](../../tests/test_validation_archive.py) | `4b880ac2bfb0` |
 | [tests/test_wander_provider.py](../../tests/test_wander_provider.py) | `c14b2674fae8` |
 | [tests/test_windows_bss_time.py](../../tests/test_windows_bss_time.py) | `defb090e6d97` |

@@ -45,7 +45,9 @@ class QuorumTests(unittest.TestCase):
              "tests.test_labels22", "tests.test_label_native22", "tests.test_holdout22",
              "tests.test_sensitivity22", "tests.test_commit23", "tests.test_commit_native23",
              "tests.test_cutoff23", "tests.test_placement23", "tests.test_pace23",
-             "tests.test_pace_native23", "tests.test_interior23", "-q"],
+             "tests.test_pace_native23", "tests.test_interior23",
+             "tests.test_intent24", "tests.test_intent_native24", "tests.test_pace24",
+             "tests.test_pace_native24", "tests.test_readiness24", "tests.test_orders24", "-q"],
             cwd=root, check=True, timeout=120,
         )
 

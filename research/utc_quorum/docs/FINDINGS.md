@@ -943,3 +943,12 @@ The [paced worker](FINDINGS-B14.23B.md) delivered 719 of 720 interior labels
 before the deadline using evidence through 20 ms earlier. One was 232 µs
 late. Startup reached 228 of 480. Neither changes the original deadline rule
 or establishes physical accuracy. See the [exact cutoff sweep](CUTOFF-B14.23B.md).
+
+## B14.24 • Pending intent and delayed positive observations
+
+The [transaction study](FINDINGS-B14.24A.md) prevented both forced writes
+when withdrawal intent won the final atomic order. The [paired native workers](FINDINGS-B14.24B.md)
+each delivered 2,400 of 2,400 longer-run events early. Under two injected
+validation delays the already validated subset kept twelve additional events
+at wider intervals. The [delay bound](READINESS-B14.24B.md) concerns
+conditional label availability. Physical timing remains unqualified.

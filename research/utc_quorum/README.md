@@ -9,6 +9,11 @@ clock movement. They cannot establish the accuracy of UTC or of an access point.
 
 ## Start offline
 
+[B14.24A](docs/FINDINGS-B14.24A.md) orders cancellation intent with a private
+write. [B14.24B](docs/FINDINGS-B14.24B.md) compares waiting for a positive
+observation with using only validated inputs. See the [delay calculation](docs/READINESS-B14.24B.md)
+and [replay commands](docs/REPLAY-B14.24.md).
+
 [B14.23A](docs/FINDINGS-B14.23A.md) orders a reversible transaction with withdrawal.
 [B14.23B](docs/FINDINGS-B14.23B.md) measures paced delivery and compares evidence
 cutoffs with the [original deadline](docs/PROTOCOL-B14.22B.md).
