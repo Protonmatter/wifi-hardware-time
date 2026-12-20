@@ -1,0 +1,11 @@
+# B14.5 • Supplementary interpolation control
+
+18 December 2026 · [Frozen design](EXPERIMENT-B14.5.md) · [Procedure](CADENCE-B14.5.md)
+
+The primary cadence and rate screens were implemented and evaluated before this added control. They combine exact time coverage, fixed synthetic rates and virtual service slots populated by archived delays. To make the distinction between interpolation and acquisition testable, add a separate post-plan control before computing these results. No change to the earlier screens, thresholds or selection rule.
+
+- Reuse B14.3's two extremal continuous histories with a 5 µs margin inside the original submission and report edges. Assume simultaneous TSF and SoC samples, SoC conversion +37 through +39 ppm and no station jumps. Recompute each path separately within each continuous segment. The selected readings must be reproduced at each path's own latent capture instants.
+- Generate event coordinates on one recording-wide 10 MHz QPC grid referenced to one tick after the first accepted report. Use the original eight frequencies with integer floor scheduling. Exclude all points outside the first and last true brackets of a segment, including gaps between segments. No interpolated observation enters the fitted constraints.
+- At each eligible event interpolate each path's latent station clock between its own captures using the centers of reported TSF bins. Compare exact rational timestamps before rounding. Count separation strictly above 200 µs and report the median half-separation rounded down to ns. Count unavailable histories explicitly. Do not infer that the absence of a counterexample establishes accuracy.
+- These generated values are two possible reconstructions of exactly the same inputs. Their disagreement measures unresolved phase information across an event grid. No physical acquisition at those frequencies is claimed. A real additional latch could distinguish these histories and needs new evidence.
+- Check first and last ticks, a discontinuity and the exact 200 µs boundary. Cross-check the high-rate grids independently. Keep the supplement's digest separate from the original frozen protocol. The planned simulation and historical exit semantics remain unchanged.

@@ -16,6 +16,7 @@ The maintained tools are grouped by the research function they serve, from adapt
 | [Windows timestamp APIs](windows_timestamps/README.md) | [Reports and diagrams](../docs/windows-timestamps/README.md) |
 | [Acquisition and lifecycle](acquisition/README.md) | [Reports and diagrams](../docs/acquisition/README.md) |
 | [Driver memory-ring investigation](memory_ring/README.md) | [Reports and diagrams](../docs/memory-ring/README.md) |
+| [Windows clock observer and UTC quorum](utc_quorum/README.md) | [Measured residuals and limits](utc_quorum/docs/FINDINGS.md) |
 | [Clock relationship analysis](clock_models/README.md) | [Reports and diagrams](../docs/clock-models/README.md) |
 | [Evidence export and validation](evidence/README.md) | [Reports and diagrams](../docs/evidence/README.md) |
 

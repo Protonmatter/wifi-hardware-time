@@ -1,0 +1,11 @@
+# B14.23B • Exploratory event placement checks
+
+[Primary plan](EXPERIMENT-B14.23.md) · [Original model](NATIVE-B14.22B.md)
+
+The first complete cutoff calculation showed one interval of margins through 105.8949 ms on which both archived hours clear both thresholds. This follow-up was designed **after** that observation. It does not alter the timed margins, eligibility, development data or prospective protocol.
+
+1. Rerun the original C++ kernel at each hour's last passing margin and the immediate neighbors (±100 ns). Check both counts against the separate sweep. Include all 500 ms of tail so the shorter evidence horizon never adds time. Distinguish which constraint fails.
+2. Using disjoint native service runs at each selected and boundary margin, count every phase of a periodic 20 Hz application. Account for its own denominator. The sums of served and offered counts across phases must reproduce time coverage and duration exactly. Include worst and best phases and count those meeting 199/200. Also evaluate an ideal one-second periodic application, without claiming synchronization with station samples.
+3. For each 20 Hz nominal target allow independent movement of up to 1, 5, 10 or 20 ms, clipped at the actual session edges. These are different application event instants, not extra latency. The neighborhoods are disjoint. A target is guaranteed service only if its entire neighborhood is covered. Compute the exact worst count over those perturbations at every grid phase. Count nominal IDs even at the edges.
+4. For any ordered arrivals at least 50 ms apart, greedily pack missed IDs into the uncovered runs, retaining spacing across gaps. On integer half-open runs of length n, the unconstrained single-run maximum is ceil(n / spacing). Summing those terms can overcount. Replacing any first feasible miss with the earliest feasible one cannot delay later choices, which proves greedy optimality for the total count of misses. No minimum offered population follows from spacing alone.
+5. Compare the folded phase counts and the greedy algorithm with brute force on small fixtures, including adjacent runs, exact multiples and a short last phase. Treat outcomes as deterministic schedule sensitivity only. A delivery delay, an actual event-time perturbation and uncertainty in measuring an event have different meanings.
