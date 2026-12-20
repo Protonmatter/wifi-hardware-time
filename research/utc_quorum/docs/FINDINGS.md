@@ -961,3 +961,16 @@ observation remained possible. In the [paced comparison](FINDINGS-B14.25B.md)
 the extra validation wait earned no additional deliveries over READY.
 These offline checks leave hardware and UTC accuracy open. See the
 [replay instructions](REPLAY-B14.25.md) for recording and verifier identities.
+
+## B14.26 • Evidence lifetime and a single dispatch scan
+
+The [evidence model](FINDINGS-B14.26A.md) refused generated retractions,
+breaks and incomplete history while retaining the historical interval.
+Across two archived hour grids, 59,516 of 143,689 nominally eligible
+positions used a selected bracket ending after the target. The
+[single-scan worker](FINDINGS-B14.26B.md) delivered 4,205 of 4,320 scheduled
+positions in separate paced trials, compared with READY's 4,196. One
+conditional gain and 13 narrower intervals held on identical receipt and
+completion marks. The queue readback explains the stall crossing at position
+53. Neither study qualifies radio capture identity or accuracy against UTC.
+See the [replay instructions](REPLAY-B14.26.md).

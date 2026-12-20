@@ -9,6 +9,12 @@ clock movement. They cannot establish the accuracy of UTC or of an access point.
 
 ## Start offline
 
+[B14.26A](docs/FINDINGS-B14.26A.md) tests the lifetime of selected station
+evidence and reauthorization at the consumer. [B14.26B](docs/FINDINGS-B14.26B.md)
+compares READY with one bounded scan at dispatch and identifies the first free
+slot after an output stall. Start with the [plan](docs/EXPERIMENT-B14.26.md),
+[design](docs/DESIGN-B14.26.md) and [replay guide](docs/REPLAY-B14.26.md).
+
 [B14.25A](docs/FINDINGS-B14.25A.md) rechecks authority in a second consumer.
 [B14.25B](docs/FINDINGS-B14.25B.md) tests a bounded wait for a tighter interval.
 See the [plan](docs/EXPERIMENT-B14.25.md) and [replay guide](docs/REPLAY-B14.25.md).

@@ -38,6 +38,7 @@ research/utc_quorum/verification/intent24.cpp text eol=lf
 research/utc_quorum/verification/pace24.cpp text eol=lf
 research/utc_quorum/verification/receiver25.cpp text eol=lf
 research/utc_quorum/verification/hybrid25.cpp text eol=lf
+research/utc_quorum/verification/scan26.cpp text eol=lf
 # B14.19B verifies the exact Windows source bytes passed to MSVC.
 research/windows_timestamps/ndis_query_probe.c text eol=crlf
 *.svg text eol=lf

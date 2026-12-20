@@ -1635,6 +1635,16 @@ The [file-only procedure](ORDERED-B14.15A.md#reproduction) separates a
 generated reference controls. The [findings](FINDINGS-B14.15A.md)
 leave both acquisition holds and the original publication policy intact.
 
+## Experiments B14.26A and B14.26B
+
+The [evidence lifetime model](FINDINGS-B14.26A.md) names every selected
+observation and the witnesses needed to carry it across the target. The
+[single-scan comparison](FINDINGS-B14.26B.md) measures a bounded dispatch
+selection and reads back the first queue slot after a stall. Use the
+[technical plan](EXPERIMENT-B14.26.md), [design](DESIGN-B14.26.md) and
+[offline procedure](REPLAY-B14.26.md). Results remain conditional on the
+archived inputs and declared clock assumptions.
+
 ## Experiments B14.25A and B14.25B
 
 The [second consumer](FINDINGS-B14.25A.md) rechecks permission before
